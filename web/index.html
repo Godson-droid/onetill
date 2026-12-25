@@ -133,9 +133,10 @@
           <p class="eyebrow dark">Staff till · Point of sale</p>
           <h2>The screen flips only on an exact on chain match</h2>
         </div>
-        <p class="sectionNote">Try the attacks staff actually face. A screenshot, a part payment, a replayed
-          transaction and the wrong asset all leave the screen on NOT PAID. This demo runs the same matching
-          rule as the till code; no funds move.</p>
+        <p class="sectionNote">Try the attacks staff actually face, then pay for real on testnet. The QR
+          encodes a SEP-7 payment URI for this W address and amount. The live buttons generate an ephemeral
+          payer in your browser, fund it from Friendbot, send a real Stellar testnet transfer, and read the
+          event back from the public RPC. A screenshot and a one stroop short live payment stay NOT PAID.</p>
       </div>
 
       <div class="tillGrid">
@@ -153,21 +154,29 @@
             <input id="tillAmount" type="text" inputmode="decimal" value="2.5000000">
           </label>
           <div class="payTo">
-            <div class="pattern" id="payPattern" aria-hidden="true"></div>
+            <canvas id="payQr" class="payQr" width="168" height="168" role="img"
+              aria-label="Scannable QR code encoding a SEP-7 payment URI"></canvas>
             <div class="payToText">
               <span>Customer pays this W address</span>
               <code id="tillWAddress">…</code>
-              <small>Pattern is illustrative, drawn from the address. The address itself is the payment instruction.</small>
+              <small>Scan the QR with a SEP-7 wallet, or pay live below. The QR encodes destination and
+                exact amount; the customer number rides inside the W address, so no memo is needed.</small>
+              <a id="sep7Uri" class="sep7Uri">…</a>
             </div>
           </div>
           <div class="tillButtons">
-            <button type="button" id="btnExact" class="btn primary">Exact deposit arrives</button>
+            <button type="button" id="btnLiveExact" class="btn primary">Pay live on testnet, exact amount</button>
+            <button type="button" id="btnLiveShort" class="btn">Pay live, one stroop short</button>
             <button type="button" id="btnFake" class="btn">Fake screenshot shown</button>
-            <button type="button" id="btnPartial" class="btn">Partial payment</button>
+            <button type="button" id="btnExact" class="btn">Exact deposit, simulated</button>
+            <button type="button" id="btnPartial" class="btn">Partial payment, simulated</button>
             <button type="button" id="btnReplay" class="btn">Replayed transaction</button>
             <button type="button" id="btnWrongAsset" class="btn">Wrong asset sent</button>
             <button type="button" id="btnReset" class="btn ghost">New invoice</button>
           </div>
+          <p class="liveStatus" id="liveStatus" aria-live="polite">Live payer is generated in your browser
+            and funded by Friendbot. Its secret never leaves this tab and is never stored. Testnet funds only,
+            capped at 100 XLM.</p>
         </div>
 
         <div class="tillScreen" id="tillScreen">
@@ -326,7 +335,8 @@
           does not make it impossible. Withdrawals are capped at recomputed credits, and every anchor is a
           public commitment the operator can be held to.</p>
         <p><strong>Testnet.</strong> This campaign ran on Stellar testnet with test funds. Nothing here has
-          carried real money, and the till above is a simulation of the matching rule.</p>
+          carried real money. The live till buttons send real testnet transfers; the attack buttons marked
+          simulated replay the matching rule without moving funds.</p>
       </div>
     </section>
 
@@ -338,6 +348,9 @@
   </main>
 </div>
 <script src="data.js"></script>
+<script src="vendor/stellar-sdk.min.js"></script>
+<script src="vendor/qrcode.js"></script>
 <script src="app.js"></script>
+<script src="live.js"></script>
 </body>
 </html>

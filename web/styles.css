@@ -127,10 +127,12 @@ section{margin-top:52px}
 .field input:focus{outline:2px solid var(--green2);outline-offset:1px;background:#fff}
 .payTo{display:flex;gap:16px;align-items:center;background:var(--mintSoft);border:1px dashed var(--green2);
   border-radius:14px;padding:16px;margin:20px 0}
-.pattern{flex:0 0 84px;width:84px;height:84px;background:#fff;border-radius:10px;padding:7px;
-  display:grid;grid-template-columns:repeat(9,1fr);gap:1.5px}
-.pattern i{background:transparent;border-radius:1px}
-.pattern i.on{background:var(--ink)}
+.payQr{flex:0 0 168px;width:168px;height:168px;background:#fff;border-radius:10px;
+  image-rendering:pixelated}
+.sep7Uri{display:block;margin-top:8px;font-size:11px;word-break:break-all;line-height:1.5}
+.liveStatus{margin:14px 0 0;color:var(--muted);font-size:13px;line-height:1.6}
+.liveStatus code{font-size:12px}
+.btn:disabled{opacity:.55;cursor:wait;transform:none}
 .payToText span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--green);font-weight:800}
 .payToText code{display:block;font-size:12px;word-break:break-all;margin:6px 0;line-height:1.5}
 .payToText small{color:var(--muted);line-height:1.5;display:block}
@@ -251,6 +253,7 @@ section{margin-top:52px}
   .heroPair{grid-template-columns:1fr 1fr;gap:12px}
   .reconRow{grid-template-columns:74px 1fr 96px}
   .register,.tillScreen{padding:22px}
+  .payTo{flex-direction:column;align-items:flex-start}
   .tillButtons{grid-template-columns:1fr}
   .screenChecks{grid-template-columns:1fr}
   .ledgerTable td.addr{display:none}

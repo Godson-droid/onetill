@@ -112,19 +112,6 @@ function parseXlmToStroops(text) {
   return BigInt(m[1]) * 10000000n + BigInt((m[2] || '').padEnd(7, '0') || '0');
 }
 function customerById(id) { return D.customers.find(c => c.id === id); }
-function drawPattern(address) {
-  let seed = 0;
-  for (const ch of address) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
-  const rand = () => { seed = (seed * 1103515245 + 12345) >>> 0; return seed / 4294967296; };
-  let html = '';
-  for (let r = 0; r < 9; r++) for (let c = 0; c < 9; c++) {
-    const finder = (r < 3 && c < 3) || (r < 3 && c > 5) || (r > 5 && c < 3);
-    const on = finder ? (r % 3 !== 1 || c % 3 !== 1 ? (r % 3 === 0 || c % 3 === 0 || (r % 3 === 1 && c % 3 === 1)) : false)
-                      : rand() > 0.52;
-    html += '<i class="' + (on ? 'on' : '') + '"></i>';
-  }
-  $('payPattern').innerHTML = html;
-}
 function setChecks(state) {
   document.querySelectorAll('#screenChecks li').forEach(li => {
     li.className = state[li.dataset.check] || '';
@@ -138,7 +125,7 @@ function tillReset(reason) {
   tillCustomer.value = id;
   const cust = customerById(id);
   $('tillWAddress').textContent = cust.wAddress;
-  drawPattern(cust.wAddress);
+  // QR for this W address and amount is drawn by live.js
   const stroops = parseXlmToStroops(tillAmount.value);
   $('screenAmount').textContent = stroops === null ? 'Enter a valid amount' : stroopsToXlm(stroops) + ' XLM';
   $('invoiceNo').textContent = 'Invoice ' + invoiceSeq;
