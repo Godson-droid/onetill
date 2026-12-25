@@ -41,9 +41,10 @@ npm install
 npm test                 # 51 unit, adversarial, property, operator and SEP-7 tests
 npm run cheat            # one click cheat panel, 15 cheats refused
 npm run inspect -- --demo  # payment proof inspector on evidence tx
-npm run verify           # offline evidence verifier, 52 checks, no network
+npm run verify           # offline evidence verifier, 60 checks, no network
 npm run judge            # one command judge run, testnet, fresh pool
-npm run usdc-epoch       # fresh USDC pool epoch end to end, testnet
+npm run usdc-epoch       # fresh test issued USDC pool epoch, testnet
+npm run circle-usdc-epoch # Circle testnet USDC pool epoch, testnet
 npm run live-check       # headless browser: live till short stays NOT PAID, exact flips PAID
 npm run kill-test        # CAP-84 W address transfer + event parse, testnet
 node scripts/campaign.mjs  # full proof campaign, testnet, needs built wasm
@@ -158,13 +159,35 @@ The first run of the script failed at the withdrawal step because the
 operator account had no USDC trustline; it is preserved and labelled
 FAIL in `evidence/usdc-epoch-2026-12-25-firstattempt.json`.
 
+Circle USDC epoch, 25 December 2026, `npm run circle-usdc-epoch`: the
+same epoch run in official Circle Stellar testnet USDC, issuer
+`GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5` per Circle
+docs, SAC `CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA`.
+The Circle faucet is a web captcha flow with no API, so the ephemeral
+payer acquired genuine Circle testnet USDC on the Stellar testnet DEX
+by path payment strict send, 20 XLM for 34.7380444 USDC, tx
+`188258e837eaeabcb0d53bf5877d4f16764990ca0fe8e3c84735de17e9dc4010`.
+Fresh pool `CA5PAGIFV7XLPZ3SSH2566LFDO6G5SPIYTY6YEZ37UQKGXPW4POOUEFB`
+initialised with the Circle USDC SAC. Eighteen deposits to 12 customer
+W addresses credited exactly 104109000 stroops, a native XLM deposit
+was refused as wrong asset, replaying the stream refused 18
+duplicates, the Merkle sum root was proposed, held through the watcher
+delay with early activation refused, then activated by the guardian,
+inclusion proofs verified 12 of 12, pooled Circle USDC equalled
+liabilities exactly, a withdrawal inside the cap settled in Circle
+USDC and an over cap withdrawal was refused. Evidence in
+`evidence/circle-usdc-epoch-2026-12-25.json`, result PASS. This is
+Circle testnet USDC, test funds with no real world value, not mainnet
+USDC and not real money.
+
 ## Verification and security
 
 Three levels of proof, cheapest first, are documented in
 `docs/VERIFICATION.md`: offline tests and the evidence verifier,
 contract tests, then the live testnet judge run on a fresh pool.
-`npm run verify` recomputes the campaign, judge and USDC epoch anchored
-Merkle sum roots, verifies all 122 inclusion proofs, checks the
+`npm run verify` recomputes the campaign, judge, test issued USDC epoch
+and Circle USDC epoch anchored Merkle sum roots, verifies all 134
+inclusion proofs, checks the
 evidence hashes in `evidence/SHA256SUMS`, and cross checks the
 contract IDs and counts on this page against the evidence. The
 threat model, including what OneTill does not defend, is in
@@ -236,12 +259,46 @@ CI pins Node 24.22.1, installs stellar-cli 30.0.1, runs the contract
 tests and builds the contract Wasm with `stellar contract build`, so
 the judge path is proven from a clean checkout, not only locally.
 
+## Market and pricing
+
+The buyer is not each POS agent. The buyer is the Nigerian merchant
+group, POS agent network, ramp or marketplace operator with hundreds
+of customers or branches, already taking stablecoin payments, whose
+staff release goods against transfer screenshots anyone can fake.
+Dedicated virtual accounts solve naira attribution inside a private
+ledger, with an account limit per business and no public proof. A
+spreadsheet is free and cannot prove solvency or stop a fake
+screenshot. A contract per customer multiplies operations with every
+customer. OneTill gives that operator one pool, a W deposit address
+per customer, books any customer can recompute, and a till that flips
+to PAID only on an exact on chain match.
+
+Scale context: NIBSS figures reported in 2025 put active POS
+terminals in Nigeria at 5.90 million, and Chainalysis 2025 reports
+Nigeria as the largest on chain market in Sub Saharan Africa.
+Nigerian stablecoin flow is mostly USDT while Stellar strength is
+USDC and XLM, so the first segment is operators already on Stellar
+rails or settling in USDC.
+
+Pricing is untested. Charge the operator, never the customer at the
+till: 29 dollars per operator per month including the first 1,000
+customer addresses, plus 0.25 percent of credited deposits capped at
+20 cents per deposit. First 10 operators get the platform fee waived
+for 90 days with the volume fee live from day one, so willingness to
+pay is measured rather than assumed. No operator has seen this
+pricing yet. If three of five pilot operators refuse the volume fee,
+the pricing shape is wrong and changes before any expansion.
+OneTill has zero customers, zero users and zero revenue today; this
+section is the plan, labelled as a plan.
+
 ## Explorer links, Stellar testnet
 
 Fresh proof first, 25 December 2026:
 
 - Judge rerun pool: https://stellar.expert/explorer/testnet/contract/CBQATBRHWH5QY4DYBDZPXSCN7GQVTB7366VI7D5IWEZKIN3WHTBKFXG4
-- USDC epoch pool: https://stellar.expert/explorer/testnet/contract/CAFCWUVULEF5JDP2PJ5AY6IQAAAWWKLWW7KGCH4KGURKTNGZICUMFW3G
+- Circle USDC epoch pool: https://stellar.expert/explorer/testnet/contract/CA5PAGIFV7XLPZ3SSH2566LFDO6G5SPIYTY6YEZ37UQKGXPW4POOUEFB
+- Circle USDC acquisition, DEX path payment: https://stellar.expert/explorer/testnet/tx/188258e837eaeabcb0d53bf5877d4f16764990ca0fe8e3c84735de17e9dc4010
+- Test issued USDC epoch pool: https://stellar.expert/explorer/testnet/contract/CAFCWUVULEF5JDP2PJ5AY6IQAAAWWKLWW7KGCH4KGURKTNGZICUMFW3G
 - Live exact payment, customer 7, 0.2500000 XLM, PAID: https://stellar.expert/explorer/testnet/tx/8a18b934dad0622f18a9a11f7092e2c0aa88493bc56b95b982ae55248378c7d1
 - Live one stroop short payment, NOT PAID: https://stellar.expert/explorer/testnet/tx/716fc37bffa25b8008ed979263708d55a086ec3b34ef7628a5006a8677913a0c
 - CI runs: https://github.com/Godson-droid/onetill/actions/workflows/ci.yml

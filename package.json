@@ -14,7 +14,8 @@
     "cheat": "node scripts/cheat-panel.mjs",
     "coverage": "node --experimental-test-coverage --test test/*.test.mjs",
     "usdc-epoch": "NODE_USE_ENV_PROXY=1 node scripts/usdc-epoch.mjs",
-    "live-check": "node scripts/live-check.mjs"
+    "live-check": "node scripts/live-check.mjs",
+    "circle-usdc-epoch": "NODE_USE_ENV_PROXY=1 node scripts/circle-usdc-epoch.mjs"
   },
   "dependencies": {
     "@stellar/stellar-sdk": "^17.5.0"
