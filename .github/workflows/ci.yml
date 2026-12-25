@@ -11,7 +11,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24.22.1
           cache: npm
       - run: npm ci
       - run: npm test
@@ -26,7 +26,24 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: wasm32v1-none
+      - name: Cache cargo and stellar-cli
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            ~/.cargo/bin/stellar
+          key: stellar-cli-30.0.1-${{ runner.os }}
+      - name: Install stellar-cli 30.0.1
+        run: |
+          if [ ! -x "$HOME/.cargo/bin/stellar" ]; then
+            cargo install --locked stellar-cli --version 30.0.1
+          fi
+          stellar --version
       - run: cargo test --manifest-path contracts/onetill-pool/Cargo.toml
-      # soroban-sdk v30 refuses plain cargo build for wasm; the judge
-      # script builds the contract with stellar-cli locally. CI proves
-      # the contract tests, which compile the same source.
+      - name: Build contract Wasm with stellar-cli
+        run: stellar contract build --manifest-path contracts/onetill-pool/Cargo.toml
+      - name: Assert Wasm artifact exists
+        run: |
+          ls -lh contracts/onetill-pool/target/wasm32v1-none/release/onetill_pool.wasm
+          test -s contracts/onetill-pool/target/wasm32v1-none/release/onetill_pool.wasm
