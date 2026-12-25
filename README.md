@@ -33,11 +33,13 @@ only by the active root.
 
 ```bash
 npm install
-npm test                 # 37 unit, adversarial and property tests
+npm test                 # 51 unit, adversarial, property, operator and SEP-7 tests
 npm run cheat            # one click cheat panel, 15 cheats refused
 npm run inspect -- --demo  # payment proof inspector on evidence tx
-npm run verify           # offline evidence verifier, 41 checks, no network
+npm run verify           # offline evidence verifier, 52 checks, no network
 npm run judge            # one command judge run, testnet, fresh pool
+npm run usdc-epoch       # fresh USDC pool epoch end to end, testnet
+npm run live-check       # headless browser: live till short stays NOT PAID, exact flips PAID
 npm run kill-test        # CAP-84 W address transfer + event parse, testnet
 node scripts/campaign.mjs  # full proof campaign, testnet, needs built wasm
 node scripts/build-web-data.mjs  # regenerate web data, asserts root match
@@ -47,8 +49,7 @@ python3 -m http.server -d web 8080  # interface at localhost:8080
 Contract build:
 
 ```bash
-cd contracts/onetill-pool
-cargo build --release --target wasm32v1-none
+stellar contract build --manifest-path contracts/onetill-pool/Cargo.toml
 ```
 
 ## Proof
@@ -80,8 +81,26 @@ deposit transaction hashes.
 Static site in `web/`, patterns adapted from Viola UI Fintech (free
 commercial licence) and Laris Lite POS UI Kit (CC BY 4.0), no template
 assets copied. Solvency hero with animated cumulative credits chart and
-streaming deposit replay, staff till that flips to PAID only on an exact
-match (fake screenshot, partial, replay and wrong asset stay NOT PAID),
+streaming deposit replay, and a staff till that flips to PAID only on an
+exact match. The till QR is a real scannable code encoding a SEP-7
+payment URI for the customer W address and exact invoice amount, and
+the live buttons pay for real on testnet: an ephemeral payer key is
+generated in the browser, funded by Friendbot, sends a native SAC
+transfer to the W address, and the page reads the transfer event back
+from the public Soroban RPC before flipping. Verified live on
+25 December 2026 in headless Chromium, desktop and mobile, zero console
+errors: a fake screenshot stayed NOT PAID, a live payment one stroop
+short (tx `716fc37bffa25b8008ed979263708d55a086ec3b34ef7628a5006a8677913a0c`)
+stayed NOT PAID, and a live exact payment of 0.2500000 XLM for customer
+7 (tx `8a18b934dad0622f18a9a11f7092e2c0aa88493bc56b95b982ae55248378c7d1`)
+flipped the screen to PAID with the muxed customer read from the event.
+The QR payload was also decoded independently with jsQR and matched the
+SEP-7 URI byte for byte. Sandbox note: headless Chromium here cannot
+tunnel the egress proxy, so the live check harness forwards only
+Friendbot and the public RPC through Node; transactions and verdicts
+are real testnet, and a judge browser on open internet needs no such
+forwarding. The ephemeral payer secret never leaves the tab and is
+never stored; live payments are capped at 100 XLM of test funds. A
 searchable 100 customer ledger, and inclusion proofs rehashed in the
 browser against the anchored root. The data generator refuses to build
 the page if the recomputed root differs from the anchored root.
@@ -114,13 +133,33 @@ judge checks PASS in about two minutes, evidence in
 `evidence/judge-2026-12-25.json`. The 14 December evidence above is
 unchanged; reruns write dated files and never overwrite it.
 
+Fresh USDC epoch, 25 December 2026, `npm run usdc-epoch`: a fresh test
+issued USDC asset (not Circle USDC, SAC
+`CBREOEDPYZQHAQGC2YSVQD2USWIZWXJJLENHROQ6SLA4NDYK3YI2ARGT`) with its
+own pool `CAFCWUVULEF5JDP2PJ5AY6IQAAAWWKLWW7KGCH4KGURKTNGZICUMFW3G`
+initialised with the USDC SAC as the pool token, so the whole epoch
+runs in USDC. Eighteen deposits to 12 customer W addresses credited
+exactly 104109000 stroops from SAC events, a native XLM deposit to the
+same W addresses was refused as wrong asset, replaying the event
+stream refused 18 duplicates, Merkle sum root
+`fda1479bac438e715893bb58812787e1c54bc8d388915365741ab22d086d6b8d`
+was proposed, held through the watcher delay with early activation
+refused, then activated by the guardian, inclusion proofs verified
+12 of 12, pooled USDC balance equalled liabilities exactly at
+104109000 stroops, a withdrawal inside the cap settled in USDC and an
+over cap withdrawal was refused. Evidence in
+`evidence/usdc-epoch-2026-12-25.json`, result PASS, all keys ephemeral.
+The first run of the script failed at the withdrawal step because the
+operator account had no USDC trustline; it is preserved and labelled
+FAIL in `evidence/usdc-epoch-2026-12-25-firstattempt.json`.
+
 ## Verification and security
 
 Three levels of proof, cheapest first, are documented in
 `docs/VERIFICATION.md`: offline tests and the evidence verifier,
 contract tests, then the live testnet judge run on a fresh pool.
-`npm run verify` recomputes both anchored Merkle sum roots from the
-deposit schedules, verifies all 110 inclusion proofs, checks the
+`npm run verify` recomputes the campaign, judge and USDC epoch anchored
+Merkle sum roots, verifies all 122 inclusion proofs, checks the
 evidence hashes in `evidence/SHA256SUMS`, and cross checks the
 contract IDs and counts on this page against the evidence. The
 threat model, including what OneTill does not defend, is in
@@ -158,12 +197,39 @@ customer, wrong pool, expired, plain wallet, fake screenshot, split
 payment, memo mismatch, refund presented as payment, empty
 transaction, double pay and edited receipt log, with a genuine exact
 payment as control. All 15 are refused and the control pays.
-Coverage on the core modules is 100 percent of lines and 92.83
-percent of branches, measured by `npm run coverage`. Test count is
-stated honestly: 37 JavaScript test functions and 8 contract tests,
+Coverage across `src/` is 98.55 percent of lines and 89.36 percent
+of branches, measured by `npm run coverage`, with the core till,
+inspector and receipt modules at 100 percent of lines. Test count is
+stated honestly: 51 JavaScript test functions and 8 contract tests,
 executing over 11,000 seeded cases including 8,515 inclusion proofs,
 240 till attacks, 2,000 random till events and 300 hostile event
 streams.
+
+## Operator SDK and signed credit webhooks
+
+Added 25 December 2026. Three SDK calls cover integration: issue a
+customer W address, expect a payment and inspect what arrived, and
+verify inclusion against the anchored root. On credit, the operator
+backend receives one signed webhook instead of polling: HMAC SHA256
+over timestamp, event ID and body, a deterministic event ID from the
+chain event so redelivery dedupes, a 300 second timestamp window,
+constant time signature check, replay refusal, and bounded retries
+on 5xx only. Full payload, headers, send and receive examples and
+secret discipline are in `docs/OPERATOR.md`.
+
+```js
+import { OneTill } from './src/sdk.mjs';
+const till = new OneTill({ poolContractId: 'C...' });
+const address = till.issueAddress(7);
+const { expectation } = till.expectPayment({ customerId: 7, amountStroops: 5000000n });
+const verdict = till.inspect({ txHash, ledger, memo, events }, expectation, seenTxHashes);
+const payload = till.creditWebhook(depositEvent);
+await till.deliverWebhook({ url, payload, secret });
+```
+
+CI pins Node 24.22.1, installs stellar-cli 30.0.1, runs the contract
+tests and builds the contract Wasm with `stellar contract build`, so
+the judge path is proven from a clean checkout, not only locally.
 
 ## Licence
 

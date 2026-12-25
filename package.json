@@ -12,7 +12,9 @@
     "check": "npm test && npm run verify",
     "inspect": "node scripts/inspect-payment.mjs",
     "cheat": "node scripts/cheat-panel.mjs",
-    "coverage": "node --experimental-test-coverage --test test/*.test.mjs"
+    "coverage": "node --experimental-test-coverage --test test/*.test.mjs",
+    "usdc-epoch": "NODE_USE_ENV_PROXY=1 node scripts/usdc-epoch.mjs",
+    "live-check": "node scripts/live-check.mjs"
   },
   "dependencies": {
     "@stellar/stellar-sdk": "^17.5.0"
@@ -27,5 +29,11 @@
     "onetill-verify": "scripts/verify-evidence.mjs",
     "onetill-inspect": "scripts/inspect-payment.mjs"
   },
-  "license": "Apache-2.0"
+  "license": "Apache-2.0",
+  "exports": {
+    ".": "./src/sdk.mjs",
+    "./sdk": "./src/sdk.mjs",
+    "./webhook": "./src/webhook.mjs",
+    "./core": "./src/onetill.mjs"
+  }
 }
