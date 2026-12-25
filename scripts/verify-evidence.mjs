@@ -134,6 +134,37 @@ for (const f of [
   check(`pre period evidence preserved ${f}`, existsSync(f) && load(f).date.startsWith('2026-12-13'));
 }
 
+// 6b. Fresh USDC epoch, 25 December 2026: root recomputes from the
+//     credits recorded in the evidence, proofs verify, solvency exact,
+//     wrong asset and replay refusals recorded, first attempt FAIL kept.
+const usdcEpoch = load('evidence/usdc-epoch-2026-12-25.json');
+const usdcFirst = load('evidence/usdc-epoch-2026-12-25-firstattempt.json');
+check('usdc epoch dated 25 Dec 2026 and PASS, labelled not Circle USDC',
+  usdcEpoch.date.startsWith('2026-12-25') && usdcEpoch.result === 'PASS'
+  && /not Circle/.test(usdcEpoch.note), usdcEpoch.poolContract);
+const usdcCredits = new Map(Object.entries(usdcEpoch.credits).map(([k, v]) => [k, BigInt(v)]));
+const usdcTree = merkleSumTree(usdcCredits);
+check('usdc epoch root recomputes from evidence credits',
+  usdcTree.rootHash === usdcEpoch.rootHash, usdcTree.rootHash);
+check('usdc epoch liabilities recompute and pooled equals liabilities',
+  usdcTree.totalLiabilities === BigInt(usdcEpoch.totalLiabilities)
+  && usdcEpoch.pooledBalance === usdcEpoch.totalLiabilities
+  && usdcEpoch.solvent === true);
+let usdcProofs = 0;
+for (const id of usdcCredits.keys()) {
+  if (verifyInclusion(usdcTree.proofFor(id), usdcEpoch.rootHash, usdcEpoch.totalLiabilities)) usdcProofs++;
+}
+check('usdc epoch inclusion proofs verify 12 of 12',
+  usdcProofs === 12 && usdcEpoch.inclusionProofsVerified === 12, `${usdcProofs}/12`);
+check('usdc epoch 18 deposits credited, native wrong asset refused, 18 replays refused',
+  usdcEpoch.depositTxs.length === 18 && new Set(usdcEpoch.depositTxs).size === 18
+  && usdcEpoch.creditedReport.credited === 18 && usdcEpoch.creditedReport.wrongAsset === 1
+  && usdcEpoch.replayDuplicatesRefused === 18 && hex64(usdcEpoch.wrongAssetTx));
+check('usdc epoch anchor, activate and withdrawal tx hashes present',
+  [usdcEpoch.anchorTx, usdcEpoch.activateTx, usdcEpoch.withdrawalTx].every(hex64));
+check('usdc epoch first attempt preserved and labelled FAIL',
+  usdcFirst.result === 'FAIL' && /trustline/.test(usdcFirst.error));
+
 // 7. README carries the same identifiers and counts as the evidence, so
 //    a stale surface fails here instead of reaching a judge.
 const readme = readFileSync('README.md', 'utf8');
@@ -145,6 +176,8 @@ for (const [label, needle] of [
   ['kill test tx', kill.txHash],
   ['credited total', campaign.creditedTotal],
   ['pooled balance', campaign.pooledBalance],
+  ['usdc epoch pool contract', usdcEpoch.poolContract],
+  ['usdc epoch root hash', usdcEpoch.rootHash],
 ]) {
   check(`README carries ${label}`, readme.includes(needle));
 }

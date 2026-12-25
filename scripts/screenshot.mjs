@@ -49,6 +49,13 @@ assert(await desktop.textContent('#liabXlm') === '20.13928', 'liabilities count 
 assert(await desktop.textContent('#poolXlm') === '20.1393355', 'pooled counts up to 20.1393355 XLM');
 assert((await desktop.textContent('#screenState')) === 'NOT PAID', 'till starts NOT PAID');
 
+const qrUri = await desktop.evaluate(() => window.__onetillQrUri);
+const qrParsed = new URL(qrUri);
+assert(qrUri.startsWith('web+stellar:pay?'), 'QR encodes a SEP-7 pay URI');
+assert(qrParsed.searchParams.get('destination') ===
+  (await desktop.textContent('#tillWAddress')).trim(), 'QR destination is the customer W address');
+assert(qrParsed.searchParams.get('amount') === '2.5000000', 'QR amount matches the invoice exactly');
+
 await desktop.click('#btnPartial');
 await desktop.waitForTimeout(600);
 assert((await desktop.textContent('#screenState')) === 'NOT PAID', 'partial payment stays NOT PAID');
