@@ -1,5 +1,10 @@
 # OneTill
 
+[![CI](https://github.com/Godson-droid/onetill/actions/workflows/ci.yml/badge.svg)](https://github.com/Godson-droid/onetill/actions/workflows/ci.yml)
+
+Muxed merchant pool: one pooled Stellar contract, a muxed W deposit
+address per customer, a subledger anyone can recompute.
+
 One pooled Stellar contract, a deposit address per customer, and a
 subledger anyone can recompute.
 
@@ -230,6 +235,26 @@ await till.deliverWebhook({ url, payload, secret });
 CI pins Node 24.22.1, installs stellar-cli 30.0.1, runs the contract
 tests and builds the contract Wasm with `stellar contract build`, so
 the judge path is proven from a clean checkout, not only locally.
+
+## Explorer links, Stellar testnet
+
+Fresh proof first, 25 December 2026:
+
+- Judge rerun pool: https://stellar.expert/explorer/testnet/contract/CBQATBRHWH5QY4DYBDZPXSCN7GQVTB7366VI7D5IWEZKIN3WHTBKFXG4
+- USDC epoch pool: https://stellar.expert/explorer/testnet/contract/CAFCWUVULEF5JDP2PJ5AY6IQAAAWWKLWW7KGCH4KGURKTNGZICUMFW3G
+- Live exact payment, customer 7, 0.2500000 XLM, PAID: https://stellar.expert/explorer/testnet/tx/8a18b934dad0622f18a9a11f7092e2c0aa88493bc56b95b982ae55248378c7d1
+- Live one stroop short payment, NOT PAID: https://stellar.expert/explorer/testnet/tx/716fc37bffa25b8008ed979263708d55a086ec3b34ef7628a5006a8677913a0c
+- CI runs: https://github.com/Godson-droid/onetill/actions/workflows/ci.yml
+
+Campaign, 14 December 2026:
+
+- Campaign pool: https://stellar.expert/explorer/testnet/contract/CCTKVHYH7Z27VCKBHNWJJLV4Z6TEV6BOGARVCR6RWKNAJJPF7X4725ID
+- Kill test transaction: https://stellar.expert/explorer/testnet/tx/e1d1d1bca4bc2b8399f7949e39d5a9c34fdadac5d904a4de0e63ba6534cb7b67
+- Judge pool, 14 December: https://stellar.expert/explorer/testnet/contract/CA7CDRXC2TAP7YNRAZS6UYMTD3MDU5TUJCENDB7NIGMHGMCJUJEFIDJY
+
+The demo default invoice is 0.2500000 XLM for customer 7, matching the
+live exact payment above, and the scannable SEP-7 QR encodes that same
+amount and W address.
 
 ## Licence
 
