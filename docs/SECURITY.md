@@ -98,8 +98,10 @@ active liabilities cap. A compromised guardian key can block roots.
 Neither key is protected by this code; production key custody is an
 operations decision outside this build.
 
-Asset and network risk. Proof is testnet only, in native XLM plus a
-test issued USDC asset that is not Circle USDC. Customers must hold
+Asset and network risk. Proof is testnet only, in native XLM, a test
+issued USDC asset that is not Circle USDC, and official Circle
+Stellar testnet USDC acquired on the testnet DEX. Testnet USDC has no
+real world value. Customers must hold
 or receive a Stellar asset. Mainnet fees, trustlines, asset issuer
 risk and SAC behaviour under load are unmeasured.
 

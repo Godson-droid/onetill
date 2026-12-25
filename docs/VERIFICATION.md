@@ -25,11 +25,12 @@ against a naive model under 300 shuffled hostile event streams, and
 2,000 random till events that pay only on an exact match. Seeds are
 fixed, so any failure reproduces exactly.
 
-`npm run verify` runs 52 checks with no network. It confirms the
+`npm run verify` runs 60 checks with no network. It confirms the
 evidence files match their recorded SHA256 hashes, recomputes the
-campaign, judge and USDC epoch Merkle sum roots and matches them
-against the anchored roots, verifies all 122 inclusion proofs
-(100 campaign, 10 judge and 12 USDC epoch) against those roots, checks the counts and solvency arithmetic agree
+campaign, judge, test issued USDC epoch and Circle USDC epoch Merkle
+sum roots and matches them against the anchored roots, verifies all
+134 inclusion proofs (100 campaign, 10 judge, 12 test issued USDC
+epoch and 12 Circle USDC epoch) against those roots, checks the counts and solvency arithmetic agree
 with each other, confirms the failed first judge attempt and the
 13 December pre period evidence are still preserved and labelled,
 and confirms the README carries the same contract IDs, root and
@@ -136,6 +137,18 @@ Negatives and earlier work, preserved and labelled:
 - `evidence/usdc-epoch-2026-12-25-firstattempt.json`: FAIL,
   preserved. The first run stopped at the withdrawal step because
   the operator account had no USDC trustline.
+- `evidence/circle-usdc-epoch-2026-12-25.json`: Circle USDC epoch on
+  25 December 2026, official Circle Stellar testnet issuer
+  GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5, SAC
+  CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA, acquired
+  on the testnet DEX by path payment because the Circle faucet is a
+  web captcha flow with no API, pool
+  CA5PAGIFV7XLPZ3SSH2566LFDO6G5SPIYTY6YEZ37UQKGXPW4POOUEFB,
+  18 deposits to 12 customers credited exactly, wrong asset and
+  replay refusals, root anchored and activated, inclusion proofs
+  12 of 12, pooled balance equal to liabilities, withdrawal inside
+  the cap settled and over cap refused, PASS. Testnet USDC only, no
+  real world value.
 - `evidence/SHA256SUMS`: SHA256 hash of every evidence file above,
   checked by `npm run verify`.
 
