@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-13T17:58:52.191Z",
+  "network": "testnet",
+  "sac": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "wAddress": "WDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCAAAAAAAAAFECGFOY",
+  "muxedId": "42001",
+  "amountStroops": "10000000",
+  "from": "GDB7ABMVP7X6XQIVQN2Y5GR3QUD7XLT76BCOY4PUIWPPUBER4ECEB5Y4",
+  "txHash": "87aba406b1623210dbcc723bd8160ff19df9303a302145aea1c1f205d3774650",
+  "ledger": 6232216,
+  "events": [
+    {
+      "topics": [
+        "transfer",
+        "GDB7ABMVP7X6XQIVQN2Y5GR3QUD7XLT76BCOY4PUIWPPUBER4ECEB5Y4",
+        "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+        "native"
+      ],
+      "data": {
+        "amount": "10000000",
+        "to_muxed_id": "42001"
+      }
+    }
+  ],
+  "killTestPass": true
+}

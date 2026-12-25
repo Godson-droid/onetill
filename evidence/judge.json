@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-14T16:18:42.363Z",
+  "network": "testnet",
+  "watcherDelayLedgers": 3,
+  "operator": "GARVLWYQJP7DZW6JIK6U2FBMU2DO5ZEEVWC6TWMYR22GJMHPEDMIUF2K",
+  "guardian": "GA6OYCS6IN2K4W4OPEFVNTEMEPYSSLZVNEUQVLOPKBP5WMJN6DJVBUPC",
+  "poolContract": "CA7CDRXC2TAP7YNRAZS6UYMTD3MDU5TUJCENDB7NIGMHGMCJUJEFIDJY",
+  "deployTx": "1155feb92b2e778289476d2bd03f5f24de7190b7ccecbf7c33dbd95018c60d41",
+  "initTx": "b66de315f8360287479f5e8a7baf762e97c2be7e69c393b6b832d1446b7b55f7",
+  "customers": 10,
+  "totalLiabilities": "10006105",
+  "rootHash": "848e06eea715ee7485fae163c509a2ec1f0b2e0fbfbb56ddb5bd5810acea1eb3",
+  "falseRootProposeTx": "8c31063130f184a5f5bbcf8da492ca036a9fce00fda9d820c63aa65b435caeda",
+  "guardianVetoTx": "02b1b6ba25bb6cb3c697ef84a0c0fe2341570dae820e8a92c0e9d5241f56775c",
+  "trueRootProposeTx": "db58f141f62daa6899332a0ec5450189945a0bc148e3b0c0fabcdcfc25ac92f5",
+  "activatesAtLedger": 6248313,
+  "activateTx": "8a4f0fce125db61e5c3ecdf46d7e06fbc2c20d24b846e50dc4d65d918926b0df",
+  "inclusionProofsVerified": 10,
+  "withdrawalTx": "415fe3a17aa16355800a039b3fbeaa5fcbf70e78f9ef9aeaefa5011a792e4c8c",
+  "withdrawalAmount": "500000",
+  "usdc": {
+    "note": "test issued USDC, not Circle USDC",
+    "issuer": "GARVLWYQJP7DZW6JIK6U2FBMU2DO5ZEEVWC6TWMYR22GJMHPEDMIUF2K",
+    "sac": "CDTD6MNOKIAL64IJ6MMNQ4AHCWLHVGU6D3OA74IPG4JO2VFIVHM4KZIE",
+    "sacDeployTx": null,
+    "sacReused": true,
+    "channel": "GBVFMRKRWIC6726NST4FH4YWHYPYZMTJDIY5I3257OPNQTBBGEAYYJF2",
+    "channelPaymentTx": "e2e6e07d49f422d59ae7975cdc73762a60b8a62f4e92bc3a6a56ae3eec0f4e6c",
+    "depositTx": "0aeb443c038e182d968977cd27fae886a84dd68b37eaa5cd1aceff762549137c",
+    "muxedId": "42"
+  },
+  "result": "PASS"
+}

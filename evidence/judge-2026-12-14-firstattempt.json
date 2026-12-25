@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-14T16:16:41.139Z",
+  "network": "testnet",
+  "watcherDelayLedgers": 3,
+  "operator": "GARVLWYQJP7DZW6JIK6U2FBMU2DO5ZEEVWC6TWMYR22GJMHPEDMIUF2K",
+  "guardian": "GA6OYCS6IN2K4W4OPEFVNTEMEPYSSLZVNEUQVLOPKBP5WMJN6DJVBUPC",
+  "poolContract": "CBD32E5GNGIDLP3YNU2PY7I4C7ENH6AX5XPVNVOCUNGJB2C4SJCK6J3Y",
+  "deployTx": "d15770645a516cad3fe9abfec349534ef7116660c1793db069dd36548d946a4e",
+  "initTx": "48c6e213b7b4f0329641126a062adc2a897a2b12572e5d8750f8fc4b01f160a1",
+  "customers": 10,
+  "totalLiabilities": "10006105",
+  "rootHash": "848e06eea715ee7485fae163c509a2ec1f0b2e0fbfbb56ddb5bd5810acea1eb3",
+  "falseRootProposeTx": "6044430ac77fb8f31ff1f50385d9d974f1257f4f6442fd002d8866a3d8aea773",
+  "guardianVetoTx": "9a68f45a592ec0058ac60bda93cbea73d5ed8b796db76d1314eb2cc99b9d1ed3",
+  "trueRootProposeTx": "2f19aa95e1c015d07776ba634f19e0d6b8f0515edd761c21b06e47f3112debcc",
+  "activatesAtLedger": 6248289,
+  "activateTx": "7a95c4010bae560f501588abc57ad8efb6a2d2944aa71aab085bf417b960b4f2",
+  "inclusionProofsVerified": 10,
+  "withdrawalTx": "71f6dec9ef3b489fa0949df81f674cd2531f382d9ee20ad86cb2dfcafb5d6e4b",
+  "withdrawalAmount": "500000",
+  "usdcError": "HostError: Error(Storage, ExistingValue)",
+  "result": "FAIL"
+}
