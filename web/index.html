@@ -37,7 +37,7 @@
   <main class="main">
     <header class="topbar">
       <div>
-        <p class="crumb">Merchant pool · In period campaign of 14 Dec 2026</p>
+        <p class="crumb">Muxed merchant pool · Fresh proof 25 Dec 2026 · Campaign 14 Dec 2026</p>
         <h1>One pool. A hundred customers.<br>Every stroop accounted for.</h1>
       </div>
       <div class="topBadge">
@@ -52,24 +52,36 @@
       anyone from public chain events, and a Merkle sum tree root anchored on chain commits to every balance
       and to total liabilities at once.</p>
 
+    <section class="freshStrip" aria-label="Fresh proof, 25 December 2026">
+      <p class="freshHead">Fresh proof first · 25 Dec 2026 <span>above the 14 Dec campaign below</span></p>
+      <div class="freshGrid">
+        <a target="_blank" rel="noopener" href="https://stellar.expert/explorer/testnet/contract/CBQATBRHWH5QY4DYBDZPXSCN7GQVTB7366VI7D5IWEZKIN3WHTBKFXG4"><strong>Judge rerun 14/14</strong><span>Fresh pool CBQATBRH…FXG4, guardian veto, watcher delay</span></a>
+        <a target="_blank" rel="noopener" href="https://stellar.expert/explorer/testnet/contract/CAFCWUVULEF5JDP2PJ5AY6IQAAAWWKLWW7KGCH4KGURKTNGZICUMFW3G"><strong>USDC epoch exact</strong><span>18 deposits, 12 customers, proofs 12/12, pooled equals liabilities</span></a>
+        <a href="#till"><strong>Live QR till</strong><span>Scannable SEP-7 QR, default invoice 0.2500000 XLM, pay live in browser</span></a>
+        <a target="_blank" rel="noopener" href="https://stellar.expert/explorer/testnet/tx/8a18b934dad0622f18a9a11f7092e2c0aa88493bc56b95b982ae55248378c7d1"><strong>Live exact PAID</strong><span>Customer 7, 0.2500000 XLM, muxed id read from the event</span></a>
+        <a target="_blank" rel="noopener" href="https://github.com/Godson-droid/onetill#payment-proof-inspector-and-cheat-panel"><strong>Inspector + cheat panel</strong><span>Named refusals, hash chained receipts, 15/15 cheats refused</span></a>
+        <a target="_blank" rel="noopener" href="https://github.com/Godson-droid/onetill/blob/main/docs/OPERATOR.md"><strong>SDK + signed webhook</strong><span>Three calls to integrate, deduped credit events, replay refused</span></a>
+      </div>
+    </section>
+
     <!-- ============ SOLVENCY HERO ============ -->
     <section id="solvency" class="hero">
       <div class="heroGlow" aria-hidden="true"></div>
       <div class="heroGrid">
         <div class="heroNumbers">
           <p class="eyebrow">Liabilities owed to customers</p>
-          <p class="bigNumber"><span id="liabXlm">0</span><span class="unit">XLM</span></p>
+          <p class="bigNumber"><span id="liabXlm">20.13928</span><span class="unit">XLM</span></p>
           <p class="stroops"><span id="liabStroops">…</span> stroops · 100 customers · 200 deposits</p>
 
           <div class="heroPair">
             <div>
               <span>Pooled on chain</span>
-              <strong><span id="poolXlm">0</span> XLM</strong>
+              <strong><span id="poolXlm">20.1393355</span> XLM</strong>
               <small><span id="poolStroops">…</span> stroops</small>
             </div>
             <div>
               <span>Surplus</span>
-              <strong class="mint">+<span id="surplusStroops">…</span> stroops</strong>
+              <strong class="mint">+<span id="surplusStroops">555</span> stroops</strong>
               <small>one plain deposit, unallocated</small>
             </div>
           </div>
@@ -96,7 +108,7 @@
               <p class="eyebrow light">Cumulative credited deposits</p>
               <p class="chartSub">Replay of the 200 campaign deposits, in order</p>
             </div>
-            <span class="chartNow" id="chartNow">0.00000 XLM</span>
+            <span class="chartNow" id="chartNow">20.13928 XLM</span>
           </div>
           <canvas id="chart" width="720" height="340" aria-label="Animated chart of cumulative credited deposits rising to 20.13928 XLM"></canvas>
           <div class="chartFoot">
@@ -151,7 +163,7 @@
           </label>
           <label class="field">
             <span>Invoice amount (XLM)</span>
-            <input id="tillAmount" type="text" inputmode="decimal" value="2.5000000">
+            <input id="tillAmount" type="text" inputmode="decimal" value="0.2500000">
           </label>
           <div class="payTo">
             <canvas id="payQr" class="payQr" width="168" height="168" role="img"
@@ -182,7 +194,7 @@
         <div class="tillScreen" id="tillScreen">
           <p class="screenLabel">Till screen · what staff see</p>
           <p class="screenState" id="screenState" aria-live="polite">NOT PAID</p>
-          <p class="screenAmount" id="screenAmount">2.5000000 XLM</p>
+          <p class="screenAmount" id="screenAmount">0.2500000 XLM</p>
           <p class="screenMeta" id="screenMeta">Waiting for an exact deposit to the W address of customer 7.</p>
           <p class="screenReason" id="screenReason"></p>
           <ul class="screenChecks" id="screenChecks">
@@ -244,7 +256,7 @@
           <p class="eyebrow dark">Evidence · Stellar testnet</p>
           <h2>Measured, not promised</h2>
         </div>
-        <p class="sectionNote">Every number here comes from the campaign evidence files and recomputes from
+        <p class="sectionNote">Fresh 25 Dec links sit first below. Campaign numbers come from the evidence files and recomputes from
           the same code that built this page. The generator refuses to build the page if the recomputed root
           differs from the anchored root.</p>
       </div>

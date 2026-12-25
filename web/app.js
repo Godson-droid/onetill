@@ -23,20 +23,11 @@ $('reconPoolVal').textContent = fmtInt(C.pooledBalanceStroops);
 $('proofRootHash').textContent = C.rootHash;
 $('proofAnchorLink').href = EXPLORER + '/tx/' + C.anchorTx;
 
-function countUp(el, target, decimals, ms) {
-  if (REDUCED) { el.textContent = target.toFixed(decimals); return; }
-  const start = performance.now();
-  const tick = now => {
-    const t = Math.min(1, (now - start) / ms);
-    const eased = 1 - Math.pow(1 - t, 3);
-    el.textContent = (target * eased).toFixed(decimals);
-    if (t < 1) requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-}
-countUp($('liabXlm'), Number(stroopsToXlm(C.totalLiabilitiesStroops)), 5, 1700);
-countUp($('poolXlm'), Number(stroopsToXlm(C.pooledBalanceStroops)), 7, 1700);
-countUp($('surplusStroops'), Number(C.surplusStroops), 0, 1700);
+// First paint must already be correct: set final values, no count up
+// through wrong liabilities. Motion lives in the ticker and pulse.
+$('liabXlm').textContent = Number(stroopsToXlm(C.totalLiabilitiesStroops)).toFixed(5);
+$('poolXlm').textContent = stroopsToXlm(C.pooledBalanceStroops);
+$('surplusStroops').textContent = fmtInt(C.surplusStroops);
 requestAnimationFrame(() => {
   $('reconLiab').style.width = (Number(C.totalLiabilitiesStroops) / Number(C.pooledBalanceStroops) * 100) + '%';
   $('reconPool').style.width = '100%';
@@ -51,7 +42,7 @@ const cumulative = [];
 const canvas = $('chart'), ctx = canvas.getContext('2d');
 canvas.width = 1440; canvas.height = 680; // retina backing store, CSS scales it
 const CHART_MS = 2600;
-const chartStart = performance.now() - (REDUCED ? CHART_MS : 0);
+const chartStart = performance.now() - CHART_MS; // full curve on first paint
 function drawChart(now) {
   const t = Math.min(1, (now - chartStart) / CHART_MS);
   const shown = Math.max(2, Math.floor(cumulative.length * (1 - Math.pow(1 - t, 2))));
@@ -342,6 +333,10 @@ $('evidenceStrip').innerHTML = cells.map(([big, small]) =>
   '<div class="evCell"><strong>' + big + '</strong><span>' + small + '</span></div>').join('');
 
 const links = [
+  ['25 Dec judge pool', 'CBQATBRHWH5QY4DYBDZPXSCN7GQVTB7366VI7D5IWEZKIN3WHTBKFXG4', 'contract'],
+  ['25 Dec USDC epoch pool', 'CAFCWUVULEF5JDP2PJ5AY6IQAAAWWKLWW7KGCH4KGURKTNGZICUMFW3G', 'contract'],
+  ['25 Dec live exact PAID tx', '8a18b934dad0622f18a9a11f7092e2c0aa88493bc56b95b982ae55248378c7d1'],
+  ['25 Dec one stroop short tx', '716fc37bffa25b8008ed979263708d55a086ec3b34ef7628a5006a8677913a0c'],
   ['Anchor transaction', C.anchorTx],
   ['Withdrawal transaction', C.withdrawalTx],
   ['Plain unallocated deposit', C.plainDepositTx],
@@ -349,8 +344,8 @@ const links = [
   ...C.sampleDepositTxs.slice(0, 3).map((h, i) => ['Sample deposit ' + (i + 1) + ' of ' + C.depositTxCount, h]),
 ];
 $('evidenceLinks').innerHTML =
-  links.map(([label, hash]) =>
-    '<a target="_blank" rel="noopener" href="' + EXPLORER + '/tx/' + hash + '">' + label + ' · ' + shortHash(hash) + ' ↗</a>').join('') +
+  links.map(([label, hash, kind]) =>
+    '<a target="_blank" rel="noopener" href="' + EXPLORER + '/' + (kind || 'tx') + '/' + hash + '">' + label + ' · ' + shortHash(hash) + ' ↗</a>').join('') +
   '<a target="_blank" rel="noopener" href="' + EXPLORER + '/contract/' + D.poolContract + '">Pool contract · ' + shortAddr(D.poolContract) + ' ↗</a>';
 
 /* ---------- sidebar active section follows scroll ---------- */
