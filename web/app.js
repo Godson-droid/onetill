@@ -334,7 +334,9 @@ $('evidenceStrip').innerHTML = cells.map(([big, small]) =>
 
 const links = [
   ['25 Dec judge pool', 'CBQATBRHWH5QY4DYBDZPXSCN7GQVTB7366VI7D5IWEZKIN3WHTBKFXG4', 'contract'],
-  ['25 Dec USDC epoch pool', 'CAFCWUVULEF5JDP2PJ5AY6IQAAAWWKLWW7KGCH4KGURKTNGZICUMFW3G', 'contract'],
+  ['25 Dec Circle USDC epoch pool', 'CA5PAGIFV7XLPZ3SSH2566LFDO6G5SPIYTY6YEZ37UQKGXPW4POOUEFB', 'contract'],
+  ['25 Dec Circle USDC acquisition tx', '188258e837eaeabcb0d53bf5877d4f16764990ca0fe8e3c84735de17e9dc4010'],
+  ['25 Dec test issued USDC epoch pool', 'CAFCWUVULEF5JDP2PJ5AY6IQAAAWWKLWW7KGCH4KGURKTNGZICUMFW3G', 'contract'],
   ['25 Dec live exact PAID tx', '8a18b934dad0622f18a9a11f7092e2c0aa88493bc56b95b982ae55248378c7d1'],
   ['25 Dec one stroop short tx', '716fc37bffa25b8008ed979263708d55a086ec3b34ef7628a5006a8677913a0c'],
   ['Anchor transaction', C.anchorTx],

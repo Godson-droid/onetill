@@ -1,0 +1,173 @@
+{
+  "date": "2026-12-25T20:11:56.021Z",
+  "network": "testnet",
+  "asset": "USDC",
+  "note": "Circle testnet USDC, official issuer, test funds with no real world value. Acquired on Stellar testnet DEX by path payment because Circle faucet is web captcha with no API. Fresh pool, ephemeral keys.",
+  "circleIssuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+  "circleDocs": "https://developers.circle.com/stablecoins/quickstarts/transfer-usdc-stellar",
+  "acquisition": "Stellar testnet DEX path payment strict send, XLM to Circle USDC",
+  "watcherDelayLedgers": 3,
+  "operator": "GCWXZDSDHM5TIACSITG37DU7B74GPJN6VEWQEZER3RWIBAXN7JFGOEPE",
+  "guardian": "GCDWKBTIRUKRW6AKF2JOBQE4323DKE5UEFUEF3TNTOQJCTSQX5DHA5HD",
+  "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+  "payer": "GCEBCVH4LNNUMNT5CBFHOOYAYQTXQGJCBKHKSYZKMRVVHRJZM7KWO5LS",
+  "usdcSac": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+  "acquisitionTx": "188258e837eaeabcb0d53bf5877d4f16764990ca0fe8e3c84735de17e9dc4010",
+  "acquisitionSendXlm": "20",
+  "payerCircleUsdcBalance": "34.7380444",
+  "poolContract": "CA5PAGIFV7XLPZ3SSH2566LFDO6G5SPIYTY6YEZ37UQKGXPW4POOUEFB",
+  "deployTx": "51c5b145607ea94932f2d609432c33204ba9887d2a57eaf72ccc01e2d381b173",
+  "initTx": "4f1769557bda68ed6ba1cf3ee215beedebf71d6ea72a504e79aa00d80d0e749c",
+  "depositSchedule": [
+    {
+      "customer": 1,
+      "amountStroops": "5137000",
+      "txHash": "09f8180c92e44b1a7309735c2fc1beb65fff3f7ddf71fd22c8c93faecda6fd81"
+    },
+    {
+      "customer": 1,
+      "amountStroops": "5228000",
+      "txHash": "5e48c4af44b0b1fb99cb16b7c8995d97b07a57be7558ce0c680a73f9467c8799"
+    },
+    {
+      "customer": 2,
+      "amountStroops": "5274000",
+      "txHash": "5da8185275340396695322207034b53bc377f8f204289a862d35703da3721b34"
+    },
+    {
+      "customer": 2,
+      "amountStroops": "5365000",
+      "txHash": "eea662aea79597bdaf73e5f3ce555235111102f619c7fc04477aceb0301300d2"
+    },
+    {
+      "customer": 3,
+      "amountStroops": "5411000",
+      "txHash": "51008dd93a7f2b1c5dccb83e6eb1052b282d3c3041fa91e57ac66e24432ac17d"
+    },
+    {
+      "customer": 3,
+      "amountStroops": "5502000",
+      "txHash": "64a6399d4fb591bb9caa280b40576dc2715f733f26e90011e9b27e65c339ca59"
+    },
+    {
+      "customer": 4,
+      "amountStroops": "5548000",
+      "txHash": "d6b0d4a4e6f6415eb664453edd81287d93908fdcf6a669140ab23c3f8b4bac6a"
+    },
+    {
+      "customer": 4,
+      "amountStroops": "5639000",
+      "txHash": "92c2b0cbb5421b88511e7bc52f4e8359178d680716cbe828da29b97a7886aec0"
+    },
+    {
+      "customer": 5,
+      "amountStroops": "5685000",
+      "txHash": "5c9608f6213407e116511c165f7bfc65d07a5e0713518993b03bca68a5ce9039"
+    },
+    {
+      "customer": 5,
+      "amountStroops": "5776000",
+      "txHash": "42d22a84890677a1448ebf32f47a60e6bc0acb60e6e213363231508263b8e1a7"
+    },
+    {
+      "customer": 6,
+      "amountStroops": "5822000",
+      "txHash": "89f23e3f859f57f9aa17e5717df8a56c137eb3f6f87dcc88c6deb8c49d838df5"
+    },
+    {
+      "customer": 6,
+      "amountStroops": "5913000",
+      "txHash": "367fce0c8471664a2935a7e51d16cd178133173a4c87b2ebb4d0458042668afb"
+    },
+    {
+      "customer": 7,
+      "amountStroops": "5959000",
+      "txHash": "27f97f7a1f394181bc9d38e72dfed9fe7860c739499fff274c8d26986b2338b3"
+    },
+    {
+      "customer": 8,
+      "amountStroops": "6096000",
+      "txHash": "227e0c92671ad23d2486a286e999ece17afcc51ed3cb95496fc8f36a702751dc"
+    },
+    {
+      "customer": 9,
+      "amountStroops": "6233000",
+      "txHash": "194157fa84085e36e5e2ad2b463b5a87579e773fcb0e1857d44afaf6de12bce1"
+    },
+    {
+      "customer": 10,
+      "amountStroops": "6370000",
+      "txHash": "6aa16592567956eef8e56a5e5b38d30c22ddb8abf6b4b57444b3f018437f0935"
+    },
+    {
+      "customer": 11,
+      "amountStroops": "6507000",
+      "txHash": "e73767e9390d450619e07cf11e8935a5d5a745e5f44b33bc9d7e67ca617c7d03"
+    },
+    {
+      "customer": 12,
+      "amountStroops": "6644000",
+      "txHash": "7a55e1ff942cda352bba79af7685a7d84c4f36b37c75f10f3257e9c449263e18"
+    }
+  ],
+  "depositTxs": [
+    "09f8180c92e44b1a7309735c2fc1beb65fff3f7ddf71fd22c8c93faecda6fd81",
+    "5e48c4af44b0b1fb99cb16b7c8995d97b07a57be7558ce0c680a73f9467c8799",
+    "5da8185275340396695322207034b53bc377f8f204289a862d35703da3721b34",
+    "eea662aea79597bdaf73e5f3ce555235111102f619c7fc04477aceb0301300d2",
+    "51008dd93a7f2b1c5dccb83e6eb1052b282d3c3041fa91e57ac66e24432ac17d",
+    "64a6399d4fb591bb9caa280b40576dc2715f733f26e90011e9b27e65c339ca59",
+    "d6b0d4a4e6f6415eb664453edd81287d93908fdcf6a669140ab23c3f8b4bac6a",
+    "92c2b0cbb5421b88511e7bc52f4e8359178d680716cbe828da29b97a7886aec0",
+    "5c9608f6213407e116511c165f7bfc65d07a5e0713518993b03bca68a5ce9039",
+    "42d22a84890677a1448ebf32f47a60e6bc0acb60e6e213363231508263b8e1a7",
+    "89f23e3f859f57f9aa17e5717df8a56c137eb3f6f87dcc88c6deb8c49d838df5",
+    "367fce0c8471664a2935a7e51d16cd178133173a4c87b2ebb4d0458042668afb",
+    "27f97f7a1f394181bc9d38e72dfed9fe7860c739499fff274c8d26986b2338b3",
+    "227e0c92671ad23d2486a286e999ece17afcc51ed3cb95496fc8f36a702751dc",
+    "194157fa84085e36e5e2ad2b463b5a87579e773fcb0e1857d44afaf6de12bce1",
+    "6aa16592567956eef8e56a5e5b38d30c22ddb8abf6b4b57444b3f018437f0935",
+    "e73767e9390d450619e07cf11e8935a5d5a745e5f44b33bc9d7e67ca617c7d03",
+    "7a55e1ff942cda352bba79af7685a7d84c4f36b37c75f10f3257e9c449263e18"
+  ],
+  "wrongAssetTx": "61a8257db37ba8d88115f71bd1e0159a99aa56481398552794fba3c86fe3ebdd",
+  "creditedReport": {
+    "credited": 18,
+    "duplicates": 0,
+    "unallocated": 0,
+    "unknownId": 0,
+    "wrongPool": 0,
+    "wrongAsset": 1,
+    "invalid": 0
+  },
+  "creditedTotal": "104109000",
+  "expectedTotal": "104109000",
+  "credits": {
+    "1": "10365000",
+    "2": "10639000",
+    "3": "10913000",
+    "4": "11187000",
+    "5": "11461000",
+    "6": "11735000",
+    "7": "5959000",
+    "8": "6096000",
+    "9": "6233000",
+    "10": "6370000",
+    "11": "6507000",
+    "12": "6644000"
+  },
+  "replayDuplicatesRefused": 18,
+  "customers": 12,
+  "totalLiabilities": "104109000",
+  "rootHash": "fda1479bac438e715893bb58812787e1c54bc8d388915365741ab22d086d6b8d",
+  "anchorTx": "2d20df812719ed646ce723f83159d879f1f3d637ee9e494eed7da818de49e49a",
+  "activatesAtLedger": 6441200,
+  "activateTx": "96b4e07b9bd1c7771abce8ce94c7baa939bcbe53e8ca0be282651000bf830031",
+  "inclusionProofsVerified": 12,
+  "pooledBalance": "104109000",
+  "solvent": true,
+  "withdrawalTx": "4481784c2a38e8af7c29a275d7a09f8707219564dbf135091ba7c21bea17c0e6",
+  "withdrawalAmount": "1000000",
+  "pooledBalanceAfterWithdrawal": "103109000",
+  "result": "PASS"
+}
