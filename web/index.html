@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OneTill · One pool, a W address per customer, every stroop accounted for</title>
+<meta name="description" content="OneTill pools customer deposits in one Stellar smart account, gives every customer a W deposit address, and anchors a Merkle sum tree so anyone can recompute the subledger and check solvency to the stroop.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brandMark" aria-hidden="true"><span></span></span>
+      <div>
+        <strong>OneTill</strong>
+        <small>Stellar testnet</small>
+      </div>
+    </div>
+    <nav class="sideNav" aria-label="Sections">
+      <a href="#solvency" class="active">Solvency</a>
+      <a href="#till">Staff till</a>
+      <a href="#ledger">Customer ledger</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#market">Market</a>
+      <a href="#limits">Honest limits</a>
+    </nav>
+    <div class="sidePool">
+      <span class="sideLabel">Pool contract</span>
+      <code id="sidePoolId">…</code>
+      <a id="sidePoolLink" target="_blank" rel="noopener">View contract on Stellar Expert</a>
+      <div class="sideStatus"><span class="pulseDot"></span> Root anchored on chain</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <p class="crumb">Merchant pool · In period campaign of 14 Dec 2026</p>
+        <h1>One pool. A hundred customers.<br>Every stroop accounted for.</h1>
+      </div>
+      <div class="topBadge">
+        <span class="pulseDot"></span>
+        <div><strong>Solvent</strong><small id="topSurplus">surplus …</small></div>
+      </div>
+    </header>
+
+    <p class="lede">OneTill holds customer money in a single pooled Stellar smart account and gives every
+      customer their own <strong>W deposit address</strong>, a muxed contract address that carries the customer
+      number inside it. Deposits land in the pool already labelled, so the subledger can be recomputed by
+      anyone from public chain events, and a Merkle sum tree root anchored on chain commits to every balance
+      and to total liabilities at once.</p>
+
+    <!-- ============ SOLVENCY HERO ============ -->
+    <section id="solvency" class="hero">
+      <div class="heroGlow" aria-hidden="true"></div>
+      <div class="heroGrid">
+        <div class="heroNumbers">
+          <p class="eyebrow">Liabilities owed to customers</p>
+          <p class="bigNumber"><span id="liabXlm">0</span><span class="unit">XLM</span></p>
+          <p class="stroops"><span id="liabStroops">…</span> stroops · 100 customers · 200 deposits</p>
+
+          <div class="heroPair">
+            <div>
+              <span>Pooled on chain</span>
+              <strong><span id="poolXlm">0</span> XLM</strong>
+              <small><span id="poolStroops">…</span> stroops</small>
+            </div>
+            <div>
+              <span>Surplus</span>
+              <strong class="mint">+<span id="surplusStroops">…</span> stroops</strong>
+              <small>one plain deposit, unallocated</small>
+            </div>
+          </div>
+
+          <div class="recon" aria-label="Liabilities against pooled balance">
+            <div class="reconRow">
+              <span>Liabilities</span>
+              <div class="reconTrack"><div class="reconFill liab" id="reconLiab"></div></div>
+              <code id="reconLiabVal">…</code>
+            </div>
+            <div class="reconRow">
+              <span>Pooled</span>
+              <div class="reconTrack"><div class="reconFill pool" id="reconPool"></div></div>
+              <code id="reconPoolVal">…</code>
+            </div>
+            <p class="reconNote">Bars drawn to scale. The surplus of 555 stroops is real and far too small
+              to see at this scale, which is the point: the pool reconciles to the stroop.</p>
+          </div>
+        </div>
+
+        <div class="heroChart">
+          <div class="chartHead">
+            <div>
+              <p class="eyebrow light">Cumulative credited deposits</p>
+              <p class="chartSub">Replay of the 200 campaign deposits, in order</p>
+            </div>
+            <span class="chartNow" id="chartNow">0.00000 XLM</span>
+          </div>
+          <canvas id="chart" width="720" height="340" aria-label="Animated chart of cumulative credited deposits rising to 20.13928 XLM"></canvas>
+          <div class="chartFoot">
+            <span>deposit 1</span><span id="chartMid">deposit 100</span><span>deposit 200</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tickerWrap" aria-label="Live replay ticker of campaign deposits">
+        <span class="tickerTag">REPLAY</span>
+        <div class="tickerViewport"><div class="tickerTrack" id="ticker" aria-hidden="true"></div></div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="how">
+      <div class="howStep"><span class="howNum">1</span>
+        <h3>Pay the W address</h3>
+        <p>Each customer gets a W address derived from the pool contract and their customer number. No memo to forget, no reference to mistype.</p></div>
+      <div class="howArrow" aria-hidden="true">→</div>
+      <div class="howStep"><span class="howNum">2</span>
+        <h3>Credit from chain events</h3>
+        <p>The transfer event carries the customer number. Anyone can replay the events and rebuild the same subledger. Replays are refused, plain deposits stay unallocated.</p></div>
+      <div class="howArrow" aria-hidden="true">→</div>
+      <div class="howStep"><span class="howNum">3</span>
+        <h3>Prove it against the root</h3>
+        <p>The operator anchors a Merkle sum tree root on chain. Every customer can verify their balance is inside it, in this page, with no trust in the operator.</p></div>
+    </section>
+
+    <!-- ============ TILL ============ -->
+    <section id="till" class="tillSection">
+      <div class="sectionHead">
+        <div>
+          <p class="eyebrow dark">Staff till · Point of sale</p>
+          <h2>The screen flips only on an exact on chain match</h2>
+        </div>
+        <p class="sectionNote">Try the attacks staff actually face. A screenshot, a part payment, a replayed
+          transaction and the wrong asset all leave the screen on NOT PAID. This demo runs the same matching
+          rule as the till code; no funds move.</p>
+      </div>
+
+      <div class="tillGrid">
+        <div class="register">
+          <div class="registerHead">
+            <span>Register 01 · Main counter</span>
+            <span class="invoiceNo" id="invoiceNo">Invoice 1042</span>
+          </div>
+          <label class="field">
+            <span>Customer number</span>
+            <input id="tillCustomer" type="number" min="1" max="100" value="7">
+          </label>
+          <label class="field">
+            <span>Invoice amount (XLM)</span>
+            <input id="tillAmount" type="text" inputmode="decimal" value="2.5000000">
+          </label>
+          <div class="payTo">
+            <div class="pattern" id="payPattern" aria-hidden="true"></div>
+            <div class="payToText">
+              <span>Customer pays this W address</span>
+              <code id="tillWAddress">…</code>
+              <small>Pattern is illustrative, drawn from the address. The address itself is the payment instruction.</small>
+            </div>
+          </div>
+          <div class="tillButtons">
+            <button type="button" id="btnExact" class="btn primary">Exact deposit arrives</button>
+            <button type="button" id="btnFake" class="btn">Fake screenshot shown</button>
+            <button type="button" id="btnPartial" class="btn">Partial payment</button>
+            <button type="button" id="btnReplay" class="btn">Replayed transaction</button>
+            <button type="button" id="btnWrongAsset" class="btn">Wrong asset sent</button>
+            <button type="button" id="btnReset" class="btn ghost">New invoice</button>
+          </div>
+        </div>
+
+        <div class="tillScreen" id="tillScreen">
+          <p class="screenLabel">Till screen · what staff see</p>
+          <p class="screenState" id="screenState" aria-live="polite">NOT PAID</p>
+          <p class="screenAmount" id="screenAmount">2.5000000 XLM</p>
+          <p class="screenMeta" id="screenMeta">Waiting for an exact deposit to the W address of customer 7.</p>
+          <p class="screenReason" id="screenReason"></p>
+          <ul class="screenChecks" id="screenChecks">
+            <li data-check="customer">Customer number in the W address</li>
+            <li data-check="asset">Asset is native XLM</li>
+            <li data-check="amount">Amount matches to the stroop</li>
+            <li data-check="fresh">Transaction never seen before</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LEDGER ============ -->
+    <section id="ledger" class="ledgerSection">
+      <div class="sectionHead">
+        <div>
+          <p class="eyebrow dark">Customer ledger</p>
+          <h2>Pick any customer. Verify their balance yourself.</h2>
+        </div>
+        <p class="sectionNote">Balances below are the recomputed subledger from the campaign. Clicking a
+          customer rehashes their Merkle inclusion proof in your browser and checks it against the root
+          anchored on chain.</p>
+      </div>
+
+      <div class="ledgerGrid">
+        <div class="ledgerTableWrap">
+          <div class="ledgerTools">
+            <input id="ledgerSearch" type="search" aria-label="Search customer number or W address" placeholder="Search customer number or W address">
+            <span id="ledgerCount">100 customers</span>
+          </div>
+          <div class="ledgerScroll">
+            <table class="ledgerTable">
+              <thead><tr><th scope="col">Customer</th><th scope="col">W address</th><th scope="col" class="num">Balance</th><th scope="col"><span class="srOnly">Proof</span></th></tr></thead>
+              <tbody id="ledgerBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="proofPanel" id="proofPanel">
+          <p class="eyebrow dark">Inclusion proof</p>
+          <h3 id="proofTitle">No customer selected</h3>
+          <p class="proofIntro" id="proofIntro">Select a customer in the ledger and the proof runs here,
+            hashing leaf to root with SHA 256 in your browser.</p>
+          <div class="proofVerdict" id="proofVerdict" hidden></div>
+          <ol class="proofSteps" id="proofSteps"></ol>
+          <div class="proofRoot">
+            <span>Anchored root</span>
+            <code id="proofRootHash">…</code>
+            <a id="proofAnchorLink" target="_blank" rel="noopener">Anchor transaction on Stellar Expert</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ EVIDENCE ============ -->
+    <section id="evidence" class="evidenceSection">
+      <div class="sectionHead">
+        <div>
+          <p class="eyebrow dark">Evidence · Stellar testnet</p>
+          <h2>Measured, not promised</h2>
+        </div>
+        <p class="sectionNote">Every number here comes from the campaign evidence files and recomputes from
+          the same code that built this page. The generator refuses to build the page if the recomputed root
+          differs from the anchored root.</p>
+      </div>
+      <div class="evidenceStrip" id="evidenceStrip"></div>
+      <div class="evidenceLinks" id="evidenceLinks"></div>
+    </section>
+
+<section id="market" class="marketSection">
+  <div class="sectionHead">
+    <div>
+      <p class="eyebrow dark">Market · Nigerian operators</p>
+      <h2>Built for the operator with a hundred counters</h2>
+    </div>
+    <p class="sectionNote">The buyer is not each POS agent. The buyer
+      is the merchant group, ramp or marketplace with hundreds of
+      customers or branches, already taking stablecoin payments, whose
+      staff release goods against transfer screenshots anyone can
+      fake. OneTill has zero customers and zero revenue today. This
+      section is the plan, labelled as a plan.</p>
+  </div>
+
+  <div class="marketTableWrap">
+    <table class="marketTable">
+      <thead><tr>
+        <th scope="col">Option today</th>
+        <th scope="col">Attribution</th>
+        <th scope="col">Books a customer can check</th>
+        <th scope="col">Till protected from fake alerts</th>
+      </tr></thead>
+      <tbody>
+        <tr><td>Spreadsheet</td><td>Manual</td><td>No</td><td>No</td></tr>
+        <tr><td>Dedicated virtual accounts</td>
+          <td>Yes, naira only, capped accounts</td>
+          <td>No, private ledger</td><td>No</td></tr>
+        <tr><td>Contract per customer</td><td>Yes</td><td>Yes</td>
+          <td>Build it yourself</td></tr>
+        <tr class="marketUs"><td>OneTill</td>
+          <td>Yes, one pool, derived W addresses</td>
+          <td>Yes, recompute against the anchored root</td>
+          <td>Yes, exact match paid flip</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="pricingLine">Pricing, untested: <strong>29 dollars per
+    operator per month</strong> including the first 1,000 customer
+    addresses, plus <strong>0.25 percent of credited deposits capped
+    at 20 cents per deposit</strong>. First 10 operators: platform
+    fee waived for 90 days, volume fee live from day one so
+    willingness to pay is measured, not assumed.</p>
+
+  <div class="how">
+    <div class="howStep"><span class="howNum">1</span>
+      <h3>Counter demo</h3>
+      <p>Forty named Lagos operators already receiving stablecoin
+        payments. One ask each: thirty minutes at the counter, fake
+        screenshot attack run live.</p></div>
+    <div class="howArrow" aria-hidden="true">→</div>
+    <div class="howStep"><span class="howNum">2</span>
+      <h3>Three pilots</h3>
+      <p>Till live at one counter, 100 credited deposits, staff using
+        the paid flip, one root anchored each week, operator
+        recomputes the ledger without help.</p></div>
+    <div class="howArrow" aria-hidden="true">→</div>
+    <div class="howStep"><span class="howNum">3</span>
+      <h3>Expand to ten, or stop</h3>
+      <p>Referrals and Stellar ecosystem introductions. If three of
+        five pilots refuse the volume fee, the pricing shape is wrong
+        and changes before any expansion.</p></div>
+  </div>
+
+  <p class="marketSources">Scale context: NIBSS figures reported in
+    2025 put active POS terminals in Nigeria at 5.90 million.
+    Chainalysis 2025 reports Nigeria as the largest on chain market
+    in Sub Saharan Africa. Nigerian stablecoin flow is mostly USDT
+    while Stellar strength is USDC and XLM, so the first segment is
+    operators already on Stellar rails or settling in USDC.</p>
+</section>
+
+    <!-- ============ LIMITS + FOOTER ============ -->
+    <section id="limits" class="limitsSection">
+      <p class="eyebrow dark">Honest limits</p>
+      <h2>Accountability, not trustlessness</h2>
+      <div class="limitsGrid">
+        <p><strong>Pooled, not segregated.</strong> Customer money sits in one pool. The subledger says who
+          owns what; the chain balance alone does not separate one customer from another.</p>
+        <p><strong>The operator controls withdrawals.</strong> OneTill makes misuse visible and provable, it
+          does not make it impossible. Withdrawals are capped at recomputed credits, and every anchor is a
+          public commitment the operator can be held to.</p>
+        <p><strong>Testnet.</strong> This campaign ran on Stellar testnet with test funds. Nothing here has
+          carried real money, and the till above is a simulation of the matching rule.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>OneTill · Built for the Stellar Hacks Full Orbit hackathon</span>
+      <span>Interface patterns adapted from Viola UI Fintech (free commercial licence) and Laris Lite POS UI
+        Kit by Laris, licensed CC BY 4.0. Patterns only; no template assets copied.</span>
+    </footer>
+  </main>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
