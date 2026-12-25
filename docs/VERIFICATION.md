@@ -14,8 +14,9 @@ npm test        # unit, adversarial and property tests
 npm run verify  # independent evidence verifier, offline
 ```
 
-`npm test` runs 37 tests. Beyond the original 10, the suite added
-25 December 2026 covers malformed events, wrong asset and wrong pool
+`npm test` runs 51 tests. Beyond the original 10, the suite added
+25 December 2026 covers the payment inspector, hash chained receipts,
+the operator SDK, signed credit webhooks, SEP-7 payment URIs, malformed events, wrong asset and wrong pool
 refusals, duplicate customer ID spellings, proof tampering in every
 field, a 240 case till attack matrix across 12 attack kinds with zero
 false paid, and seeded property runs: every inclusion proof for every
@@ -24,12 +25,11 @@ against a naive model under 300 shuffled hostile event streams, and
 2,000 random till events that pay only on an exact match. Seeds are
 fixed, so any failure reproduces exactly.
 
-`npm run verify` runs 41 checks with no network. It confirms the
-evidence files match their recorded SHA256 hashes, recomputes both
-Merkle sum roots from the deterministic deposit schedules in the
-scripts and matches them against the anchored roots, verifies all
-100 campaign inclusion proofs and all 10 judge inclusion proofs
-against those roots, checks the counts and solvency arithmetic agree
+`npm run verify` runs 52 checks with no network. It confirms the
+evidence files match their recorded SHA256 hashes, recomputes the
+campaign, judge and USDC epoch Merkle sum roots and matches them
+against the anchored roots, verifies all 122 inclusion proofs
+(100 campaign, 10 judge and 12 USDC epoch) against those roots, checks the counts and solvency arithmetic agree
 with each other, confirms the failed first judge attempt and the
 13 December pre period evidence are still preserved and labelled,
 and confirms the README carries the same contract IDs, root and
@@ -40,11 +40,12 @@ panel with a genuine payment control, and
 `npm run inspect -- --demo` inspects the kill test transaction from
 the evidence pack through the payment proof inspector, checking pool,
 asset, amount, customer muxed ID, memo, expiry and duplication, with
-hash chained receipts and CSV export for reconciliation. Coverage is
-100 percent of lines and 92.83 percent of branches on the core
-modules via `npm run coverage`. The count is stated honestly: 37
-JavaScript test functions and 8 contract tests executing over 11,000
-seeded cases, not thousands of test functions.
+hash chained receipts and CSV export for reconciliation. Coverage across `src/` is 98.55 percent of lines and 89.36 percent
+of branches via `npm run coverage`, with the core till, inspector
+and receipt modules at 100 percent of lines. The count is stated
+honestly: 51 JavaScript test functions and 8 contract tests
+executing over 11,000 seeded cases, not thousands of test
+functions.
 
 Honest scope: level 1 proves the evidence pack agrees with itself
 and with an independent recomputation. It does not re-read the chain.
@@ -125,6 +126,16 @@ Negatives and earlier work, preserved and labelled:
   25 December 2026 against the hardened contract, fresh pool
   CBQATBRHWH5QY4DYBDZPXSCN7GQVTB7366VI7D5IWEZKIN3WHTBKFXG4, all 14
   checks PASS in about two minutes.
+- `evidence/usdc-epoch-2026-12-25.json`: fresh USDC epoch on
+  25 December 2026, test issued USDC (not Circle USDC), pool
+  CAFCWUVULEF5JDP2PJ5AY6IQAAAWWKLWW7KGCH4KGURKTNGZICUMFW3G,
+  18 deposits to 12 customers credited exactly, wrong asset and
+  replay refusals, root anchored and activated, inclusion proofs
+  12 of 12, pooled balance equal to liabilities, withdrawal inside
+  the cap settled and over cap refused, PASS.
+- `evidence/usdc-epoch-2026-12-25-firstattempt.json`: FAIL,
+  preserved. The first run stopped at the withdrawal step because
+  the operator account had no USDC trustline.
 - `evidence/SHA256SUMS`: SHA256 hash of every evidence file above,
   checked by `npm run verify`.
 
