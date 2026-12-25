@@ -165,6 +165,37 @@ check('usdc epoch anchor, activate and withdrawal tx hashes present',
 check('usdc epoch first attempt preserved and labelled FAIL',
   usdcFirst.result === 'FAIL' && /trustline/.test(usdcFirst.error));
 
+// 6c. Circle USDC epoch, 25 December 2026: official Circle testnet
+//     issuer and SAC, DEX acquisition recorded, root recomputes,
+//     proofs verify, solvency exact, refusals recorded.
+const circleEpoch = load('evidence/circle-usdc-epoch-2026-12-25.json');
+check('circle usdc epoch dated 25 Dec 2026 PASS, official issuer and SAC',
+  circleEpoch.date.startsWith('2026-12-25') && circleEpoch.result === 'PASS'
+  && circleEpoch.circleIssuer === 'GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5'
+  && circleEpoch.issuer === circleEpoch.circleIssuer
+  && circleEpoch.usdcSac === 'CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA'
+  && hex64(circleEpoch.acquisitionTx), circleEpoch.poolContract);
+const circleCredits = new Map(Object.entries(circleEpoch.credits).map(([k, v]) => [k, BigInt(v)]));
+const circleTree = merkleSumTree(circleCredits);
+check('circle usdc epoch root recomputes from evidence credits',
+  circleTree.rootHash === circleEpoch.rootHash, circleTree.rootHash);
+check('circle usdc liabilities recompute and pooled equals liabilities',
+  circleTree.totalLiabilities === BigInt(circleEpoch.totalLiabilities)
+  && circleEpoch.pooledBalance === circleEpoch.totalLiabilities
+  && circleEpoch.solvent === true);
+let circleProofs = 0;
+for (const id of circleCredits.keys()) {
+  if (verifyInclusion(circleTree.proofFor(id), circleEpoch.rootHash, circleEpoch.totalLiabilities)) circleProofs++;
+}
+check('circle usdc inclusion proofs verify 12 of 12',
+  circleProofs === 12 && circleEpoch.inclusionProofsVerified === 12, `${circleProofs}/12`);
+check('circle usdc 18 deposits credited, native wrong asset refused, 18 replays refused',
+  circleEpoch.depositTxs.length === 18 && new Set(circleEpoch.depositTxs).size === 18
+  && circleEpoch.creditedReport.credited === 18 && circleEpoch.creditedReport.wrongAsset === 1
+  && circleEpoch.replayDuplicatesRefused === 18 && hex64(circleEpoch.wrongAssetTx));
+check('circle usdc anchor, activate and withdrawal tx hashes present',
+  [circleEpoch.anchorTx, circleEpoch.activateTx, circleEpoch.withdrawalTx].every(hex64));
+
 // 7. README carries the same identifiers and counts as the evidence, so
 //    a stale surface fails here instead of reaching a judge.
 const readme = readFileSync('README.md', 'utf8');
@@ -178,6 +209,7 @@ for (const [label, needle] of [
   ['pooled balance', campaign.pooledBalance],
   ['usdc epoch pool contract', usdcEpoch.poolContract],
   ['usdc epoch root hash', usdcEpoch.rootHash],
+  ['circle usdc epoch pool contract', circleEpoch.poolContract],
 ]) {
   check(`README carries ${label}`, readme.includes(needle));
 }
