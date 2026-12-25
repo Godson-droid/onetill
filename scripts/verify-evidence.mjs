@@ -1,0 +1,154 @@
+#!/usr/bin/env node
+// Independent offline verifier for the OneTill evidence pack.
+// Added 25 December 2026. Run: npm run verify
+//
+// No network, no keys, no trust in the original run. It checks that the
+// evidence files are internally consistent, that their hashes match
+// evidence/SHA256SUMS, that the Merkle sum roots recompute from the
+// deterministic deposit schedules the scripts used, that every
+// inclusion proof verifies against the anchored root, and that the
+// README still carries the same contract IDs, root and counts as the
+// evidence. Any mismatch exits non zero with the failed check named.
+//
+// Honest scope: this proves the evidence pack agrees with itself and
+// with the recomputation. It does not re-read the chain. The judge run
+// (npm run judge) is the live chain proof on a fresh pool.
+import { readFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { merkleSumTree, verifyInclusion } from '../src/onetill.mjs';
+
+let failures = 0;
+let checks = 0;
+function check(label, ok, detail = '') {
+  checks++;
+  console.log(`${ok ? 'PASS' : 'FAIL'}  ${label}${detail ? '  ' + detail : ''}`);
+  if (!ok) failures++;
+  return ok;
+}
+const load = path => JSON.parse(readFileSync(path, 'utf8'));
+const hex64 = v => typeof v === 'string' && /^[0-9a-f]{64}$/.test(v);
+
+// 1. Hash manifest: evidence files byte identical to the recorded hashes.
+const manifest = readFileSync('evidence/SHA256SUMS', 'utf8').trim().split('\n');
+for (const line of manifest) {
+  const [hash, file] = line.trim().split(/\s+/);
+  const actual = createHash('sha256').update(readFileSync(file)).digest('hex');
+  check(`hash matches ${file}`, actual === hash);
+}
+
+const campaign = load('evidence/campaign.json');
+const judge = load('evidence/judge.json');
+const kill = load('evidence/kill-test.json');
+const firstAttempt = load('evidence/judge-2026-12-14-firstattempt.json');
+const judgeRerun = load('evidence/judge-2026-12-25.json');
+
+// 2. Campaign internal consistency, 14 December 2026 in period rerun.
+check('campaign dated 14 Dec 2026', campaign.date.startsWith('2026-12-14'), campaign.date);
+check('campaign 100 customers 200 deposits', campaign.customers === 100 && campaign.deposits === 200);
+check('campaign 200 unique deposit tx hashes',
+  campaign.depositTxs.length === 200
+  && new Set(campaign.depositTxs).size === 200
+  && campaign.depositTxs.every(hex64));
+check('campaign credited report exact',
+  campaign.creditedReport.credited === 200
+  && campaign.creditedReport.unallocated === 1
+  && campaign.creditedReport.unknownId === 0
+  && campaign.creditedReport.wrongPool === 0);
+check('campaign credited equals expected equals liabilities',
+  campaign.creditedTotal === campaign.expectedTotal
+  && campaign.creditedTotal === campaign.totalLiabilities,
+  campaign.creditedTotal);
+check('campaign 201 replay duplicates refused', campaign.replayDuplicatesRefused === 201);
+check('campaign solvent with 555 stroop unallocated surplus',
+  campaign.solvent === true
+  && BigInt(campaign.pooledBalance) - BigInt(campaign.totalLiabilities) === 555n);
+check('campaign false root rejected, till 60 attacks zero false paid',
+  campaign.falseRootRejected === true
+  && campaign.tillAttacks === 60 && campaign.tillFalsePaid === 0);
+check('campaign anchor, activate and withdrawal tx hashes present',
+  [campaign.anchorTx, campaign.activateTx, campaign.withdrawalTx, campaign.plainDepositTx].every(hex64));
+check('campaign guardian differs from operator', campaign.guardian !== campaign.operator);
+
+// 3. Recompute the campaign root from the deterministic deposit schedule
+//    in scripts/campaign.mjs: customer c deposited twice, amounts
+//    1000000 + 137c and 1000000 + 137c + 91 stroops.
+const campaignCredits = new Map();
+for (let c = 1; c <= 100; c++) {
+  campaignCredits.set(String(c), BigInt(2_000_000 + 274 * c + 91));
+}
+const campaignTree = merkleSumTree(campaignCredits);
+check('campaign root recomputes from deposit schedule',
+  campaignTree.rootHash === campaign.rootHash, campaignTree.rootHash);
+check('campaign liabilities recompute from deposit schedule',
+  campaignTree.totalLiabilities === BigInt(campaign.totalLiabilities));
+let proofsOk = 0;
+for (const id of campaignCredits.keys()) {
+  if (verifyInclusion(campaignTree.proofFor(id), campaign.rootHash, campaign.totalLiabilities)) proofsOk++;
+}
+check('campaign inclusion proofs verify for all 100 customers',
+  proofsOk === 100 && campaign.inclusionProofsVerified === 100, `${proofsOk}/100`);
+check('false root fails against campaign proof',
+  !verifyInclusion(campaignTree.proofFor('1'), '00'.repeat(32), campaign.totalLiabilities));
+
+// 4. Judge run consistency and root recomputation. Schedule in
+//    scripts/judge.mjs: customer c deposited 1000000 + 111c stroops.
+check('judge dated 14 Dec 2026 and PASS',
+  judge.date.startsWith('2026-12-14') && judge.result === 'PASS', judge.date);
+const judgeCredits = new Map();
+for (let c = 1; c <= 10; c++) judgeCredits.set(String(c), BigInt(1_000_000 + 111 * c));
+const judgeTree = merkleSumTree(judgeCredits);
+check('judge root recomputes from deposit schedule', judgeTree.rootHash === judge.rootHash);
+check('judge liabilities recompute', judgeTree.totalLiabilities === BigInt(judge.totalLiabilities));
+let judgeProofs = 0;
+for (const id of judgeCredits.keys()) {
+  if (verifyInclusion(judgeTree.proofFor(id), judge.rootHash, judge.totalLiabilities)) judgeProofs++;
+}
+check('judge inclusion proofs verify 10 of 10',
+  judgeProofs === 10 && judge.inclusionProofsVerified === 10);
+check('judge guardian veto and activation tx hashes present',
+  [judge.falseRootProposeTx, judge.guardianVetoTx, judge.trueRootProposeTx, judge.activateTx].every(hex64));
+check('judge test USDC attributed to muxed id 42, labelled not Circle USDC',
+  judge.usdc.muxedId === '42' && /not Circle/.test(judge.usdc.note));
+
+check('judge rerun 25 Dec 2026 PASS on fresh hardened pool',
+  judgeRerun.date.startsWith('2026-12-25') && judgeRerun.result === 'PASS'
+  && judgeRerun.poolContract === 'CBQATBRHWH5QY4DYBDZPXSCN7GQVTB7366VI7D5IWEZKIN3WHTBKFXG4'
+  && judgeRerun.rootHash === judge.rootHash
+  && judgeRerun.inclusionProofsVerified === 10
+  && judgeRerun.usdc.muxedId === '42');
+
+// 5. Kill test: muxed ID read back from the transfer event.
+check('kill test PASS with muxed id 42001',
+  kill.killTestPass === true && kill.muxedId === '42001' && hex64(kill.txHash));
+
+// 6. Negatives stay published: the failed first judge attempt is kept,
+//    labelled FAIL, with its error named.
+check('failed first judge attempt preserved and labelled FAIL',
+  firstAttempt.result === 'FAIL' && typeof firstAttempt.usdcError === 'string'
+  && firstAttempt.usdcError.length > 0, firstAttempt.usdcError);
+for (const f of [
+  'evidence/campaign-2026-12-13-preperiod.json',
+  'evidence/judge-2026-12-13-preperiod.json',
+  'evidence/kill-test-2026-12-13-preperiod.json',
+]) {
+  check(`pre period evidence preserved ${f}`, existsSync(f) && load(f).date.startsWith('2026-12-13'));
+}
+
+// 7. README carries the same identifiers and counts as the evidence, so
+//    a stale surface fails here instead of reaching a judge.
+const readme = readFileSync('README.md', 'utf8');
+for (const [label, needle] of [
+  ['campaign pool contract', campaign.poolContract],
+  ['campaign root hash', campaign.rootHash],
+  ['judge pool contract', judge.poolContract],
+  ['guardian veto tx', judge.guardianVetoTx],
+  ['kill test tx', kill.txHash],
+  ['credited total', campaign.creditedTotal],
+  ['pooled balance', campaign.pooledBalance],
+]) {
+  check(`README carries ${label}`, readme.includes(needle));
+}
+
+console.log(`\n${checks - failures}/${checks} checks passed`);
+console.log(failures === 0 ? 'VERIFY PASS' : `VERIFY FAIL (${failures} checks failed)`);
+process.exit(failures === 0 ? 0 : 1);
