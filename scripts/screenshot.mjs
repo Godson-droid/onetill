@@ -45,8 +45,10 @@ watch(desktop);
 await desktop.goto(url, { waitUntil: 'load' });
 await desktop.waitForTimeout(2900); // count up and chart settle
 
-assert(await desktop.textContent('#liabXlm') === '20.13928', 'liabilities count up to 20.13928 XLM');
-assert(await desktop.textContent('#poolXlm') === '20.1393355', 'pooled counts up to 20.1393355 XLM');
+assert(await desktop.textContent('#liabXlm') === '20.13928', 'liabilities correct on first paint, 20.13928 XLM');
+assert((await desktop.textContent('.freshStrip')).includes('Judge rerun 14/14'), 'fresh 25 Dec strip above campaign hero');
+assert((await desktop.inputValue('#tillAmount')) === '0.2500000', 'default invoice matches live proof 0.25 XLM');
+assert(await desktop.textContent('#poolXlm') === '20.1393355', 'pooled correct on first paint, 20.1393355 XLM');
 assert((await desktop.textContent('#screenState')) === 'NOT PAID', 'till starts NOT PAID');
 
 const qrUri = await desktop.evaluate(() => window.__onetillQrUri);
@@ -54,7 +56,7 @@ const qrParsed = new URL(qrUri);
 assert(qrUri.startsWith('web+stellar:pay?'), 'QR encodes a SEP-7 pay URI');
 assert(qrParsed.searchParams.get('destination') ===
   (await desktop.textContent('#tillWAddress')).trim(), 'QR destination is the customer W address');
-assert(qrParsed.searchParams.get('amount') === '2.5000000', 'QR amount matches the invoice exactly');
+assert(qrParsed.searchParams.get('amount') === '0.2500000', 'QR amount matches the invoice exactly');
 
 await desktop.click('#btnPartial');
 await desktop.waitForTimeout(600);

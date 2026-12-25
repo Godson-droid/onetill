@@ -161,7 +161,7 @@ await forwardPublicEndpoints(mobile);
 await mobile.goto(url, { waitUntil: 'load' });
 await mobile.waitForTimeout(1500);
 const mQr = await mobile.evaluate(() => window.__onetillQrUri);
-assert(!!mQr && mQr.includes('amount=2.5000000'), 'mobile QR encodes default invoice');
+assert(!!mQr && mQr.includes('amount=0.2500000'), 'mobile QR encodes default invoice');
 await mobile.click('#btnFake');
 await mobile.waitForTimeout(500);
 assert((await mobile.textContent('#screenState')) === 'NOT PAID', 'mobile fake stays NOT PAID');
