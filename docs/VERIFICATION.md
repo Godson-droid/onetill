@@ -1,0 +1,144 @@
+# Verifying OneTill
+
+Written 25 December 2026. Three levels of proof, cheapest first. A
+judge can stop at any level and still have checked something real.
+
+## Level 1: offline, about a minute
+
+Requirements: Node 20 or newer. No keys, no network beyond the
+package install.
+
+```bash
+npm install
+npm test        # unit, adversarial and property tests
+npm run verify  # independent evidence verifier, offline
+```
+
+`npm test` runs 37 tests. Beyond the original 10, the suite added
+25 December 2026 covers malformed events, wrong asset and wrong pool
+refusals, duplicate customer ID spellings, proof tampering in every
+field, a 240 case till attack matrix across 12 attack kinds with zero
+false paid, and seeded property runs: every inclusion proof for every
+tree size from 1 to 130 customers (8,515 proofs), recomputation
+against a naive model under 300 shuffled hostile event streams, and
+2,000 random till events that pay only on an exact match. Seeds are
+fixed, so any failure reproduces exactly.
+
+`npm run verify` runs 41 checks with no network. It confirms the
+evidence files match their recorded SHA256 hashes, recomputes both
+Merkle sum roots from the deterministic deposit schedules in the
+scripts and matches them against the anchored roots, verifies all
+100 campaign inclusion proofs and all 10 judge inclusion proofs
+against those roots, checks the counts and solvency arithmetic agree
+with each other, confirms the failed first judge attempt and the
+13 December pre period evidence are still preserved and labelled,
+and confirms the README carries the same contract IDs, root and
+counts as the evidence so a stale surface fails loudly.
+
+Two more offline commands: `npm run cheat` runs the 15 case cheat
+panel with a genuine payment control, and
+`npm run inspect -- --demo` inspects the kill test transaction from
+the evidence pack through the payment proof inspector, checking pool,
+asset, amount, customer muxed ID, memo, expiry and duplication, with
+hash chained receipts and CSV export for reconciliation. Coverage is
+100 percent of lines and 92.83 percent of branches on the core
+modules via `npm run coverage`. The count is stated honestly: 37
+JavaScript test functions and 8 contract tests executing over 11,000
+seeded cases, not thousands of test functions.
+
+Honest scope: level 1 proves the evidence pack agrees with itself
+and with an independent recomputation. It does not re-read the chain.
+
+## Level 2: contract tests
+
+Requirements: Rust with the wasm32v1-none target for the release
+build. Contract tests run on the host target.
+
+```bash
+cd contracts/onetill-pool
+cargo test
+cargo build --release --target wasm32v1-none
+```
+
+8 contract tests cover the watcher delay, guardian veto, authorisation
+boundaries, initialisation refusals, root proposal refusals,
+reproposal restarting the delay, and the cumulative withdrawal cap
+across root versions. The release profile enables overflow checks.
+
+## Level 3: live testnet judge run
+
+Requirements: Node 20 or newer, Rust as above, and network access to
+Stellar testnet and friendbot. The script creates its own testnet
+keys under a local folder on first run and funds them from friendbot,
+so no key from us is needed. If the contract wasm is not built yet,
+the script builds it, using stellar-cli when present and otherwise
+stamping the SDK metadata version so Rust alone still builds; if
+Rust is missing it stops before any testnet write and prints the
+exact build command. Clean clone testing on 25 December 2026 found
+and fixed the case where the SDK refused a plain cargo build.
+
+```bash
+npm run judge
+```
+
+This deploys a fresh pool and checks live: deposits to W addresses
+recomputed from events, a false root proposed then vetoed by the
+guardian, early activation refused, the true root activated after
+the watcher delay, inclusion proofs, a withdrawal inside the active
+cap, an over cap withdrawal refused, and a test issued USDC deposit
+attributed by muxed ID. Evidence is written to a new dated file in
+the evidence folder. Reruns never overwrite earlier evidence.
+
+The full campaign is heavier: 100 customers and 200 deposits.
+
+```bash
+node scripts/campaign.mjs
+node scripts/kill-test.mjs
+```
+
+## Evidence index
+
+Scored proof, run inside the submission period on 14 December 2026:
+
+- `evidence/campaign.json`: 100 W addresses, 200 deposits credited
+  exactly 201392800 stroops, 201 replay duplicates refused, root
+  anchored and activated, inclusion proofs 100 of 100, solvent,
+  one withdrawal settled, one false root rejected, 60 till attacks
+  with zero false paid.
+- `evidence/judge.json`: fresh pool judge run, PASS, guardian veto,
+  watcher delay, inclusion proofs 10 of 10, test USDC attributed to
+  muxed ID 42.
+- `evidence/kill-test.json`: SAC transfer to a W address with muxed
+  ID 42001 read back from the transfer event.
+
+Negatives and earlier work, preserved and labelled:
+
+- `evidence/judge-2026-12-14-firstattempt.json`: FAIL. Redeploying
+  the existing test USDC SAC hit an ExistingValue error. The script
+  now reuses the deterministic SAC address on rerun.
+- `evidence/campaign-2026-12-13-preperiod.json`,
+  `evidence/judge-2026-12-13-preperiod.json` and
+  `evidence/kill-test-2026-12-13-preperiod.json`: the 13 December
+  2026 runs, before the submission period opened. OneTill was first
+  built that day; the scored numbers come from the 14 December rerun.
+- `evidence/judge-2026-12-25.json`: live rerun of the judge path on
+  25 December 2026 against the hardened contract, fresh pool
+  CBQATBRHWH5QY4DYBDZPXSCN7GQVTB7366VI7D5IWEZKIN3WHTBKFXG4, all 14
+  checks PASS in about two minutes.
+- `evidence/SHA256SUMS`: SHA256 hash of every evidence file above,
+  checked by `npm run verify`.
+
+## Reproducibility notes
+
+JavaScript dependencies are pinned by the committed lockfile; use
+`npm ci` for an exact install. The Soroban SDK version is pinned in
+the contract manifest and its lockfile is committed. Property tests
+use fixed seeds. Deposit schedules in the proof scripts are
+deterministic, which is what lets the offline verifier recompute the
+anchored roots. Contract IDs, transaction hashes and counts in the
+README are cross checked against the evidence by the verifier.
+
+What is not reproducible from a clone: the exact 14 December 2026
+chain state, friendbot funding, and testnet ledger timing. That is
+why the judge run deploys a fresh pool instead of asking anyone to
+trust the old one.
