@@ -1,0 +1,31 @@
+{
+  "name": "onetill",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "description": "OneTill: one pooled Stellar smart account, a W deposit address per customer, a subledger anyone can recompute",
+  "scripts": {
+    "kill-test": "node scripts/kill-test.mjs",
+    "test": "node --test test/*.test.mjs",
+    "judge": "NODE_USE_ENV_PROXY=1 node scripts/judge.mjs",
+    "verify": "node scripts/verify-evidence.mjs",
+    "check": "npm test && npm run verify",
+    "inspect": "node scripts/inspect-payment.mjs",
+    "cheat": "node scripts/cheat-panel.mjs",
+    "coverage": "node --experimental-test-coverage --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "onetill-verify": "scripts/verify-evidence.mjs",
+    "onetill-inspect": "scripts/inspect-payment.mjs"
+  },
+  "license": "Apache-2.0"
+}
