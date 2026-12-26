@@ -1,6 +1,7 @@
 # OneTill
 
 [![CI](https://github.com/Godson-droid/onetill/actions/workflows/ci.yml/badge.svg)](https://github.com/Godson-droid/onetill/actions/workflows/ci.yml)
+[![License: Apache License 2.0](https://img.shields.io/badge/License-Apache%20License%202.0-blue.svg)](LICENSE)
 
 Muxed merchant pool: one pooled Stellar contract, a muxed W deposit
 address per customer, a subledger anyone can recompute.
@@ -36,18 +37,27 @@ only by the active root.
 
 ## How OneTill compares
 
-Architecture diagram: `web/shots/architecture.jpg`.
+![OneTill architecture](web/shots/architecture.jpg)
 
-Fair reading of the closest public builds, from their own pages.
-Counterfoil is the presentation leader, with hash chained receipts,
-a crisp page and 77 tests stated. ClearMux is the deepest crypto,
-with proof of liabilities, quarantine, WebAuthn and post quantum
-signing, and 42 tests stated. OneTill leads on fresh clone
-verification (`npm run judge`, 14 checks on a fresh pool), official
-Circle testnet USDC epoch proof, live till in the browser, and the
-SDK plus signed webhook plus inspector combination, with an offline
-verifier at 63 of 63 checks and 144 inclusion proofs. Its honest
-drag is operator custody and zero users.
+Fair reading of the closest public builds, from their own DoraHacks
+pages as read on 26 December 2026. Competitor claims below are as
+stated on those pages at that reading, not independently rerun here:
+[Counterfoil](https://dorahacks.io/build/54535),
+[ClearMux](https://dorahacks.io/build/55706) and
+[MuxPay](https://dorahacks.io/build/56256).
+
+|  | OneTill | Counterfoil | ClearMux | MuxPay |
+|---|---|---|---|---|
+| Core proof | Merkle sum liabilities, recomputable subledger | Hash chained receipts, as described | Proof of liabilities and quarantine, as described | Checkout and swap flow, as described |
+| Live judge path | One command fresh pool, live till in browser | One click try it, as described | Reviewer sandbox, as described | Merchant checkout demo, as described |
+| Asset proof | XLM plus official Circle testnet USDC epoch | XLM and USDC checkout, as described | USDC vaults, as described | Pay in any asset with swap to USDC, as described |
+| Operator surface | SDK, signed webhook, inspector, cheat panel | Checkout and verifier | Console with WebAuthn and post quantum signing, as described | Checkout script, webhooks, x402 and MCP, as described |
+| Verification | Verifier 63 of 63, 144 proofs, 51 tests | 77 tests stated on its page | 42 tests stated on its page | Broader surface, more for a judge to verify |
+| Honest drag | Operator custody, zero users | Narrower operator surface, as read | Complexity of the wider crypto surface | Breadth over depth in any one proof |
+
+No ranking is claimed from this table. OneTill's own verifiable edge
+is fresh clone verification, the Circle USDC epoch, and the till plus
+inspector combination, each linked to dated evidence below.
 
 ## Threat model and mainnet readiness
 
@@ -65,13 +75,17 @@ Full model in `docs/SECURITY.md`.
 
 ## How to run
 
+Canonical install from a clean clone is `npm ci`, which installs
+exactly the committed lockfile. Use `npm install` only when changing
+dependencies.
+
 ```bash
-npm install
+npm ci
 npm test                 # 51 unit, adversarial, property, operator and SEP-7 tests
 npm run cheat            # one click cheat panel, 15 cheats refused
 npm run inspect -- --demo  # payment proof inspector on evidence tx
 npm run verify           # offline evidence verifier, 63 checks, no network
-npm run judge            # one command judge run, testnet, fresh pool
+npm run judge            # one command judge run, testnet, fresh pool, needs Rust, creates own testnet keys, about 2 minutes
 npm run usdc-epoch       # fresh test issued USDC pool epoch, testnet
 npm run circle-usdc-epoch # Circle testnet USDC pool epoch, testnet
 npm run live-check       # headless browser: live till short stays NOT PAID, exact flips PAID
@@ -81,10 +95,14 @@ node scripts/build-web-data.mjs  # regenerate web data, asserts root match
 python3 -m http.server -d web 8080  # interface at localhost:8080
 ```
 
-Contract build:
+Contract build: stellar-cli 30 or newer is preferred, because
+Soroban SDK 30 refuses a plain cargo build without stellar-cli
+metadata. Without stellar-cli, stamp the metadata version instead:
 
 ```bash
 stellar contract build --manifest-path contracts/onetill-pool/Cargo.toml
+# or, Rust only:
+cd contracts/onetill-pool && STELLAR_CLI_VERSION=30.0.1 cargo build --release --target wasm32v1-none
 ```
 
 ## Proof
@@ -175,12 +193,14 @@ false root vetoed, watcher delay held, inclusion proofs 10 of 10,
 withdrawal settled, over cap refused, test issued USDC attributed by
 muxed ID 42. Evidence `evidence/judge-2026-12-26.json`.
 
+External user run, 26 December 2026, cold clone by an external user, not a customer and not a pilot, testnet only: clone, `npm ci`, 51 tests pass, cheat panel 15 of 15 refused, inspector demo verdict PAID, verifier 63 of 63, contract tests 8 of 8, and `npm run judge` PASS on fresh pool `CCIB23PKJZH5ODEBAYZGJVQZH6WWB5RRTABLKHKXRGP4EG4XIAO3UCJ5` (deploy transaction prefix `81f502`). Zero customers, zero revenue; this is an independent run of the judge path, nothing more claimed.
+
 Fresh USDC epoch, 25 December 2026, `npm run usdc-epoch`: a fresh test
 issued USDC asset (not Circle USDC, SAC
 `CBREOEDPYZQHAQGC2YSVQD2USWIZWXJJLENHROQ6SLA4NDYK3YI2ARGT`) with its
 own pool `CAFCWUVULEF5JDP2PJ5AY6IQAAAWWKLWW7KGCH4KGURKTNGZICUMFW3G`
 initialised with the USDC SAC as the pool token, so the whole epoch
-runs in USDC. Eighteen deposits to 12 customer W addresses credited
+runs in USDC. Eighteen deposits to 12 self created customer W addresses credited
 exactly 104109000 stroops from SAC events, a native XLM deposit to the
 same W addresses was refused as wrong asset, replaying the event
 stream refused 18 duplicates, Merkle sum root
@@ -204,7 +224,7 @@ payer acquired genuine Circle testnet USDC on the Stellar testnet DEX
 by path payment strict send, 20 XLM for 34.7380444 USDC, tx
 `188258e837eaeabcb0d53bf5877d4f16764990ca0fe8e3c84735de17e9dc4010`.
 Fresh pool `CA5PAGIFV7XLPZ3SSH2566LFDO6G5SPIYTY6YEZ37UQKGXPW4POOUEFB`
-initialised with the Circle USDC SAC. Eighteen deposits to 12 customer
+initialised with the Circle USDC SAC. Eighteen deposits to 12 self created customer
 W addresses credited exactly 104109000 stroops, a native XLM deposit
 was refused as wrong asset, replaying the stream refused 18
 duplicates, the Merkle sum root was proposed, held through the watcher
@@ -329,8 +349,9 @@ section is the plan, labelled as a plan.
 
 ## Explorer links, Stellar testnet
 
-Fresh proof first, 25 December 2026:
+Fresh proof first, 26 December 2026, then 25 December 2026:
 
+- External user run pool, 26 December 2026: https://stellar.expert/explorer/testnet/contract/CCIB23PKJZH5ODEBAYZGJVQZH6WWB5RRTABLKHKXRGP4EG4XIAO3UCJ5
 - Final judge pool, 26 December 2026: https://stellar.expert/explorer/testnet/contract/CB7UDDM5HGZPJ7I57KWBUNUT3TU4IPAU4BMAPPDOP4AAXDETDELBUM5U
 - Judge rerun pool: https://stellar.expert/explorer/testnet/contract/CBQATBRHWH5QY4DYBDZPXSCN7GQVTB7366VI7D5IWEZKIN3WHTBKFXG4
 - Circle USDC epoch pool: https://stellar.expert/explorer/testnet/contract/CA5PAGIFV7XLPZ3SSH2566LFDO6G5SPIYTY6YEZ37UQKGXPW4POOUEFB
@@ -350,6 +371,7 @@ The demo default invoice is 0.2500000 XLM for customer 7, matching the
 live exact payment above, and the scannable SEP-7 QR encodes that same
 amount and W address.
 
-## Licence
+## License
 
-Apache 2.0. See `LICENSE`. Copyright 2026 Godson Chinedu.
+Apache License 2.0. See the [LICENSE](LICENSE) file in this
+repository. Copyright 2026 Godson Chinedu.
