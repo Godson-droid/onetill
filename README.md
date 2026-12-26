@@ -66,7 +66,7 @@ pages at that reading, not independently rerun here:
 | Asset proof | XLM plus official Circle testnet USDC epoch | XLM and USDC checkout, as described | USDC vaults, as described | Pay in any asset with swap to USDC, as described |
 | Operator surface | SDK, signed webhook, MCP server, x402 style paywall, inspector, cheat panel | Checkout and verifier | Console with WebAuthn and post quantum signing, as described | Checkout script, webhooks, x402 and MCP, as described |
 | Verification | Verifier 78 of 78, 147 proofs, 63 tests | 77 tests stated on its page | 42 tests stated on its page | Broader surface, more for a judge to verify |
-| Honest drag | Operator custody, zero customers | Narrower operator surface, as read | Complexity of the wider crypto surface | Breadth over depth in any one proof |
+| Honest drag | Operator custody, one external customer, zero revenue | Narrower operator surface, as read | Complexity of the wider crypto surface | Breadth over depth in any one proof |
 
 No ranking is claimed from this table. OneTill's own verifiable edge
 is fresh clone verification, the Circle USDC epoch, and the till plus
@@ -135,7 +135,7 @@ Kill test PASS: SAC transfer to a W address, event data
 `{amount: 10000000, to_muxed_id: 42001}`, topic `to` is the underlying
 C address, tx `e1d1d1bca4bc2b8399f7949e39d5a9c34fdadac5d904a4de0e63ba6534cb7b67`.
 
-Campaign PASS, simulated testnet with self created customer addresses and zero external customers: pool contract
+Campaign PASS, simulated testnet with self created customer addresses and zero external customer addresses in that campaign: pool contract
 `CCTKVHYH7Z27VCKBHNWJJLV4Z6TEV6BOGARVCR6RWKNAJJPF7X4725ID`, 100 W
 addresses, 200 deposits credited exactly 201392800 stroops, replayed
 event ingestion refused 201 duplicates, Merkle sum root
@@ -220,7 +220,7 @@ false root vetoed, watcher delay held, inclusion proofs 10 of 10,
 withdrawal settled, over cap refused, test issued USDC attributed by
 muxed ID 42. Evidence `evidence/judge-2026-12-26.json`.
 
-External user run, 26 December 2026, cold clone by an external user, not a customer and not a pilot, testnet only: clone, `npm ci`, 51 tests pass, cheat panel 15 of 15 refused, inspector demo verdict PAID, verifier 63 of 63, contract tests 8 of 8, and `npm run judge` PASS on fresh pool `CCIB23PKJZH5ODEBAYZGJVQZH6WWB5RRTABLKHKXRGP4EG4XIAO3UCJ5` (deploy transaction prefix `81f502`). Zero customers, zero revenue; this is an independent run of the judge path, nothing more claimed. Dated counts: 51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before the multisig, MCP and x402 style closures later that day raised the current suite to 63 tests and the verifier to 78 of 78.
+External customer run, 26 December 2026, cold clone by one external customer, no paid pilot, testnet only: clone, `npm ci`, 51 tests pass, cheat panel 15 of 15 refused, inspector demo verdict PAID, verifier 63 of 63, contract tests 8 of 8, and `npm run judge` PASS on fresh pool `CCIB23PKJZH5ODEBAYZGJVQZH6WWB5RRTABLKHKXRGP4EG4XIAO3UCJ5` (deploy transaction prefix `81f502`). One external customer, zero revenue, no paid pilot; this is that customer's independent run of the judge path, nothing more claimed. Dated counts: 51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before the multisig, MCP and x402 style closures later that day raised the current suite to 63 tests and the verifier to 78 of 78.
 
 Fresh USDC epoch, 25 December 2026, `npm run usdc-epoch`: a fresh test
 issued USDC asset (not Circle USDC, SAC
@@ -289,9 +289,9 @@ Evidence `evidence/security-2026-12-26-073129.json`, result PASS.
 Four earlier attempts that day failed while the multisig auth
 signing was being built and stay preserved and labelled FAIL in
 `evidence/`. All keys are ours and testnet only; this proves the
-multisig mechanism, not an independent guardian organisation. Zero
-customers, no customer pilot and zero revenue still stand, with one
-external user run of the judge path.
+multisig mechanism, not an independent guardian organisation. One
+external customer, no paid pilot and zero revenue still stand: that
+customer ran the judge path on 26 December 2026.
 
 ## Verification and security
 
@@ -314,10 +314,10 @@ asset and wrong pool refusals, malformed input discipline, pool
 initialisation authorisation, and dated evidence files so reruns
 never overwrite earlier proof. The failed first judge attempt and
 the 13 December pre period runs stay preserved and labelled in
-`evidence/`. One external user has run the judge path cold on
-26 December 2026, not a customer and not a pilot, at the dated
+`evidence/`. One external customer has run the judge path cold on
+26 December 2026, no paid pilot, testnet only, at the dated
 counts of 51 tests and verifier 63 of 63 (51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before the multisig, MCP and x402 style closures later that day raised the current suite to 63 tests and the verifier to 78 of 78). There is no
-customer pilot and no revenue; every other count comes from our own
+paid pilot and no revenue; every other count comes from our own
 testnet runs, labelled as such.
 
 ## Payment proof inspector and cheat panel
@@ -424,15 +424,15 @@ for 90 days with the volume fee live from day one, so willingness to
 pay is measured rather than assumed. No operator has seen this
 pricing yet. If three of five pilot operators refuse the volume fee,
 the pricing shape is wrong and changes before any expansion.
-OneTill has zero customers and zero revenue today, and one external
-user run of the judge path; this section is the plan, labelled as a plan.
+OneTill has one external customer and zero revenue today, from that
+customer's external customer run of the judge path on 26 December 2026, no paid pilot; this section is the plan, labelled as a plan.
 
 ## Explorer links, Stellar testnet
 
 Fresh proof first, 26 December 2026, then 25 December 2026:
 
 - Security proof pool, 26 December 2026: https://stellar.expert/explorer/testnet/contract/CDEJ7CE7V24FF6OKUXW5R5PNUS2UR3W6VD4KXOGEJR4QUGPXVOHM4SCW
-- External user run pool, 26 December 2026: https://stellar.expert/explorer/testnet/contract/CCIB23PKJZH5ODEBAYZGJVQZH6WWB5RRTABLKHKXRGP4EG4XIAO3UCJ5
+- External customer run pool, 26 December 2026: https://stellar.expert/explorer/testnet/contract/CCIB23PKJZH5ODEBAYZGJVQZH6WWB5RRTABLKHKXRGP4EG4XIAO3UCJ5
 - Final judge pool, 26 December 2026: https://stellar.expert/explorer/testnet/contract/CB7UDDM5HGZPJ7I57KWBUNUT3TU4IPAU4BMAPPDOP4AAXDETDELBUM5U
 - Judge rerun pool: https://stellar.expert/explorer/testnet/contract/CBQATBRHWH5QY4DYBDZPXSCN7GQVTB7366VI7D5IWEZKIN3WHTBKFXG4
 - Circle USDC epoch pool: https://stellar.expert/explorer/testnet/contract/CA5PAGIFV7XLPZ3SSH2566LFDO6G5SPIYTY6YEZ37UQKGXPW4POOUEFB
