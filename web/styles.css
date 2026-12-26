@@ -50,6 +50,7 @@ h1,h2,h3{letter-spacing:-.02em}
   border-radius:14px;padding:14px 18px;box-shadow:var(--shadow);white-space:nowrap}
 .topBadge strong{display:block;font-size:17px;color:var(--green)}
 .topBadge small{color:var(--muted)}
+.heroNote{margin:10px 0 0;color:var(--muted);font-size:14px;line-height:1.5;max-width:640px}
 .lede{max-width:820px;font-size:17px;line-height:1.65;color:#24382c;margin:22px 0 28px}
 .eyebrow{margin:0 0 6px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#9fc4ad;font-weight:700}
 .eyebrow.dark{color:var(--green)}
