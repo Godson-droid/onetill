@@ -52,7 +52,7 @@ assert((await desktop.textContent('.heroNote')).includes('simulated campaign'), 
 assert((await desktop.textContent('#solvency')).includes('100 self created customer addresses'), 'solvency card says customer addresses');
 assert((await desktop.textContent('.freshStrip')).includes('Guardian multisig 2 of 3'), 'fresh card multisig');
 assert((await desktop.textContent('.freshStrip')).includes('Quarantine + refund'), 'fresh card quarantine refund');
-assert((await desktop.textContent('.freshStrip')).includes('External user run'), 'fresh card external run');
+assert((await desktop.textContent('.freshStrip')).includes('External customer run'), 'fresh card external run');
 assert((await desktop.textContent('.freshStrip')).includes('51 tests and verifier 63 of 63 at run time'), 'external run dated counts on demo');
 assert((await desktop.textContent('.freshStrip')).includes('MCP transcript'), 'fresh card MCP transcript');
 assert((await desktop.textContent('.freshStrip')).includes('x402 style 402 receipt'), 'fresh card x402 style receipt');

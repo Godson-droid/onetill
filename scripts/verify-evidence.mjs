@@ -46,7 +46,7 @@ const judgeFinal = load('evidence/judge-2026-12-26.json');
 
 // 2. Campaign internal consistency, 14 December 2026 in period rerun.
 check('campaign dated 14 Dec 2026', campaign.date.startsWith('2026-12-14'), campaign.date);
-check('campaign 100 customers 200 deposits', campaign.customers === 100 && campaign.deposits === 200);
+check('campaign 100 self created customer addresses 200 deposits', campaign.customers === 100 && campaign.deposits === 200);
 check('campaign 200 unique deposit tx hashes',
   campaign.depositTxs.length === 200
   && new Set(campaign.depositTxs).size === 200
@@ -87,7 +87,7 @@ let proofsOk = 0;
 for (const id of campaignCredits.keys()) {
   if (verifyInclusion(campaignTree.proofFor(id), campaign.rootHash, campaign.totalLiabilities)) proofsOk++;
 }
-check('campaign inclusion proofs verify for all 100 customers',
+check('campaign inclusion proofs verify for all 100 self created customer addresses',
   proofsOk === 100 && campaign.inclusionProofsVerified === 100, `${proofsOk}/100`);
 check('false root fails against campaign proof',
   !verifyInclusion(campaignTree.proofFor('1'), '00'.repeat(32), campaign.totalLiabilities));
