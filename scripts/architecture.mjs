@@ -35,7 +35,7 @@ ${box('Merkle root', ['Liabilities anchored', 'Watcher delay', 'Guardian can vet
 <div class="row2">
 ${box('Staff till', ['PAID only on exact pool,', 'asset, amount, customer', 'and unseen transaction.', 'Fake screenshot stays', 'NOT PAID'])}
 ${box('Operator', ['Three SDK calls', 'Signed webhook on credit', 'Inspector and hash', 'chained receipts'])}
-${box('Judge', ['npm run judge', 'Fresh pool, 14 checks', 'Verifier 63 of 63', '144 inclusion proofs'])}
+${box('Judge', ['npm run judge', 'Fresh pool, 14 checks', 'Verifier 78 of 78', '147 inclusion proofs'])}
 </div>
 <p class="foot">Accountability, not trustlessness. Operator custody stays visible against recomputed credits.</p>`;
 

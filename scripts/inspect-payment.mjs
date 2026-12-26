@@ -77,12 +77,15 @@ if (args.log && existsSync(args.log)) {
 const result = inspectPayment(observation, expectation, seenTxHashes(log));
 console.log(JSON.stringify({
   txHash: observation.txHash, verdict: result.verdict, paid: result.paid,
-  checks: result.checks, reasons: result.reasons,
+  disposition: result.disposition, action: result.action,
+  quarantine: result.quarantine, checks: result.checks, reasons: result.reasons,
 }, null, 2));
 if (args.log) {
   log = appendReceipt(log, {
     txHash: observation.txHash, verdict: result.verdict,
     customerId: expectation.customerId, amount: expectation.amount, asset: expectation.asset,
+    disposition: result.disposition, action: result.action,
+    deltaStroops: result.quarantine?.deltaStroops ?? null,
   });
   writeFileSync(args.log, serializeReceiptLog(log));
   console.log(`receipt appended to ${args.log}, chain head ${log[log.length - 1].hash}`);
