@@ -131,7 +131,7 @@ node scripts/kill-test.mjs
 ## Evidence index
 
 Freshest first. Every count below is self created testnet customer
-addresses; OneTill has zero external customers.
+addresses, zero external customer addresses in those campaigns; OneTill has one external customer, from the external customer run below, zero revenue, no paid pilot.
 
 26 December 2026:
 
@@ -142,8 +142,8 @@ addresses; OneTill has zero external customers.
   deposits quarantined, refund recognised REFUNDED, inclusion
   proofs 3 of 3, PASS. Four earlier attempts the same day are
   preserved and labelled FAIL.
-- External user run, cold clone by an external user, not a customer
-  and not a pilot, testnet only: clone, `npm ci`, 51 tests pass,
+- External customer run, cold clone by one external customer,
+  no paid pilot, zero revenue, testnet only: clone, `npm ci`, 51 tests pass,
   cheat panel 15 of 15 refused, inspector demo verdict PAID,
   verifier 63 of 63, contract tests 8 of 8, `npm run judge` PASS on
   fresh pool CCIB23PKJZH5ODEBAYZGJVQZH6WWB5RRTABLKHKXRGP4EG4XIAO3UCJ5

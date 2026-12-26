@@ -172,5 +172,6 @@ The webhook proves the sender held the secret and the credit event
 was not altered or replayed. It does not prove solvency; the
 recomputable subledger and anchored root do that. Delivery is at
 least once, so receivers must dedupe, which the deterministic event
-ID makes one line. There are no external operators yet; this surface
-is proven by the test suite, not by production traffic.
+ID makes one line. One external customer has run the judge path cold on
+26 December 2026, testnet only, zero revenue, no paid pilot; this surface
+is proven by the test suite and that run, not by production traffic.

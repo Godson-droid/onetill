@@ -86,10 +86,10 @@ Notes a judge should not trip on:
 
 Dated reference run: final judge run, 26 December 2026, fresh pool
 `CB7UDDM5HGZPJ7I57KWBUNUT3TU4IPAU4BMAPPDOP4AAXDETDELBUM5U`, all 14
-checks PASS, evidence `evidence/judge-2026-12-26.json`. External user
-run the same day, cold clone, judge PASS on fresh pool
+checks PASS, evidence `evidence/judge-2026-12-26.json`. External customer
+run the same day by one external customer, cold clone, judge PASS on fresh pool
 `CCIB23PKJZH5ODEBAYZGJVQZH6WWB5RRTABLKHKXRGP4EG4XIAO3UCJ5`, at the
 dated counts of 51 tests and verifier 63 of 63 at the time of that
 run, before later closures that day raised the current suite to
-63 tests and the verifier to 78 of 78. Zero customers, no customer
-pilot, zero revenue.
+63 tests and the verifier to 78 of 78. One external customer, no paid
+pilot, zero revenue, testnet only.

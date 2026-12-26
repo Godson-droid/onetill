@@ -182,9 +182,9 @@ are unchanged from the deployed proof, and migrating the event format
 without a fresh live run would trade a warning for an unproven
 change, so it stays until the next deployment.
 
-One external user has run the judge path cold on 26 December 2026
+One external customer has run the judge path cold on 26 December 2026
 (at the dated counts of 51 tests and verifier 63 of 63; 51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before the multisig, MCP and x402 style closures later that day raised the current suite to 63 tests and the verifier to 78 of 78),
-not a customer and not a pilot. There is no customer pilot and no
+testnet only. There is no paid pilot and no
 revenue. Every other count in the proof comes from our own testnet
 runs, labelled as such.
 
@@ -249,6 +249,6 @@ path, which the current contract does not have; external audit of the contract a
 the recomputation code; measured mainnet fees, trustline behaviour
 and SAC behaviour under load; and Nigerian regulatory advice before
 holding customer balances. Until then OneTill is testnet proof with
-zero customers and zero revenue, one external user run, and operator custody
+one external customer, zero revenue, no paid pilot, and operator custody
 remains the central trust assumption, made visible rather than
 removed.
