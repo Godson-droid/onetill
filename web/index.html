@@ -43,7 +43,7 @@
       </div>
       <div class="topBadge">
         <span class="pulseDot"></span>
-        <div><strong>Solvent</strong><small id="topSurplus">surplus …</small></div>
+        <div><strong>Solvent</strong><small id="topSurplus">surplus 555 stroops</small></div>
       </div>
     </header>
 
@@ -53,11 +53,11 @@
       anyone from public chain events, and a Merkle sum tree root anchored on chain commits to every balance
       and to total liabilities at once.</p>
 
-    <section class="freshStrip" aria-label="Fresh proof, 25 December 2026">
+    <section class="freshStrip" aria-label="Fresh proof, 26 December 2026">
       <p class="freshHead">Fresh proof first · 26 Dec 2026 <span>above the 14 Dec campaign below</span></p>
       <div class="freshGrid">
         <a target="_blank" rel="noopener" href="https://stellar.expert/explorer/testnet/contract/CB7UDDM5HGZPJ7I57KWBUNUT3TU4IPAU4BMAPPDOP4AAXDETDELBUM5U"><strong>Final judge 14/14 · 26 Dec</strong><span>Fresh pool CB7UDDM5…BUM5U, guardian veto, watcher delay</span></a>
-        <a target="_blank" rel="noopener" href="https://stellar.expert/explorer/testnet/contract/CA5PAGIFV7XLPZ3SSH2566LFDO6G5SPIYTY6YEZ37UQKGXPW4POOUEFB"><strong>Circle USDC epoch exact</strong><span>Official Circle testnet USDC, 18 deposits, 12 customer addresses, proofs 12/12, pooled equals liabilities</span></a>
+        <a target="_blank" rel="noopener" href="https://stellar.expert/explorer/testnet/contract/CA5PAGIFV7XLPZ3SSH2566LFDO6G5SPIYTY6YEZ37UQKGXPW4POOUEFB"><strong>Circle USDC epoch exact</strong><span>Official Circle testnet USDC, 18 deposits, 12 self created customer addresses, proofs 12/12, pooled equals liabilities</span></a>
         <a href="#till"><strong>Live QR till</strong><span>Scannable SEP-7 QR, default invoice 0.2500000 XLM, pay live in browser</span></a>
         <a target="_blank" rel="noopener" href="https://stellar.expert/explorer/testnet/tx/8a18b934dad0622f18a9a11f7092e2c0aa88493bc56b95b982ae55248378c7d1"><strong>Live exact PAID</strong><span>Customer 7, 0.2500000 XLM, muxed id read from the event</span></a>
         <a target="_blank" rel="noopener" href="https://github.com/Godson-droid/onetill#payment-proof-inspector-and-cheat-panel"><strong>Inspector + cheat panel</strong><span>Named refusals, hash chained receipts, 15/15 cheats refused</span></a>
@@ -70,15 +70,15 @@
       <div class="heroGlow" aria-hidden="true"></div>
       <div class="heroGrid">
         <div class="heroNumbers">
-          <p class="eyebrow">Liabilities owed to customers</p>
+          <p class="eyebrow">Liabilities owed to self created customer addresses</p>
           <p class="bigNumber"><span id="liabXlm">20.13928</span><span class="unit">XLM</span></p>
-          <p class="stroops"><span id="liabStroops">…</span> stroops · 100 customer addresses · 200 deposits</p>
+          <p class="stroops"><span id="liabStroops">201,392,800</span> stroops · 100 self created customer addresses · 200 deposits</p>
 
           <div class="heroPair">
             <div>
               <span>Pooled on chain</span>
               <strong><span id="poolXlm">20.1393355</span> XLM</strong>
-              <small><span id="poolStroops">…</span> stroops</small>
+              <small><span id="poolStroops">201,393,355</span> stroops</small>
             </div>
             <div>
               <span>Surplus</span>
@@ -91,12 +91,12 @@
             <div class="reconRow">
               <span>Liabilities</span>
               <div class="reconTrack"><div class="reconFill liab" id="reconLiab"></div></div>
-              <code id="reconLiabVal">…</code>
+              <code id="reconLiabVal">201,392,800</code>
             </div>
             <div class="reconRow">
               <span>Pooled</span>
               <div class="reconTrack"><div class="reconFill pool" id="reconPool"></div></div>
-              <code id="reconPoolVal">…</code>
+              <code id="reconPoolVal">201,393,355</code>
             </div>
             <p class="reconNote">Bars drawn to scale. The surplus of 555 stroops is real and far too small
               to see at this scale, which is the point: the pool reconciles to the stroop.</p>
@@ -179,7 +179,7 @@
             <div class="payToText">
               <span>Customer pays this W address</span>
               <code id="tillWAddress">…</code>
-              <small>Scan the QR with a SEP-7 wallet, or pay live below. The QR encodes destination and
+              <small id="tillPoolNote">Scan the QR with a SEP-7 wallet, or pay live below. The QR encodes destination and
                 exact amount; the customer number rides inside the W address, so no memo is needed.</small>
               <a id="sep7Uri" class="sep7Uri">…</a>
             </div>
@@ -231,7 +231,7 @@
         <div class="ledgerTableWrap">
           <div class="ledgerTools">
             <input id="ledgerSearch" type="search" aria-label="Search customer number or W address" placeholder="Search customer number or W address">
-            <span id="ledgerCount">100 customer addresses</span>
+            <span id="ledgerCount">100 self created customer addresses</span>
           </div>
           <div class="ledgerScroll">
             <table class="ledgerTable">

@@ -17,6 +17,7 @@
   const MAX_LIVE_STROOPS = 1000000000n; // 100 unit cap for the demo payer
   const CIRCLE_ISSUER = 'GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5';
   const CIRCLE_SAC = 'CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA';
+  const CIRCLE_POOL = 'CA5PAGIFV7XLPZ3SSH2566LFDO6G5SPIYTY6YEZ37UQKGXPW4POOUEFB';
   const assetCode = () => {
     const el = $('tillAsset');
     return el && el.value === 'USDC' ? 'USDC' : 'XLM';
@@ -33,9 +34,16 @@
   }
   function invoice() {
     const id = Math.min(100, Math.max(1, parseInt($('tillCustomer').value, 10) || 7));
-    const cust = D.customers.find(c => c.id === id);
+    const asset = assetCode();
+    const pool = asset === 'USDC' ? CIRCLE_POOL : D.poolContract;
+    // W address must derive from the pool for the selected asset: the
+    // Circle USDC pool in USDC mode, never the XLM campaign pool.
+    const wAddress = window.StellarSdk && window.StellarSdk.encodeMuxedContractAddress
+      ? window.StellarSdk.encodeMuxedContractAddress(pool, String(id))
+      : (D.customers.find(c => c.id === id) || {}).wAddress;
+    const cust = { id, wAddress };
     const stroops = parseXlmToStroops($('tillAmount').value);
-    return { id, cust, stroops, asset: assetCode() };
+    return { id, cust, stroops, asset, pool };
   }
   function sep7Uri(destination, stroops, asset) {
     const params = new URLSearchParams({
@@ -158,8 +166,8 @@
 
   async function livePay(shortByOneStroop) {
     if (busy) return;
-    const { id, cust, stroops, asset } = invoice();
-    if (!cust || stroops === null || stroops <= 1n) {
+    const { id, cust, stroops, asset, pool } = invoice();
+    if (!cust || !cust.wAddress || stroops === null || stroops <= 1n) {
       reject('Enter a valid invoice amount first, above one stroop.', {});
       return;
     }
@@ -180,7 +188,7 @@
       const server = new Sdk.rpc.Server(RPC_URL);
       const kp = await ensurePayer(Sdk, server);
       logStatus('Sending a real testnet SAC transfer of <strong>' + stroopsToXlm(payStroops) +
-        ' ' + asset + '</strong> to the W address of customer ' + id + '…');
+        ' ' + asset + '</strong> to the W address of customer ' + id + ' on pool ' + pool.slice(0, 8) + '…' + pool.slice(-6) + '…');
       if (asset === 'USDC' && !window.__onetillUsdcReady) {
         const usdc = new Sdk.Asset('USDC', CIRCLE_ISSUER);
         const submitClassic = async (ops, label) => {
@@ -243,7 +251,7 @@
       // Read the event back from the public RPC, independent of the send.
       const reread = await server.getTransaction(sent.hash);
       const events = parseEvents(Sdk, reread, sent.hash);
-      const match = events.find(e => e.to === D.poolContract);
+      const match = events.find(e => e.to === pool);
       const txLink = '<a target="_blank" rel="noopener" href="' + EXPLORER + '/tx/' +
         sent.hash + '">tx ' + sent.hash.slice(0, 10) + '… ↗</a>';
       if (!match) {
@@ -260,7 +268,7 @@
         amount: match.amount === stroops ? 'ok' : 'bad',
         fresh: seenTx.has(sent.hash) ? 'bad' : 'ok',
       };
-      logStatus('Read back from public RPC at ledger ' + reread.ledger + ': transfer event to pool, ' +
+      logStatus('Read back from public RPC at ledger ' + reread.ledger + ': transfer event to pool ' + pool + ', ' +
         'muxed customer ' + String(match.muxedId) + ', ' + stroopsToXlm(match.amount) +
         ' ' + asset + ', asset ' + match.asset + '. ' + txLink);
       if (checks.customer === 'ok' && checks.asset === 'ok' &&

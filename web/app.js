@@ -113,11 +113,30 @@ function setChecks(state) {
 function tillCustomerId() {
   return Math.min(100, Math.max(1, parseInt(tillCustomer.value, 10) || 7));
 }
+const CIRCLE_POOL = 'CA5PAGIFV7XLPZ3SSH2566LFDO6G5SPIYTY6YEZ37UQKGXPW4POOUEFB';
+function tillPool() { return assetCode() === 'USDC' ? CIRCLE_POOL : D.poolContract; }
+function tillWAddress(id) {
+  const pool = tillPool();
+  if (window.StellarSdk && window.StellarSdk.encodeMuxedContractAddress) {
+    return window.StellarSdk.encodeMuxedContractAddress(pool, String(id));
+  }
+  return customerById(id).wAddress;
+}
+window.__onetillTillPool = tillPool;
+window.__onetillTillWAddress = tillWAddress;
 function tillReset(reason) {
   const id = tillCustomerId();
   tillCustomer.value = id;
-  const cust = customerById(id);
-  $('tillWAddress').textContent = cust.wAddress;
+  const w = tillWAddress(id);
+  $('tillWAddress').textContent = w;
+  window.__onetillLivePaidTx = null;
+  window.__onetillLiveShortTx = null;
+  const note = $('tillPoolNote');
+  if (note) note.textContent = assetCode() === 'USDC'
+    ? 'USDC invoice: this W address derives from the Circle USDC pool ' + CIRCLE_POOL +
+      ', not the XLM campaign pool. Scan the QR or pay live below; the customer number rides inside the W address.'
+    : 'XLM invoice: this W address derives from the campaign pool ' + D.poolContract +
+      '. Scan the QR or pay live below; the customer number rides inside the W address.';
   // QR for this W address and amount is drawn by live.js
   const stroops = parseXlmToStroops(tillAmount.value);
   $('screenAmount').textContent = stroops === null ? 'Enter a valid amount' : stroopsToXlm(stroops) + ' ' + assetCode();
@@ -324,7 +343,7 @@ tbody.addEventListener('click', e => {
 
 /* ---------- evidence ---------- */
 const cells = [
-  [C.customers, 'W addresses issued, one per customer, all pointing at one pool'],
+  [C.customers, 'W addresses issued, one per self created customer address, all pointing at one pool'],
   [C.deposits, 'deposits credited from public transfer events'],
   [C.inclusionProofsVerified + ' / ' + C.customers, 'inclusion proofs verified against the anchored root'],
   [C.replayDuplicatesRefused, 'replayed events refused on reingestion, zero extra credit'],
@@ -338,22 +357,25 @@ $('evidenceStrip').innerHTML = cells.map(([big, small]) =>
   '<div class="evCell"><strong>' + big + '</strong><span>' + small + '</span></div>').join('');
 
 const links = [
+  ['26 Dec final judge pool', 'CB7UDDM5HGZPJ7I57KWBUNUT3TU4IPAU4BMAPPDOP4AAXDETDELBUM5U', 'contract'],
+  ['26 Dec live exact PAID tx', '9ef5550de9195a8cc7aebd9833e465144b4ee03e2171cde522c0743e1ce69f00'],
+  ['26 Dec live one stroop short NOT PAID tx', 'b6727b2f0e99d74101f66e6f6316eb26ce380f61cf09c05f5f7eab3a82fb5227'],
   ['25 Dec judge pool', 'CBQATBRHWH5QY4DYBDZPXSCN7GQVTB7366VI7D5IWEZKIN3WHTBKFXG4', 'contract'],
   ['25 Dec Circle USDC epoch pool', 'CA5PAGIFV7XLPZ3SSH2566LFDO6G5SPIYTY6YEZ37UQKGXPW4POOUEFB', 'contract'],
   ['25 Dec Circle USDC acquisition tx', '188258e837eaeabcb0d53bf5877d4f16764990ca0fe8e3c84735de17e9dc4010'],
   ['25 Dec test issued USDC epoch pool', 'CAFCWUVULEF5JDP2PJ5AY6IQAAAWWKLWW7KGCH4KGURKTNGZICUMFW3G', 'contract'],
   ['25 Dec live exact PAID tx', '8a18b934dad0622f18a9a11f7092e2c0aa88493bc56b95b982ae55248378c7d1'],
   ['25 Dec one stroop short tx', '716fc37bffa25b8008ed979263708d55a086ec3b34ef7628a5006a8677913a0c'],
-  ['Anchor transaction', C.anchorTx],
-  ['Withdrawal transaction', C.withdrawalTx],
-  ['Plain unallocated deposit', C.plainDepositTx],
-  ['Kill test transaction', D.killTest.txHash],
-  ...C.sampleDepositTxs.slice(0, 3).map((h, i) => ['Sample deposit ' + (i + 1) + ' of ' + C.depositTxCount, h]),
+  ['14 Dec campaign anchor transaction', C.anchorTx],
+  ['14 Dec campaign withdrawal transaction', C.withdrawalTx],
+  ['14 Dec campaign plain unallocated deposit', C.plainDepositTx],
+  ['14 Dec kill test transaction', D.killTest.txHash],
+  ...C.sampleDepositTxs.slice(0, 3).map((h, i) => ['14 Dec campaign sample deposit ' + (i + 1) + ' of ' + C.depositTxCount, h]),
 ];
 $('evidenceLinks').innerHTML =
   links.map(([label, hash, kind]) =>
     '<a target="_blank" rel="noopener" href="' + EXPLORER + '/' + (kind || 'tx') + '/' + hash + '">' + label + ' · ' + shortHash(hash) + ' ↗</a>').join('') +
-  '<a target="_blank" rel="noopener" href="' + EXPLORER + '/contract/' + D.poolContract + '">Pool contract · ' + shortAddr(D.poolContract) + ' ↗</a>';
+  '<a target="_blank" rel="noopener" href="' + EXPLORER + '/contract/' + D.poolContract + '">14 Dec campaign pool contract · ' + shortAddr(D.poolContract) + ' ↗</a>';
 
 /* ---------- sidebar active section follows scroll ---------- */
 {
