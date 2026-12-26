@@ -41,7 +41,7 @@ npm install
 npm test                 # 51 unit, adversarial, property, operator and SEP-7 tests
 npm run cheat            # one click cheat panel, 15 cheats refused
 npm run inspect -- --demo  # payment proof inspector on evidence tx
-npm run verify           # offline evidence verifier, 60 checks, no network
+npm run verify           # offline evidence verifier, 63 checks, no network
 npm run judge            # one command judge run, testnet, fresh pool
 npm run usdc-epoch       # fresh test issued USDC pool epoch, testnet
 npm run circle-usdc-epoch # Circle testnet USDC pool epoch, testnet
@@ -139,6 +139,13 @@ judge checks PASS in about two minutes, evidence in
 `evidence/judge-2026-12-25.json`. The 14 December evidence above is
 unchanged; reruns write dated files and never overwrite it.
 
+Final judge run, 26 December 2026, `npm run judge` rerun fresh at
+Godson direction: fresh pool
+`CB7UDDM5HGZPJ7I57KWBUNUT3TU4IPAU4BMAPPDOP4AAXDETDELBUM5U`, all 14 checks PASS,
+false root vetoed, watcher delay held, inclusion proofs 10 of 10,
+withdrawal settled, over cap refused, test issued USDC attributed by
+muxed ID 42. Evidence `evidence/judge-2026-12-26.json`.
+
 Fresh USDC epoch, 25 December 2026, `npm run usdc-epoch`: a fresh test
 issued USDC asset (not Circle USDC, SAC
 `CBREOEDPYZQHAQGC2YSVQD2USWIZWXJJLENHROQ6SLA4NDYK3YI2ARGT`) with its
@@ -186,7 +193,7 @@ Three levels of proof, cheapest first, are documented in
 `docs/VERIFICATION.md`: offline tests and the evidence verifier,
 contract tests, then the live testnet judge run on a fresh pool.
 `npm run verify` recomputes the campaign, judge, test issued USDC epoch
-and Circle USDC epoch anchored Merkle sum roots, verifies all 134
+and Circle USDC epoch anchored Merkle sum roots, verifies all 144
 inclusion proofs, checks the
 evidence hashes in `evidence/SHA256SUMS`, and cross checks the
 contract IDs and counts on this page against the evidence. The
@@ -295,6 +302,7 @@ section is the plan, labelled as a plan.
 
 Fresh proof first, 25 December 2026:
 
+- Final judge pool, 26 December 2026: https://stellar.expert/explorer/testnet/contract/CB7UDDM5HGZPJ7I57KWBUNUT3TU4IPAU4BMAPPDOP4AAXDETDELBUM5U
 - Judge rerun pool: https://stellar.expert/explorer/testnet/contract/CBQATBRHWH5QY4DYBDZPXSCN7GQVTB7366VI7D5IWEZKIN3WHTBKFXG4
 - Circle USDC epoch pool: https://stellar.expert/explorer/testnet/contract/CA5PAGIFV7XLPZ3SSH2566LFDO6G5SPIYTY6YEZ37UQKGXPW4POOUEFB
 - Circle USDC acquisition, DEX path payment: https://stellar.expert/explorer/testnet/tx/188258e837eaeabcb0d53bf5877d4f16764990ca0fe8e3c84735de17e9dc4010
