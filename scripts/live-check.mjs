@@ -118,6 +118,21 @@ async function exercise(page, label) {
   });
   assert(darkPixels > 1000, label + ' QR canvas is drawn, ' + darkPixels + ' dark pixels');
 
+  await page.selectOption('#tillAsset', 'USDC');
+  await page.waitForTimeout(400);
+  const usdcQr = new URL(await page.evaluate(() => window.__onetillQrUri));
+  assert(usdcQr.searchParams.get('asset_code') === 'USDC', label + ' QR switches to USDC');
+  assert(usdcQr.searchParams.get('asset_issuer') ===
+    'GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5',
+    label + ' QR USDC issuer is Circle testnet');
+  assert(usdcQr.searchParams.get('amount') === '0.2500000', label + ' QR USDC amount exact');
+  assert((await page.textContent('#screenAmount')).includes('USDC'),
+    label + ' till screen switches to USDC');
+  await page.selectOption('#tillAsset', 'XLM');
+  await page.waitForTimeout(400);
+  assert(new URL(await page.evaluate(() => window.__onetillQrUri)).searchParams.get('asset_code') === 'XLM',
+    label + ' QR switches back to XLM for live payments');
+
   await page.click('#btnFake');
   await page.waitForTimeout(500);
   assert((await page.textContent('#screenState')) === 'NOT PAID', label + ' fake screenshot stays NOT PAID');
