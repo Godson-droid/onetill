@@ -25,11 +25,11 @@ against a naive model under 300 shuffled hostile event streams, and
 2,000 random till events that pay only on an exact match. Seeds are
 fixed, so any failure reproduces exactly.
 
-`npm run verify` runs 60 checks with no network. It confirms the
+`npm run verify` runs 63 checks with no network. It confirms the
 evidence files match their recorded SHA256 hashes, recomputes the
 campaign, judge, test issued USDC epoch and Circle USDC epoch Merkle
 sum roots and matches them against the anchored roots, verifies all
-134 inclusion proofs (100 campaign, 10 judge, 12 test issued USDC
+144 inclusion proofs (100 campaign, 10 judge, 10 final judge, 12 test issued USDC
 epoch and 12 Circle USDC epoch) against those roots, checks the counts and solvency arithmetic agree
 with each other, confirms the failed first judge attempt and the
 13 December pre period evidence are still preserved and labelled,
@@ -166,3 +166,5 @@ What is not reproducible from a clone: the exact 14 December 2026
 chain state, friendbot funding, and testnet ledger timing. That is
 why the judge run deploys a fresh pool instead of asking anyone to
 trust the old one.
+
+Final judge run 26 December 2026: fresh pool CB7UDDM5HGZPJ7I57KWBUNUT3TU4IPAU4BMAPPDOP4AAXDETDELBUM5U, all 14 checks PASS, evidence evidence/judge-2026-12-26.json.
