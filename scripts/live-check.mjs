@@ -128,6 +128,24 @@ async function exercise(page, label) {
   assert(usdcQr.searchParams.get('amount') === '0.2500000', label + ' QR USDC amount exact');
   assert((await page.textContent('#screenAmount')).includes('USDC'),
     label + ' till screen switches to USDC');
+  assert(usdcQr.searchParams.get('destination') ===
+    'WA5PAGIFV7XLPZ3SSH2566LFDO6G5SPIYTY6YEZ37UQKGXPW4POOUAAAAAAAAAAAA4ERG',
+    label + ' USDC W address derives from Circle pool CA5P, not campaign pool');
+  assert((await page.textContent('#tillWAddress')).trim() ===
+    usdcQr.searchParams.get('destination'), label + ' till shows Circle pool W address');
+  // Live exact USDC payment through the switched till, verified PAID.
+  await page.click('#btnLiveExact');
+  await page.waitForFunction(
+    () => window.__onetillLivePaidTx || document.getElementById('screenReason').textContent.includes('failed'),
+    null, { timeout: 180000 });
+  const usdcPaidTx = await page.evaluate(() => window.__onetillLivePaidTx || null);
+  assert(!!usdcPaidTx, label + ' live exact USDC payment landed, tx ' + usdcPaidTx);
+  assert((await page.textContent('#screenState')) === 'PAID',
+    label + ' live exact USDC payment flips to PAID');
+  const usdcStatus = await page.textContent('#liveStatus');
+  assert(usdcStatus.includes('CA5PAGIFV7XLPZ3SSH2566LFDO6G5SPIYTY6YEZ37UQKGXPW4POOUEFB'),
+    label + ' USDC event read back to Circle pool');
+  assert(usdcStatus.includes('muxed customer 7'), label + ' USDC muxed customer read from event');
   await page.selectOption('#tillAsset', 'XLM');
   await page.waitForTimeout(400);
   assert(new URL(await page.evaluate(() => window.__onetillQrUri)).searchParams.get('asset_code') === 'XLM',
@@ -158,7 +176,7 @@ async function exercise(page, label) {
   const status = await page.textContent('#liveStatus');
   assert(status.includes('Read back from public RPC'), label + ' event read back from public RPC');
   assert(status.includes('muxed customer 7'), label + ' muxed customer read from event');
-  return { shortTx, paidTx, uri: qr.uri };
+  return { shortTx, paidTx, usdcPaidTx, uri: qr.uri };
 }
 
 const desktop = await browser.newPage({ viewport: { width: 1440, height: 1000 } });

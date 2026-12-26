@@ -49,9 +49,11 @@ assert(await desktop.textContent('#liabXlm') === '20.13928', 'liabilities correc
 assert((await desktop.textContent('.freshStrip')).includes('Final judge 14/14'), 'fresh proof strip above campaign hero');
 assert((await desktop.textContent('h1')).includes('hundred customer addresses'), 'hero says customer addresses');
 assert((await desktop.textContent('.heroNote')).includes('simulated campaign'), 'simulated testnet line beside first count');
-assert((await desktop.textContent('#solvency')).includes('100 customer addresses'), 'solvency card says customer addresses');
-assert((await desktop.textContent('#ledgerCount')).includes('100 customer addresses'), 'ledger heading says customer addresses');
+assert((await desktop.textContent('#solvency')).includes('100 self created customer addresses'), 'solvency card says customer addresses');
+assert((await desktop.textContent('#ledgerCount')).includes('100 self created customer addresses'), 'ledger heading says customer addresses');
 assert((await desktop.inputValue('#tillAmount')) === '0.2500000', 'default invoice matches live proof 0.25 XLM');
+assert((await desktop.textContent('#liabStroops')) === '201,392,800', 'static liability stroops in HTML');
+assert((await desktop.textContent('#poolStroops')) === '201,393,355', 'static pooled stroops in HTML');
 assert(await desktop.textContent('#poolXlm') === '20.1393355', 'pooled correct on first paint, 20.1393355 XLM');
 assert((await desktop.textContent('#screenState')) === 'NOT PAID', 'till starts NOT PAID');
 
@@ -71,6 +73,15 @@ assert(usdcUri.searchParams.get('asset_issuer') ===
 assert(usdcUri.searchParams.get('amount') === '0.2500000', 'QR USDC amount stays exact 0.25');
 assert((await desktop.textContent('#screenAmount')).includes('USDC'), 'till screen amount switches to USDC');
 assert((await desktop.textContent('#checkAsset')).includes('Circle testnet USDC'), 'asset check names Circle USDC');
+assert(usdcUri.searchParams.get('destination') ===
+  'WA5PAGIFV7XLPZ3SSH2566LFDO6G5SPIYTY6YEZ37UQKGXPW4POOUAAAAAAAAAAAA4ERG',
+  'USDC W address derives from Circle pool CA5P, not campaign pool');
+assert((await desktop.textContent('#tillWAddress')).trim() ===
+  usdcUri.searchParams.get('destination'), 'till shows Circle pool W address in USDC mode');
+assert((await desktop.textContent('#tillPoolNote')).includes('CA5PAGIFV7XLPZ3SSH2566LFDO6G5SPIYTY6YEZ37UQKGXPW4POOUEFB'),
+  'pool note names Circle pool in USDC mode');
+assert((await desktop.textContent('#solvency')).includes('self created customer addresses'),
+  'liabilities label says self created customer addresses');
 await desktop.click('#btnExact');
 await desktop.waitForTimeout(500);
 assert((await desktop.textContent('#screenState')) === 'PAID', 'USDC exact simulated flips PAID');
