@@ -47,6 +47,10 @@ await desktop.waitForTimeout(2900); // count up and chart settle
 
 assert(await desktop.textContent('#liabXlm') === '20.13928', 'liabilities correct on first paint, 20.13928 XLM');
 assert((await desktop.textContent('.freshStrip')).includes('Final judge 14/14'), 'fresh proof strip above campaign hero');
+assert((await desktop.textContent('h1')).includes('hundred customer addresses'), 'hero says customer addresses');
+assert((await desktop.textContent('.heroNote')).includes('simulated campaign'), 'simulated testnet line beside first count');
+assert((await desktop.textContent('#solvency')).includes('100 customer addresses'), 'solvency card says customer addresses');
+assert((await desktop.textContent('#ledgerCount')).includes('100 customer addresses'), 'ledger heading says customer addresses');
 assert((await desktop.inputValue('#tillAmount')) === '0.2500000', 'default invoice matches live proof 0.25 XLM');
 assert(await desktop.textContent('#poolXlm') === '20.1393355', 'pooled correct on first paint, 20.1393355 XLM');
 assert((await desktop.textContent('#screenState')) === 'NOT PAID', 'till starts NOT PAID');
