@@ -9,6 +9,45 @@ function asBigInt(v) {
   try { return BigInt(v); } catch { return null; }
 }
 
+// Disposition is what staff and the operator backend do next, separate
+// from the verdict that names what arrived. A wrong amount that is
+// otherwise the right pool, customer and asset is real money in the
+// pool, so it is quarantined at invoice level: goods stay held, the
+// credit stays in the recomputable subledger, and an operator either
+// takes a top up, credits the excess, or refunds. It never pays the
+// invoice by itself, however close it is.
+function dispositionFor(result, expectedAmount, receivedAmount) {
+  if (result.paid) return { disposition: 'PAID', action: 'RELEASE_GOODS', quarantine: null };
+  if (result.verdict === 'REFUNDED') {
+    return {
+      disposition: 'REFUNDED',
+      action: 'DO_NOT_RELEASE_REFUND_RECOGNISED',
+      quarantine: null,
+    };
+  }
+  if ((result.verdict === 'PARTIAL_PAYMENT' || result.verdict === 'OVERPAYMENT')
+    && receivedAmount !== null && expectedAmount !== null) {
+    const delta = receivedAmount - expectedAmount;
+    return {
+      disposition: 'QUARANTINED',
+      action: delta < 0n
+        ? 'HOLD_GOODS_OPERATOR_REVIEW_TOP_UP_OR_REFUND'
+        : 'HOLD_GOODS_OPERATOR_REVIEW_REFUND_EXCESS_OR_CREDIT',
+      quarantine: {
+        expectedStroops: expectedAmount.toString(),
+        receivedStroops: receivedAmount.toString(),
+        deltaStroops: delta.toString(),
+        shortfallStroops: (delta < 0n ? -delta : 0n).toString(),
+        excessStroops: (delta > 0n ? delta : 0n).toString(),
+      },
+    };
+  }
+  return { disposition: 'REJECTED', action: 'DO_NOT_RELEASE', quarantine: null };
+}
+function finish(result, expectedAmount = null, receivedAmount = null) {
+  return { ...result, ...dispositionFor(result, expectedAmount, receivedAmount) };
+}
+
 // expectation: { poolContractId, customerId, amount, asset, memo?,
 //                expiresAtLedger?, toleranceStroops? }
 // observation: { txHash, ledger?, memo?, events } where events are
@@ -21,15 +60,15 @@ export function inspectPayment(observation, expectation, seenTxHashes = new Set(
   };
   const reasons = [];
   if (!observation || typeof observation.txHash !== 'string' || !observation.txHash) {
-    return { verdict: 'INVALID', paid: false, checks, reasons: ['missing_tx_hash'] };
+    return finish({ verdict: 'INVALID', paid: false, checks, reasons: ['missing_tx_hash'] });
   }
   if (seenTxHashes.has(observation.txHash)) {
     checks.duplicate = true;
-    return { verdict: 'DUPLICATE', paid: false, checks, reasons: ['tx_already_seen'] };
+    return finish({ verdict: 'DUPLICATE', paid: false, checks, reasons: ['tx_already_seen'] });
   }
   const expectedAmount = asBigInt(expectation.amount);
   if (expectedAmount === null || expectedAmount <= 0n) {
-    return { verdict: 'INVALID', paid: false, checks, reasons: ['invalid_expectation'] };
+    return finish({ verdict: 'INVALID', paid: false, checks, reasons: ['invalid_expectation'] });
   }
   const tolerance = asBigInt(expectation.toleranceStroops ?? 0n) ?? 0n;
   const rawEvents = Array.isArray(observation.events) ? observation.events : [];
@@ -39,7 +78,7 @@ export function inspectPayment(observation, expectation, seenTxHashes = new Set(
       : e))
     .filter(Boolean);
   if (!events.length) {
-    return { verdict: 'NO_TRANSFER', paid: false, checks, reasons: ['no_transfer_event'] };
+    return finish({ verdict: 'NO_TRANSFER', paid: false, checks, reasons: ['no_transfer_event'] }, expectedAmount);
   }
   if (expectation.memo !== undefined) {
     checks.memo = observation.memo !== undefined
@@ -61,10 +100,10 @@ export function inspectPayment(observation, expectation, seenTxHashes = new Set(
     const isRefund = expectation.poolContractId
       && e.from === expectation.poolContractId && e.to !== expectation.poolContractId;
     if (isRefund && amount === expectedAmount) {
-      return {
+      return finish({
         verdict: 'REFUNDED', paid: false, checks,
         reasons: ['transfer_out_of_pool_matches_amount'], matchedEvent: e,
-      };
+      }, expectedAmount, amount);
     }
     const poolOk = !expectation.poolContractId || e.to === expectation.poolContractId;
     const customerOk = e.muxedId !== null && e.muxedId !== undefined
@@ -74,10 +113,10 @@ export function inspectPayment(observation, expectation, seenTxHashes = new Set(
     const amountOk = diff <= tolerance;
     if (poolOk && customerOk && assetOk && amountOk && checks.memo && checks.expiry) {
       checks.pool = checks.customer = checks.asset = checks.amount = true;
-      return {
+      return finish({
         verdict: diff === 0n ? 'PAID' : 'PAID_WITHIN_TOLERANCE',
         paid: true, checks, reasons, matchedEvent: e,
-      };
+      }, expectedAmount, amount);
     }
     // Keep the most specific failure: the event that matched most fields.
     const score = [poolOk, customerOk, assetOk, amountOk].filter(Boolean).length;
@@ -97,5 +136,5 @@ export function inspectPayment(observation, expectation, seenTxHashes = new Set(
   else if (f.amount < expectedAmount) verdict = 'PARTIAL_PAYMENT';
   else verdict = 'OVERPAYMENT';
   reasons.push(verdict.toLowerCase());
-  return { verdict, paid: false, checks, reasons, matchedEvent: f.e };
+  return finish({ verdict, paid: false, checks, reasons, matchedEvent: f.e }, expectedAmount, f.amount);
 }

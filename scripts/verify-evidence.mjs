@@ -16,6 +16,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { merkleSumTree, verifyInclusion } from '../src/onetill.mjs';
+import { verifyReceiptLog } from '../src/receipt-log.mjs';
 
 let failures = 0;
 let checks = 0;
@@ -205,6 +206,60 @@ check('circle usdc 18 deposits credited, native wrong asset refused, 18 replays 
 check('circle usdc anchor, activate and withdrawal tx hashes present',
   [circleEpoch.anchorTx, circleEpoch.activateTx, circleEpoch.withdrawalTx].every(hex64));
 
+
+// 6d. Security proof, 26 December 2026: guardian 2 of 3 multisig,
+//     wrong amount quarantine and refund path. Root recomputes from
+//     evidence credits, proofs verify, veto and activation attempts
+//     show the threshold pattern, refund recognised, receipts chain,
+//     and the failed first attempts stay preserved and labelled FAIL.
+const security = load('evidence/security-2026-12-26-073129.json');
+check('security proof dated 26 Dec 2026 and PASS', security.date.startsWith('2026-12-26') && security.result === 'PASS', security.poolContract);
+check('guardian is 2 of 3 with three weight 1 signers',
+  security.guardian.threshold === 2 && security.guardian.of === 3
+  && security.guardian.signers.length === 3
+  && security.guardianThresholds.low_threshold === 2
+  && security.guardianThresholds.med_threshold === 2
+  && security.guardianThresholds.high_threshold === 2
+  && security.guardianSignersOnChain.length === 3
+  && security.guardianSignersOnChain.every(s => s.weight === 1)
+  && security.guardian.account !== security.operator);
+const securityCredits = new Map(Object.entries(security.credits).map(([k, v]) => [k, BigInt(v)]));
+const securityTree = merkleSumTree(securityCredits);
+check('security root recomputes from evidence credits', securityTree.rootHash === security.rootHash, securityTree.rootHash);
+let securityProofs = 0;
+for (const id of securityCredits.keys()) {
+  if (verifyInclusion(securityTree.proofFor(id), security.rootHash, security.totalLiabilities)) securityProofs++;
+}
+check('security inclusion proofs verify 3 of 3', securityProofs === 3 && security.inclusionProofsVerified === 3, `${securityProofs}/3`);
+check('short and over deposits quarantined, exact pays, till NOT PAID on wrong amounts',
+  security.deposits[0].verdict === 'PARTIAL_PAYMENT' && security.deposits[0].disposition === 'QUARANTINED'
+  && security.deposits[0].tillPaid === false && security.deposits[0].quarantine.shortfallStroops === '1'
+  && security.deposits[1].verdict === 'OVERPAYMENT' && security.deposits[1].disposition === 'QUARANTINED'
+  && security.deposits[1].tillPaid === false && security.deposits[1].quarantine.excessStroops === '1'
+  && security.deposits[2].verdict === 'PAID' && security.deposits[2].paid === true);
+check('veto threshold: operator alone and one signer fail, two signers veto',
+  security.vetoAttempts.length === 3
+  && security.vetoAttempts[0].status !== 'SUCCESS' && security.vetoAttempts[0].pendingRootAfter === true
+  && security.vetoAttempts[1].status !== 'SUCCESS' && security.vetoAttempts[1].pendingRootAfter === true
+  && security.vetoAttempts[2].status === 'SUCCESS' && security.vetoAttempts[2].pendingRootAfter === false
+  && security.vetoAttempts.every(a => hex64(a.txHash)));
+check('activation threshold: one signer cannot submit, two signers activate',
+  security.activationAttempts.length === 2
+  && security.activationAttempts[0].status !== 'SUCCESS'
+  && security.activationAttempts[1].status === 'SUCCESS');
+check('refund recognised REFUNDED, till NOT PAID, receipt chain verifies',
+  security.refund.verdict === 'REFUNDED' && security.refund.paid === false
+  && security.refund.disposition === 'REFUNDED' && security.refund.tillPaid === false
+  && hex64(security.refund.txHash)
+  && security.receiptChainOk === true && verifyReceiptLog(security.receipts).ok === true
+  && security.receipts[0].disposition === 'QUARANTINED'
+  && security.receipts[3].disposition === 'REFUNDED');
+check('security first attempts preserved and labelled FAIL',
+  load('evidence/security-2026-12-26.json').result === 'FAIL'
+  && load('evidence/security-2026-12-26-072025.json').result === 'FAIL'
+  && load('evidence/security-2026-12-26-072430.json').result === 'FAIL'
+  && load('evidence/security-2026-12-26-072914.json').result === 'FAIL');
+
 // 7. README carries the same identifiers and counts as the evidence, so
 //    a stale surface fails here instead of reaching a judge.
 const readme = readFileSync('README.md', 'utf8');
@@ -220,6 +275,7 @@ for (const [label, needle] of [
   ['usdc epoch root hash', usdcEpoch.rootHash],
   ['circle usdc epoch pool contract', circleEpoch.poolContract],
   ['judge final pool contract', judgeFinal.poolContract],
+  ['security proof pool contract', security.poolContract],
 ]) {
   check(`README carries ${label}`, readme.includes(needle));
 }

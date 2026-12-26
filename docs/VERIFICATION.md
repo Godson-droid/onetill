@@ -17,7 +17,7 @@ npm test        # unit, adversarial and property tests
 npm run verify  # independent evidence verifier, offline
 ```
 
-`npm test` runs 51 tests. Beyond the original 10, the suite added
+`npm test` runs 63 tests. Beyond the original 10, the suite added
 25 December 2026 covers the payment inspector, hash chained receipts,
 the operator SDK, signed credit webhooks, SEP-7 payment URIs, malformed events, wrong asset and wrong pool
 refusals, duplicate customer ID spellings, proof tampering in every
@@ -28,12 +28,12 @@ against a naive model under 300 shuffled hostile event streams, and
 2,000 random till events that pay only on an exact match. Seeds are
 fixed, so any failure reproduces exactly.
 
-`npm run verify` runs 63 checks with no network. It confirms the
+`npm run verify` runs 78 checks with no network. It confirms the
 evidence files match their recorded SHA256 hashes, recomputes the
-campaign, judge, test issued USDC epoch and Circle USDC epoch Merkle
-sum roots and matches them against the anchored roots, verifies all
-144 inclusion proofs (100 campaign, 10 judge, 10 final judge, 12 test issued USDC
-epoch and 12 Circle USDC epoch) against those roots, checks the counts and solvency arithmetic agree
+campaign, judge, test issued USDC epoch, Circle USDC epoch and
+security proof Merkle sum roots and matches them against the anchored roots, verifies all
+147 inclusion proofs (100 campaign, 10 judge, 10 final judge, 12 test issued USDC
+epoch, 12 Circle USDC epoch and 3 security proof) against those roots, checks the counts and solvency arithmetic agree
 with each other, confirms the failed first judge attempt and the
 13 December pre period evidence are still preserved and labelled,
 and confirms the README carries the same contract IDs, root and
@@ -44,10 +44,10 @@ panel with a genuine payment control, and
 `npm run inspect -- --demo` inspects the kill test transaction from
 the evidence pack through the payment proof inspector, checking pool,
 asset, amount, customer muxed ID, memo, expiry and duplication, with
-hash chained receipts and CSV export for reconciliation. Coverage across `src/` is 98.55 percent of lines and 89.36 percent
+hash chained receipts and CSV export for reconciliation. Coverage across `src/` is 98.37 percent of lines and 89.02 percent
 of branches via `npm run coverage`, with the core till, inspector
 and receipt modules at 100 percent of lines. The count is stated
-honestly: 51 JavaScript test functions and 8 contract tests
+honestly: 63 JavaScript test functions and 8 contract tests
 executing over 11,000 seeded cases, not thousands of test
 functions.
 
@@ -91,7 +91,17 @@ and fixed the case where the SDK refused a plain cargo build.
 
 ```bash
 npm run judge
+npm run security-proof
 ```
+
+The security proof deploys a fresh pool naming a guardian account
+set to 2 of 3 multisig, proves the operator alone and one guardian
+signer alone cannot veto a false root while two guardian signers
+can, quarantines one stroop short and one stroop over deposits with
+the till NOT PAID, activates the true root from the guardian
+account with two signatures, and refunds the quarantined short
+payment to the payer, recognised as REFUNDED. Evidence is written
+to a new dated file; failed attempts are preserved and labelled.
 
 This deploys a fresh pool and checks live: deposits to W addresses
 recomputed from events, a false root proposed then vetoed by the
@@ -115,6 +125,13 @@ addresses; OneTill has zero external customers.
 
 26 December 2026:
 
+- `evidence/security-2026-12-26-073129.json`: guardian 2 of 3
+  multisig, wrong amount quarantine and refund proof, fresh pool
+  CDEJ7CE7V24FF6OKUXW5R5PNUS2UR3W6VD4KXOGEJR4QUGPXVOHM4SCW, veto
+  threshold pattern, activation threshold pattern, short and over
+  deposits quarantined, refund recognised REFUNDED, inclusion
+  proofs 3 of 3, PASS. Four earlier attempts the same day are
+  preserved and labelled FAIL.
 - External user run, cold clone by an external user, not a customer
   and not a pilot, testnet only: clone, `npm ci`, 51 tests pass,
   cheat panel 15 of 15 refused, inspector demo verdict PAID,

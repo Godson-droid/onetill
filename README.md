@@ -6,6 +6,10 @@
 Muxed merchant pool: one pooled Stellar contract, a muxed W deposit
 address per customer, a subledger anyone can recompute.
 
+**Live demo: https://godson-droid.github.io/onetill/web/**
+(pay the till live on testnet, exact flips PAID, one stroop short
+stays NOT PAID). Build: https://dorahacks.io/build/56522
+
 One pooled Stellar contract, a deposit address per customer, and a
 subledger anyone can recompute.
 
@@ -40,8 +44,9 @@ only by the active root.
 ![OneTill architecture](web/shots/architecture.jpg)
 
 Fair reading of the closest public builds, from their own DoraHacks
-pages as read on 26 December 2026. Competitor claims below are as
-stated on those pages at that reading, not independently rerun here:
+pages as read on 26 December 2026 (access date for every competitor
+claim in the table). Competitor claims below are as stated on those
+pages at that reading, not independently rerun here:
 [Counterfoil](https://dorahacks.io/build/54535),
 [ClearMux](https://dorahacks.io/build/55706) and
 [MuxPay](https://dorahacks.io/build/56256).
@@ -51,9 +56,9 @@ stated on those pages at that reading, not independently rerun here:
 | Core proof | Merkle sum liabilities, recomputable subledger | Hash chained receipts, as described | Proof of liabilities and quarantine, as described | Checkout and swap flow, as described |
 | Live judge path | One command fresh pool, live till in browser | One click try it, as described | Reviewer sandbox, as described | Merchant checkout demo, as described |
 | Asset proof | XLM plus official Circle testnet USDC epoch | XLM and USDC checkout, as described | USDC vaults, as described | Pay in any asset with swap to USDC, as described |
-| Operator surface | SDK, signed webhook, inspector, cheat panel | Checkout and verifier | Console with WebAuthn and post quantum signing, as described | Checkout script, webhooks, x402 and MCP, as described |
-| Verification | Verifier 63 of 63, 144 proofs, 51 tests | 77 tests stated on its page | 42 tests stated on its page | Broader surface, more for a judge to verify |
-| Honest drag | Operator custody, zero users | Narrower operator surface, as read | Complexity of the wider crypto surface | Breadth over depth in any one proof |
+| Operator surface | SDK, signed webhook, MCP server, x402 style paywall, inspector, cheat panel | Checkout and verifier | Console with WebAuthn and post quantum signing, as described | Checkout script, webhooks, x402 and MCP, as described |
+| Verification | Verifier 78 of 78, 147 proofs, 63 tests | 77 tests stated on its page | 42 tests stated on its page | Broader surface, more for a judge to verify |
+| Honest drag | Operator custody, zero customers | Narrower operator surface, as read | Complexity of the wider crypto surface | Breadth over depth in any one proof |
 
 No ranking is claimed from this table. OneTill's own verifiable edge
 is fresh clone verification, the Circle USDC epoch, and the till plus
@@ -66,9 +71,12 @@ wrong asset, wrong pool, omitted customers, false roots during the
 watcher delay, and withdrawals beyond active liabilities. Not
 defended: operator custody and censorship, an unwatched false root
 after the delay, guardian freezing root updates, and key compromise.
-In testnet proof both operator and guardian keys are ours. Mainnet
-path, in order: independent watchers, guardian outside the operator
-with multisig, managed operator key custody, external audit,
+In testnet proof both operator and guardian keys are ours, and the
+guardian account itself is proven 2 of 3 multisig on 26 December
+2026: the operator alone and one guardian signer alone could not
+veto a false root, two guardian signers could. Mainnet path, in
+order: independent watchers, guardian outside the operator holding
+those signers, managed operator key custody, external audit,
 measured mainnet fees and trustlines, and Nigerian regulatory advice
 before holding customer balances. None of that is claimed done.
 Full model in `docs/SECURITY.md`.
@@ -81,10 +89,13 @@ dependencies.
 
 ```bash
 npm ci
-npm test                 # 51 unit, adversarial, property, operator and SEP-7 tests
+npm test                 # 63 unit, adversarial, property, operator, SEP-7, MCP and x402 tests
+npm run mcp              # MCP server over stdio: issue, expect, inspect, proof, solvency
+npm run x402-demo        # x402 style paywall demo, unpaid returns 402, testnet
 npm run cheat            # one click cheat panel, 15 cheats refused
 npm run inspect -- --demo  # payment proof inspector on evidence tx
-npm run verify           # offline evidence verifier, 63 checks, no network
+npm run verify           # offline evidence verifier, 78 checks, no network
+npm run security-proof   # guardian multisig, quarantine and refund proof, testnet
 npm run judge            # one command judge run, testnet, fresh pool, needs Rust, creates own testnet keys, about 2 minutes
 npm run usdc-epoch       # fresh test issued USDC pool epoch, testnet
 npm run circle-usdc-epoch # Circle testnet USDC pool epoch, testnet
@@ -236,13 +247,43 @@ USDC and an over cap withdrawal was refused. Evidence in
 Circle testnet USDC, test funds with no real world value, not mainnet
 USDC and not real money.
 
+## Guardian multisig, quarantine and refund proof
+
+Security proof, 26 December 2026, `npm run security-proof`: fresh
+pool `CDEJ7CE7V24FF6OKUXW5R5PNUS2UR3W6VD4KXOGEJR4QUGPXVOHM4SCW`
+named a guardian account set on chain to 2 of 3, master weight 1,
+two added signers weight 1, every threshold 2. A false root was
+proposed; a veto signed by the operator alone failed on chain, a
+veto signed by one guardian signer alone failed below threshold,
+and a veto signed by two guardian signers succeeded. Activation
+submitted from the guardian account likewise failed with one
+signature and succeeded with two, after the watcher delay.
+Activation after the delay remains callable by anyone by design.
+Wrong amount handling was paid for real in the same run: customer 7
+paid one stroop short and customer 8 one stroop over a 0.2500000 XLM
+invoice, both were quarantined with the till NOT PAID and goods
+held, customer 9 paid exact and paid. The quarantined credits stay
+in the recomputable subledger and the anchored root, inclusion
+proofs verified 3 of 3. The short payment was then refunded to the
+payer by operator withdrawal inside the active cap, tx
+`c93180fc27e224c70f1eafb790bf7723f9e472133fc87322584ab6e5eb5d9eed`,
+recognised by the inspector as REFUNDED, never as payment, with the
+till NOT PAID and hash chained receipts for quarantine and refund.
+Evidence `evidence/security-2026-12-26-073129.json`, result PASS.
+Four earlier attempts that day failed while the multisig auth
+signing was being built and stay preserved and labelled FAIL in
+`evidence/`. All keys are ours and testnet only; this proves the
+multisig mechanism, not an independent guardian organisation. Zero
+customers, no customer pilot and zero revenue still stand, with one
+external user run of the judge path.
+
 ## Verification and security
 
 Three levels of proof, cheapest first, are documented in
 `docs/VERIFICATION.md`: offline tests and the evidence verifier,
 contract tests, then the live testnet judge run on a fresh pool.
 `npm run verify` recomputes the campaign, judge, test issued USDC epoch,
-Circle USDC epoch and final judge anchored Merkle sum roots, verifies all 144
+Circle USDC epoch, final judge and security proof anchored Merkle sum roots, verifies all 147
 inclusion proofs, checks the
 evidence hashes in `evidence/SHA256SUMS`, and cross checks the
 contract IDs and counts on this page against the evidence. The
@@ -252,8 +293,10 @@ asset and wrong pool refusals, malformed input discipline, pool
 initialisation authorisation, and dated evidence files so reruns
 never overwrite earlier proof. The failed first judge attempt and
 the 13 December pre period runs stay preserved and labelled in
-`evidence/`. There are no external users and no revenue; every count
-comes from our own testnet runs, labelled as such.
+`evidence/`. One external user has run the judge path cold on
+26 December 2026, not a customer and not a pilot. There is no
+customer pilot and no revenue; every other count comes from our own
+testnet runs, labelled as such.
 
 ## Payment proof inspector and cheat panel
 
@@ -281,10 +324,10 @@ customer, wrong pool, expired, plain wallet, fake screenshot, split
 payment, memo mismatch, refund presented as payment, empty
 transaction, double pay and edited receipt log, with a genuine exact
 payment as control. All 15 are refused and the control pays.
-Coverage across `src/` is 98.55 percent of lines and 89.36 percent
+Coverage across `src/` is 98.37 percent of lines and 89.02 percent
 of branches, measured by `npm run coverage`, with the core till,
 inspector and receipt modules at 100 percent of lines. Test count is
-stated honestly: 51 JavaScript test functions and 8 contract tests,
+stated honestly: 63 JavaScript test functions and 8 contract tests,
 executing over 11,000 seeded cases including 8,515 inclusion proofs,
 240 till attacks, 2,000 random till events and 300 hostile event
 streams.
@@ -310,6 +353,18 @@ const verdict = till.inspect({ txHash, ledger, memo, events }, expectation, seen
 const payload = till.creditWebhook(depositEvent);
 await till.deliverWebhook({ url, payload, secret });
 ```
+
+Agent surface, added 26 December 2026: `npm run mcp` runs a Model
+Context Protocol server over stdio (JSON-RPC 2.0) with five tools,
+issue_address, expect_payment, inspect_payment, inclusion_proof and
+solvency, pure computation, no keys and no network. `npm run
+x402-demo` runs an x402 style paywall endpoint: unpaid requests get
+HTTP 402 with the customer W address, exact amount and SEP-7 URI, and
+a retry carrying the paid transaction hash is inspected with the same
+exact match rule as the till before content serves, replay refused.
+Honest label: x402 style on Stellar testnet, not an official x402
+facilitator, no real money. Both are covered by the test suite and
+documented in `docs/OPERATOR.md`.
 
 CI pins Node 24.22.1, installs stellar-cli 30.0.1, runs the contract
 tests and builds the contract Wasm with `stellar contract build`, so
@@ -344,13 +399,14 @@ for 90 days with the volume fee live from day one, so willingness to
 pay is measured rather than assumed. No operator has seen this
 pricing yet. If three of five pilot operators refuse the volume fee,
 the pricing shape is wrong and changes before any expansion.
-OneTill has zero customers, zero users and zero revenue today; this
-section is the plan, labelled as a plan.
+OneTill has zero customers and zero revenue today, and one external
+user run of the judge path; this section is the plan, labelled as a plan.
 
 ## Explorer links, Stellar testnet
 
 Fresh proof first, 26 December 2026, then 25 December 2026:
 
+- Security proof pool, 26 December 2026: https://stellar.expert/explorer/testnet/contract/CDEJ7CE7V24FF6OKUXW5R5PNUS2UR3W6VD4KXOGEJR4QUGPXVOHM4SCW
 - External user run pool, 26 December 2026: https://stellar.expert/explorer/testnet/contract/CCIB23PKJZH5ODEBAYZGJVQZH6WWB5RRTABLKHKXRGP4EG4XIAO3UCJ5
 - Final judge pool, 26 December 2026: https://stellar.expert/explorer/testnet/contract/CB7UDDM5HGZPJ7I57KWBUNUT3TU4IPAU4BMAPPDOP4AAXDETDELBUM5U
 - Judge rerun pool: https://stellar.expert/explorer/testnet/contract/CBQATBRHWH5QY4DYBDZPXSCN7GQVTB7366VI7D5IWEZKIN3WHTBKFXG4

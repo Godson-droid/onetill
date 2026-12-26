@@ -1,0 +1,251 @@
+{
+  "date": "2026-12-26T07:16:12.557Z",
+  "network": "testnet",
+  "note": "guardian 2 of 3 multisig, wrong amount quarantine and refund proof; all keys ours, testnet only, zero external customers",
+  "watcherDelayLedgers": 3,
+  "operator": "GC4PPY5MSPX54YXUJ3AFQYBG3FLZ3OMJ4E45TPRXLNXTGEW7NJSJR7V7",
+  "guardian": {
+    "account": "GDLLB2Y4TP22F2WZHRIOKLCEMZ34SRVHAB4C6KSNU7ZGC7IHNH7UOZ4L",
+    "signers": [
+      "GDLLB2Y4TP22F2WZHRIOKLCEMZ34SRVHAB4C6KSNU7ZGC7IHNH7UOZ4L",
+      "GBYGDLP7FWKHV7DXO2DNADO2EX6ZEW2FYKIH365KK4OD2ENO3ZY6VINQ",
+      "GB56Q47R2HD3ZG4GO5AVDNEZLMX5GHUNPCM7CYIJQ7YR3BSTQWLH4IDX"
+    ],
+    "threshold": 2,
+    "of": 3
+  },
+  "payer": "GC5PVYK7NSTF5FEZ5Y5HQJCESB3VKGGFR43IYUQIVF7SUFTUUMLZGEKW",
+  "guardianSetOptionsTx": "c162297ac1bbac96b0fa160654bbdf84c3592aaa8e60d875e80743eb4e0897d1",
+  "guardianThresholds": {
+    "low_threshold": 2,
+    "med_threshold": 2,
+    "high_threshold": 2
+  },
+  "guardianSignersOnChain": [
+    {
+      "key": "GB56Q47R2HD3ZG4GO5AVDNEZLMX5GHUNPCM7CYIJQ7YR3BSTQWLH4IDX",
+      "weight": 1
+    },
+    {
+      "key": "GBYGDLP7FWKHV7DXO2DNADO2EX6ZEW2FYKIH365KK4OD2ENO3ZY6VINQ",
+      "weight": 1
+    },
+    {
+      "key": "GDLLB2Y4TP22F2WZHRIOKLCEMZ34SRVHAB4C6KSNU7ZGC7IHNH7UOZ4L",
+      "weight": 1
+    }
+  ],
+  "poolContract": "CC2MMW7PHMWBJWD2EZ43VRWKUUP5WPDDUKOEE3EGFACKIE4PS45UCC4P",
+  "deployTx": "0c019c259cb38542ec60f76f75e2038571b4e1d5329a8c36149c5192effab685",
+  "initTx": "4ea6dc85853e0c2456aa3d49e48bbf04da4721e00167c3881878e69f750817c6",
+  "deposits": [
+    {
+      "customerId": 7,
+      "label": "short",
+      "invoiceStroops": "2500000",
+      "amountStroops": "2499999",
+      "txHash": "2f1e61290d65dcc1af6bf847c3d73a398a4ad67ce640dd8a09a60e9aec0a842b",
+      "ledger": 6449152,
+      "verdict": "PARTIAL_PAYMENT",
+      "paid": false,
+      "disposition": "QUARANTINED",
+      "action": "HOLD_GOODS_OPERATOR_REVIEW_TOP_UP_OR_REFUND",
+      "quarantine": {
+        "expectedStroops": "2500000",
+        "receivedStroops": "2499999",
+        "deltaStroops": "-1",
+        "shortfallStroops": "1",
+        "excessStroops": "0"
+      },
+      "tillPaid": false,
+      "tillDisposition": "REJECTED"
+    },
+    {
+      "customerId": 8,
+      "label": "over",
+      "invoiceStroops": "2500000",
+      "amountStroops": "2500001",
+      "txHash": "7fa7f18ddf0ed5f58c334c25a89794686250189fbcd2d79dd659ade708153794",
+      "ledger": 6449153,
+      "verdict": "OVERPAYMENT",
+      "paid": false,
+      "disposition": "QUARANTINED",
+      "action": "HOLD_GOODS_OPERATOR_REVIEW_REFUND_EXCESS_OR_CREDIT",
+      "quarantine": {
+        "expectedStroops": "2500000",
+        "receivedStroops": "2500001",
+        "deltaStroops": "1",
+        "shortfallStroops": "0",
+        "excessStroops": "1"
+      },
+      "tillPaid": false,
+      "tillDisposition": "REJECTED"
+    },
+    {
+      "customerId": 9,
+      "label": "exact",
+      "invoiceStroops": "2500000",
+      "amountStroops": "2500000",
+      "txHash": "ae189682109cf09b490981668644f4bf23db1e65902f9e6bfb4f8eb0072ee940",
+      "ledger": 6449154,
+      "verdict": "PAID",
+      "paid": true,
+      "disposition": "PAID",
+      "action": "RELEASE_GOODS",
+      "quarantine": null,
+      "tillPaid": false,
+      "tillDisposition": "REJECTED"
+    }
+  ],
+  "credits": {
+    "7": "2499999",
+    "8": "2500001",
+    "9": "2500000"
+  },
+  "creditedReport": {
+    "credited": 3,
+    "duplicates": 0,
+    "unallocated": 0,
+    "unknownId": 0,
+    "wrongPool": 0,
+    "wrongAsset": 0,
+    "invalid": 0
+  },
+  "totalLiabilities": "7500000",
+  "rootHash": "52af5e67966002caf027286268f1288dbbe07678ae513744c5b954b0c4e29647",
+  "falseRootProposeTx": "a72861a0f18f7cf01fbedc66507ef74ef6b0306ee5232fa627aba823b6006084",
+  "vetoAttempts": [
+    {
+      "label": "operator alone",
+      "authSigners": [
+        "GC4PPY5MSPX54YXUJ3AFQYBG3FLZ3OMJ4E45TPRXLNXTGEW7NJSJR7V7"
+      ],
+      "txHash": "8925633b87eb4a5a9efd44f85b5e42a2632bfaa2075ac5ddd2cf71f8bbd2d568",
+      "status": "FAILED",
+      "pendingRootAfter": true
+    },
+    {
+      "label": "one guardian signer alone",
+      "authSigners": [
+        "GBYGDLP7FWKHV7DXO2DNADO2EX6ZEW2FYKIH365KK4OD2ENO3ZY6VINQ"
+      ],
+      "txHash": "3ac8cae984f36a0d4c25a25ff63b323410598721a440623ba1585297aa1fee45",
+      "status": "FAILED",
+      "pendingRootAfter": true
+    },
+    {
+      "label": "two guardian signers",
+      "authSigners": [
+        "GBYGDLP7FWKHV7DXO2DNADO2EX6ZEW2FYKIH365KK4OD2ENO3ZY6VINQ",
+        "GB56Q47R2HD3ZG4GO5AVDNEZLMX5GHUNPCM7CYIJQ7YR3BSTQWLH4IDX"
+      ],
+      "txHash": "8cb8a4d91dbf00f24214433d1d6c46bf1d334d500d565318636ae336c2e54752",
+      "status": "FAILED",
+      "pendingRootAfter": true
+    }
+  ],
+  "trueRootProposeTx": "c65f7f0702868343d7ff60e865688576d6c6b30f5a1b2484f39f2fc61e27f0e7",
+  "activatesAtLedger": 6449162,
+  "activationAttempts": [
+    {
+      "label": "one guardian signer alone",
+      "envelopeSigners": [
+        "GBYGDLP7FWKHV7DXO2DNADO2EX6ZEW2FYKIH365KK4OD2ENO3ZY6VINQ"
+      ],
+      "txHash": "626c041361211cd1d59c8ea73c34ea75beeacc256d772bcf82cd66b4ed101348",
+      "status": "ERROR"
+    },
+    {
+      "label": "two guardian signers",
+      "envelopeSigners": [
+        "GBYGDLP7FWKHV7DXO2DNADO2EX6ZEW2FYKIH365KK4OD2ENO3ZY6VINQ",
+        "GB56Q47R2HD3ZG4GO5AVDNEZLMX5GHUNPCM7CYIJQ7YR3BSTQWLH4IDX"
+      ],
+      "txHash": "abfcf8e72aca11bbd54ff41484fcfcf49ee437bfb9463b346171dbd9c8a0cae1",
+      "status": "SUCCESS"
+    }
+  ],
+  "inclusionProofsVerified": 3,
+  "refund": {
+    "amountStroops": "2499999",
+    "to": "GC5PVYK7NSTF5FEZ5Y5HQJCESB3VKGGFR43IYUQIVF7SUFTUUMLZGEKW",
+    "txHash": "7fc0b51cb5a2f8cc82fef30d9e8f63dcb1e4a7d25f4cf9ae275e76155db0a8f4",
+    "ledger": 6449164,
+    "verdict": "REFUNDED",
+    "paid": false,
+    "disposition": "REFUNDED",
+    "action": "DO_NOT_RELEASE_REFUND_RECOGNISED",
+    "tillPaid": false,
+    "tillDisposition": "REJECTED",
+    "events": [
+      {
+        "from": "CC2MMW7PHMWBJWD2EZ43VRWKUUP5WPDDUKOEE3EGFACKIE4PS45UCC4P",
+        "to": "GC5PVYK7NSTF5FEZ5Y5HQJCESB3VKGGFR43IYUQIVF7SUFTUUMLZGEKW",
+        "asset": "native",
+        "amount": "2499999",
+        "muxedId": null
+      }
+    ]
+  },
+  "receipts": [
+    {
+      "seq": 0,
+      "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "txHash": "2f1e61290d65dcc1af6bf847c3d73a398a4ad67ce640dd8a09a60e9aec0a842b",
+      "verdict": "PARTIAL_PAYMENT",
+      "customerId": "7",
+      "amount": "2499999",
+      "asset": "native",
+      "disposition": "QUARANTINED",
+      "action": "HOLD_GOODS_OPERATOR_REVIEW_TOP_UP_OR_REFUND",
+      "deltaStroops": "-1",
+      "at": "2026-12-26T07:17:00.034Z",
+      "hash": "cab0156b3119223cb06797292d7be453354352e173d97b9e1ecc3f255b4b3f2a"
+    },
+    {
+      "seq": 1,
+      "prevHash": "cab0156b3119223cb06797292d7be453354352e173d97b9e1ecc3f255b4b3f2a",
+      "txHash": "7fa7f18ddf0ed5f58c334c25a89794686250189fbcd2d79dd659ade708153794",
+      "verdict": "OVERPAYMENT",
+      "customerId": "8",
+      "amount": "2500001",
+      "asset": "native",
+      "disposition": "QUARANTINED",
+      "action": "HOLD_GOODS_OPERATOR_REVIEW_REFUND_EXCESS_OR_CREDIT",
+      "deltaStroops": "1",
+      "at": "2026-12-26T07:17:04.430Z",
+      "hash": "da4e3e44494e39375617e3ed9d9a65d1f752466bba5bbed77fced8af129d1f88"
+    },
+    {
+      "seq": 2,
+      "prevHash": "da4e3e44494e39375617e3ed9d9a65d1f752466bba5bbed77fced8af129d1f88",
+      "txHash": "ae189682109cf09b490981668644f4bf23db1e65902f9e6bfb4f8eb0072ee940",
+      "verdict": "PAID",
+      "customerId": "9",
+      "amount": "2500000",
+      "asset": "native",
+      "disposition": "PAID",
+      "action": "RELEASE_GOODS",
+      "deltaStroops": null,
+      "at": "2026-12-26T07:17:10.185Z",
+      "hash": "5bb9e083e4e0787b539c2013037b05cd5fd02d7e14bf163d8836689cb255e90f"
+    },
+    {
+      "seq": 3,
+      "prevHash": "5bb9e083e4e0787b539c2013037b05cd5fd02d7e14bf163d8836689cb255e90f",
+      "txHash": "7fc0b51cb5a2f8cc82fef30d9e8f63dcb1e4a7d25f4cf9ae275e76155db0a8f4",
+      "verdict": "REFUNDED",
+      "customerId": "7",
+      "amount": "2499999",
+      "asset": "native",
+      "disposition": "REFUNDED",
+      "action": "DO_NOT_RELEASE_REFUND_RECOGNISED",
+      "deltaStroops": null,
+      "at": "2026-12-26T07:17:59.913Z",
+      "hash": "2b17e7a8da0bbea5cf3e4db2f0ab75892c244c454c1a863bb3ed5fb04345c62a"
+    }
+  ],
+  "receiptChainOk": true,
+  "receiptHeadHash": "2b17e7a8da0bbea5cf3e4db2f0ab75892c244c454c1a863bb3ed5fb04345c62a",
+  "result": "FAIL"
+}
