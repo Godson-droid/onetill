@@ -27,10 +27,14 @@
       <a href="#limits">Honest limits</a>
     </nav>
     <div class="sidePool">
-      <span class="sideLabel">Pool contract</span>
+      <span class="sideLabel">Fresh pools · 26 Dec 2026</span>
+      <a target="_blank" rel="noopener" href="https://stellar.expert/explorer/testnet/contract/CDEJ7CE7V24FF6OKUXW5R5PNUS2UR3W6VD4KXOGEJR4QUGPXVOHM4SCW">Security multisig pool CDEJ7CE7…</a>
+      <a target="_blank" rel="noopener" href="https://stellar.expert/explorer/testnet/contract/CCIB23PKJZH5ODEBAYZGJVQZH6WWB5RRTABLKHKXRGP4EG4XIAO3UCJ5">External user run pool CCIB23PK…</a>
+      <a target="_blank" rel="noopener" href="https://stellar.expert/explorer/testnet/contract/CB7UDDM5HGZPJ7I57KWBUNUT3TU4IPAU4BMAPPDOP4AAXDETDELBUM5U">Final judge pool CB7UDDM5…</a>
+      <span class="sideLabel">Campaign pool · 14 Dec 2026</span>
       <code id="sidePoolId">…</code>
-      <a id="sidePoolLink" target="_blank" rel="noopener">View contract on Stellar Expert</a>
-      <div class="sideStatus"><span class="pulseDot"></span> Root anchored on chain</div>
+      <a id="sidePoolLink" target="_blank" rel="noopener">View campaign contract on Stellar Expert</a>
+      <div class="sideStatus"><span class="pulseDot"></span> Campaign root anchored on chain</div>
     </div>
   </aside>
 
@@ -39,7 +43,7 @@
       <div>
         <p class="crumb">Muxed merchant pool · Fresh proof 26 Dec 2026 · Campaign 14 Dec 2026</p>
         <h1>One pool. A hundred customer addresses.<br>Every stroop accounted for.</h1>
-        <p class="heroNote">100 self created testnet customer addresses in a simulated campaign. Zero external customers and zero revenue today. One external user run, 26 Dec 2026.</p>
+        <p class="heroNote">100 self created testnet customer addresses in a simulated campaign. Zero external customers and zero revenue today. One external user run, 26 Dec 2026, at the dated counts of 51 tests and verifier 63 of 63 then; current suite 63 tests, verifier 78 of 78.</p>
       </div>
       <div class="topBadge">
         <span class="pulseDot"></span>
@@ -61,7 +65,13 @@
         <a href="#till"><strong>Live QR till</strong><span>Scannable SEP-7 QR, default invoice 0.2500000 XLM, pay live in browser</span></a>
         <a target="_blank" rel="noopener" href="https://stellar.expert/explorer/testnet/tx/8a18b934dad0622f18a9a11f7092e2c0aa88493bc56b95b982ae55248378c7d1"><strong>Live exact PAID</strong><span>Customer 7, 0.2500000 XLM, muxed id read from the event</span></a>
         <a target="_blank" rel="noopener" href="https://github.com/Godson-droid/onetill#payment-proof-inspector-and-cheat-panel"><strong>Inspector + cheat panel</strong><span>Named refusals, hash chained receipts, 15/15 cheats refused</span></a>
-        <a target="_blank" rel="noopener" href="https://github.com/Godson-droid/onetill/blob/main/docs/OPERATOR.md"><strong>SDK, webhook, MCP, x402 style</strong><span>Signed credit webhook, MCP tools for agents, 402 paywall demo, replay refused</span></a>
+        <a target="_blank" rel="noopener" href="https://stellar.expert/explorer/testnet/contract/CDEJ7CE7V24FF6OKUXW5R5PNUS2UR3W6VD4KXOGEJR4QUGPXVOHM4SCW"><strong>Guardian multisig 2 of 3</strong><span>Operator alone veto failed on chain, two guardian signers vetoed, 26 Dec</span></a>
+        <a target="_blank" rel="noopener" href="https://stellar.expert/explorer/testnet/tx/c93180fc27e224c70f1eafb790bf7723f9e472133fc87322584ab6e5eb5d9eed"><strong>Quarantine + refund</strong><span>One stroop short and over held NOT PAID, short payment refunded REFUNDED</span></a>
+        <a target="_blank" rel="noopener" href="https://stellar.expert/explorer/testnet/contract/CCIB23PKJZH5ODEBAYZGJVQZH6WWB5RRTABLKHKXRGP4EG4XIAO3UCJ5"><strong>External user run · 26 Dec</strong><span>Cold clone judge PASS, dated counts 51 tests and verifier 63 of 63 at run time, not a customer or pilot</span></a>
+        <a target="_blank" rel="noopener" href="https://github.com/Godson-droid/onetill/blob/main/docs/MCP-TRANSCRIPT.md"><strong>MCP transcript</strong><span>Real stdio session: issue, expect, inspect PAID and quarantined, proof, solvency</span></a>
+        <a target="_blank" rel="noopener" href="https://github.com/Godson-droid/onetill/blob/main/docs/X402-STYLE-RECEIPT.md"><strong>x402 style 402 receipt</strong><span>Unpaid 402, paid serve on live exact tx, replay refused, not an official facilitator</span></a>
+        <a href="verify.html"><strong>Hosted verifier · 78 of 78</strong><span>Read only snapshot listing every check, rerun npm run verify from a clone</span></a>
+        <a target="_blank" rel="noopener" href="https://github.com/Godson-droid/onetill/blob/main/docs/OPERATOR.md"><strong>SDK + signed webhook</strong><span>Three SDK calls, signed credit webhook, replay and stale timestamp refused</span></a>
       </div>
     </section>
 
@@ -264,7 +274,7 @@
           <p class="eyebrow dark">Evidence · Stellar testnet</p>
           <h2>Measured, not promised</h2>
         </div>
-        <p class="sectionNote">Fresh 26 Dec links sit first below. Campaign numbers come from the evidence files and recomputes from
+        <p class="sectionNote">Fresh 26 Dec links sit first below. Campaign numbers come from the evidence files and recompute from
           the same code that built this page. The generator refuses to build the page if the recomputed root
           differs from the anchored root.</p>
       </div>
@@ -282,7 +292,7 @@
       is the merchant group, ramp or marketplace with hundreds of
       customers or branches, already taking stablecoin payments, whose
       staff release goods against transfer screenshots anyone can
-      fake. OneTill has zero customers and zero revenue today, and one external user run of the judge path. This
+      fake. OneTill has zero customers and zero revenue today, and one external user run of the judge path on 26 Dec 2026 (dated counts 51 tests, verifier 63 of 63 then). This
       section is the plan, labelled as a plan.</p>
   </div>
 

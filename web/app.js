@@ -357,6 +357,9 @@ $('evidenceStrip').innerHTML = cells.map(([big, small]) =>
   '<div class="evCell"><strong>' + big + '</strong><span>' + small + '</span></div>').join('');
 
 const links = [
+  ['26 Dec security multisig pool', 'CDEJ7CE7V24FF6OKUXW5R5PNUS2UR3W6VD4KXOGEJR4QUGPXVOHM4SCW', 'contract'],
+  ['26 Dec quarantine refund tx REFUNDED', 'c93180fc27e224c70f1eafb790bf7723f9e472133fc87322584ab6e5eb5d9eed'],
+  ['26 Dec external user run pool', 'CCIB23PKJZH5ODEBAYZGJVQZH6WWB5RRTABLKHKXRGP4EG4XIAO3UCJ5', 'contract'],
   ['26 Dec final judge pool', 'CB7UDDM5HGZPJ7I57KWBUNUT3TU4IPAU4BMAPPDOP4AAXDETDELBUM5U', 'contract'],
   ['26 Dec live exact PAID tx', '9ef5550de9195a8cc7aebd9833e465144b4ee03e2171cde522c0743e1ce69f00'],
   ['26 Dec live one stroop short NOT PAID tx', 'b6727b2f0e99d74101f66e6f6316eb26ce380f61cf09c05f5f7eab3a82fb5227'],
@@ -375,7 +378,11 @@ const links = [
 $('evidenceLinks').innerHTML =
   links.map(([label, hash, kind]) =>
     '<a target="_blank" rel="noopener" href="' + EXPLORER + '/' + (kind || 'tx') + '/' + hash + '">' + label + ' · ' + shortHash(hash) + ' ↗</a>').join('') +
-  '<a target="_blank" rel="noopener" href="' + EXPLORER + '/contract/' + D.poolContract + '">14 Dec campaign pool contract · ' + shortAddr(D.poolContract) + ' ↗</a>';
+  '<a target="_blank" rel="noopener" href="' + EXPLORER + '/contract/' + D.poolContract + '">14 Dec campaign pool contract · ' + shortAddr(D.poolContract) + ' ↗</a>' +
+  '<a href="verify.html">Hosted verifier snapshot · 78 of 78 checks ↗</a>' +
+  '<a target="_blank" rel="noopener" href="https://github.com/Godson-droid/onetill/blob/main/docs/MCP-TRANSCRIPT.md">MCP transcript · 26 Dec ↗</a>' +
+  '<a target="_blank" rel="noopener" href="https://github.com/Godson-droid/onetill/blob/main/docs/X402-STYLE-RECEIPT.md">x402 style 402 receipt · 26 Dec ↗</a>' +
+  '<a target="_blank" rel="noopener" href="https://github.com/Godson-droid/onetill/blob/main/docs/EXPECTED-JUDGE-TRANSCRIPT.md">Expected judge transcript ↗</a>';
 
 /* ---------- sidebar active section follows scroll ---------- */
 {

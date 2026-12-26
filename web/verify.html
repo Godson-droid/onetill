@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OneTill hosted verifier snapshot · 78 of 78 checks</title>
+<meta name="description" content="Read only snapshot listing all 78 OneTill offline verifier checks, captured 26 December 2026.">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:0;background:#f4f7f4;color:#14231a}
+main{max-width:880px;margin:0 auto;padding:40px 22px 60px}
+h1{font-size:34px;line-height:1.15;margin:8px 0}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:800;color:#177245}
+.card{background:#fff;border:1.5px solid #d8e4da;border-radius:16px;padding:22px;margin:22px 0}
+.big{font-size:44px;font-weight:800;color:#177245}
+ol{line-height:1.65;padding-left:26px}
+li{margin:4px 0;word-break:break-word}
+a{color:#177245;font-weight:700}
+code{background:#eef4ef;padding:2px 6px;border-radius:6px}
+.note{color:#4c5f52;line-height:1.65}
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">OneTill · Hosted verifier snapshot · 26 Dec 2026</p>
+  <h1>Offline evidence verifier: 78 of 78 checks passed</h1>
+  <p class="note">Read only snapshot. This page lists every check from a real
+  <code>npm run verify</code> run captured on 26 December 2026. It does not rerun
+  anything in your browser and holds no keys. To rerun it yourself, clone
+  <a href="https://github.com/Godson-droid/onetill">github.com/Godson-droid/onetill</a>,
+  run <code>npm ci</code> then <code>npm run verify</code> (offline, no network), or open the
+  repo in <a href="https://codespaces.new/Godson-droid/onetill">GitHub Codespaces</a>.
+  The verifier recomputes the campaign, judge, test issued USDC epoch, Circle USDC
+  epoch, final judge and security proof Merkle sum roots, verifies all 147 inclusion
+  proofs, checks evidence hashes, and cross checks README identifiers and counts.
+  Honest scope: it proves the evidence pack agrees with itself and with an
+  independent recomputation; it does not re-read the chain. The live chain proof is
+  <code>npm run judge</code> on a fresh pool, see the
+  <a href="https://github.com/Godson-droid/onetill/blob/main/docs/EXPECTED-JUDGE-TRANSCRIPT.md">expected judge transcript</a>.</p>
+  <div class="card"><span class="big">78 / 78</span><p class="note">checks passed · VERIFY PASS · 147 inclusion proofs · zero customers, zero revenue, one external user run on 26 Dec 2026 at the dated counts of 51 tests and verifier 63 of 63 then</p></div>
+  <div class="card">
+    <h2>Every check, in run order</h2>
+    <ol>
+      <li>hash matches evidence/campaign-2026-12-13-preperiod.json</li>
+      <li>hash matches evidence/campaign.json</li>
+      <li>hash matches evidence/judge-2026-12-13-preperiod.json</li>
+      <li>hash matches evidence/judge-2026-12-14-firstattempt.json</li>
+      <li>hash matches evidence/judge-2026-12-25.json</li>
+      <li>hash matches evidence/judge.json</li>
+      <li>hash matches evidence/kill-test-2026-12-13-preperiod.json</li>
+      <li>hash matches evidence/kill-test.json</li>
+      <li>hash matches evidence/usdc-epoch-2026-12-25.json</li>
+      <li>hash matches evidence/usdc-epoch-2026-12-25-firstattempt.json</li>
+      <li>hash matches evidence/circle-usdc-epoch-2026-12-25.json</li>
+      <li>hash matches evidence/judge-2026-12-26.json</li>
+      <li>hash matches evidence/security-2026-12-26-072025.json</li>
+      <li>hash matches evidence/security-2026-12-26-072430.json</li>
+      <li>hash matches evidence/security-2026-12-26-072914.json</li>
+      <li>hash matches evidence/security-2026-12-26-073129.json</li>
+      <li>hash matches evidence/security-2026-12-26.json</li>
+      <li>campaign dated 14 Dec 2026  2026-12-14T16:16:28.223Z</li>
+      <li>campaign 100 customers 200 deposits</li>
+      <li>campaign 200 unique deposit tx hashes</li>
+      <li>campaign credited report exact</li>
+      <li>campaign credited equals expected equals liabilities  201392800</li>
+      <li>campaign 201 replay duplicates refused</li>
+      <li>campaign solvent with 555 stroop unallocated surplus</li>
+      <li>campaign false root rejected, till 60 attacks zero false paid</li>
+      <li>campaign anchor, activate and withdrawal tx hashes present</li>
+      <li>campaign guardian differs from operator</li>
+      <li>campaign root recomputes from deposit schedule  3999c19055fd57a1e6cf603534afca9a43d4da23dd814d3acb7c1f2f7828e89e</li>
+      <li>campaign liabilities recompute from deposit schedule</li>
+      <li>campaign inclusion proofs verify for all 100 customers  100/100</li>
+      <li>false root fails against campaign proof</li>
+      <li>judge dated 14 Dec 2026 and PASS  2026-12-14T16:18:42.363Z</li>
+      <li>judge root recomputes from deposit schedule</li>
+      <li>judge liabilities recompute</li>
+      <li>judge inclusion proofs verify 10 of 10</li>
+      <li>judge guardian veto and activation tx hashes present</li>
+      <li>judge test USDC attributed to muxed id 42, labelled not Circle USDC</li>
+      <li>judge rerun 25 Dec 2026 PASS on fresh hardened pool</li>
+      <li>judge final 26 Dec 2026 PASS on fresh pool</li>
+      <li>kill test PASS with muxed id 42001</li>
+      <li>failed first judge attempt preserved and labelled FAIL  HostError: Error(Storage, ExistingValue)</li>
+      <li>pre period evidence preserved evidence/campaign-2026-12-13-preperiod.json</li>
+      <li>pre period evidence preserved evidence/judge-2026-12-13-preperiod.json</li>
+      <li>pre period evidence preserved evidence/kill-test-2026-12-13-preperiod.json</li>
+      <li>usdc epoch dated 25 Dec 2026 and PASS, labelled not Circle USDC  CAFCWUVULEF5JDP2PJ5AY6IQAAAWWKLWW7KGCH4KGURKTNGZICUMFW3G</li>
+      <li>usdc epoch root recomputes from evidence credits  fda1479bac438e715893bb58812787e1c54bc8d388915365741ab22d086d6b8d</li>
+      <li>usdc epoch liabilities recompute and pooled equals liabilities</li>
+      <li>usdc epoch inclusion proofs verify 12 of 12  12/12</li>
+      <li>usdc epoch 18 deposits credited, native wrong asset refused, 18 replays refused</li>
+      <li>usdc epoch anchor, activate and withdrawal tx hashes present</li>
+      <li>usdc epoch first attempt preserved and labelled FAIL</li>
+      <li>circle usdc epoch dated 25 Dec 2026 PASS, official issuer and SAC  CA5PAGIFV7XLPZ3SSH2566LFDO6G5SPIYTY6YEZ37UQKGXPW4POOUEFB</li>
+      <li>circle usdc epoch root recomputes from evidence credits  fda1479bac438e715893bb58812787e1c54bc8d388915365741ab22d086d6b8d</li>
+      <li>circle usdc liabilities recompute and pooled equals liabilities</li>
+      <li>circle usdc inclusion proofs verify 12 of 12  12/12</li>
+      <li>circle usdc 18 deposits credited, native wrong asset refused, 18 replays refused</li>
+      <li>circle usdc anchor, activate and withdrawal tx hashes present</li>
+      <li>security proof dated 26 Dec 2026 and PASS  CDEJ7CE7V24FF6OKUXW5R5PNUS2UR3W6VD4KXOGEJR4QUGPXVOHM4SCW</li>
+      <li>guardian is 2 of 3 with three weight 1 signers</li>
+      <li>security root recomputes from evidence credits  52af5e67966002caf027286268f1288dbbe07678ae513744c5b954b0c4e29647</li>
+      <li>security inclusion proofs verify 3 of 3  3/3</li>
+      <li>short and over deposits quarantined, exact pays, till NOT PAID on wrong amounts</li>
+      <li>veto threshold: operator alone and one signer fail, two signers veto</li>
+      <li>activation threshold: one signer cannot submit, two signers activate</li>
+      <li>refund recognised REFUNDED, till NOT PAID, receipt chain verifies</li>
+      <li>security first attempts preserved and labelled FAIL</li>
+      <li>README carries campaign pool contract</li>
+      <li>README carries campaign root hash</li>
+      <li>README carries judge pool contract</li>
+      <li>README carries guardian veto tx</li>
+      <li>README carries kill test tx</li>
+      <li>README carries credited total</li>
+      <li>README carries pooled balance</li>
+      <li>README carries usdc epoch pool contract</li>
+      <li>README carries usdc epoch root hash</li>
+      <li>README carries circle usdc epoch pool contract</li>
+      <li>README carries judge final pool contract</li>
+      <li>README carries security proof pool contract</li>
+    </ol>
+  </div>
+  <p><a href="index.html">Back to the live demo</a> ·
+  <a href="https://github.com/Godson-droid/onetill/blob/main/scripts/verify-evidence.mjs">Verifier source</a> ·
+  <a href="https://github.com/Godson-droid/onetill/blob/main/docs/VERIFICATION.md">Verification guide</a></p>
+</main>
+</body>
+</html>
