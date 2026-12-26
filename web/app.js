@@ -303,7 +303,7 @@ function renderLedger(filter) {
     '<td class="addr"><code title="' + c.wAddress + '">' + shortAddr(c.wAddress) + '</code></td>' +
     '<td class="bal">' + stroopsToXlm(c.balanceStroops) + ' XLM<small>' + fmtInt(c.balanceStroops) + ' stroops</small></td>' +
     '<td><button type="button" class="proofBtn" data-proof="' + c.id + '">Verify proof</button></td></tr>').join('');
-  $('ledgerCount').textContent = rows.length + (rows.length === 1 ? ' customer address' : ' customer addresses');
+  $('ledgerCount').textContent = rows.length + (rows.length === 1 ? ' self created customer address' : ' self created customer addresses');
 }
 renderLedger('');
 $('ledgerSearch').addEventListener('input', e => renderLedger(e.target.value));
