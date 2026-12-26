@@ -26,8 +26,28 @@ const { expectation } = till.expectPayment({
 const verdict = till.inspect(
   { txHash, ledger, memo, events }, expectation, seenTxHashes);
 if (verdict.paid) releaseGoods();
-else showReason(verdict.verdict); // PARTIAL_PAYMENT, WRONG_ASSET, ...
+else if (verdict.disposition === 'QUARANTINED') holdGoodsForReview(verdict.quarantine);
+else showReason(verdict.verdict); // WRONG_ASSET, REFUNDED, ...
 ```
+
+## Wrong amount quarantine and refunds
+
+A deposit that is the right pool, customer and asset but the wrong
+amount is quarantined at invoice level. The inspector verdict is
+PARTIAL_PAYMENT or OVERPAYMENT, disposition is QUARANTINED, and the
+quarantine object carries expected, received, delta, shortfall and
+excess in stroops with an action: hold goods for operator review,
+then top up or refund a short payment, refund the excess or credit
+it on an overpayment. The till matcher returns the same disposition
+and lists every quarantined deposit, including after a later exact
+payment pays the invoice. The credit stays in the recomputable
+subledger throughout; quarantine holds goods, it never hides money
+and it never pays an invoice by itself. A refund back to the payer
+is an operator withdrawal inside the active cap; inspecting that
+transaction returns REFUNDED, never PAID. Receipts carry verdict,
+disposition, action and delta, hash chained like every other
+receipt. Proven live on testnet 26 December 2026, evidence
+`evidence/security-2026-12-26-073129.json`.
 
 ## Recompute the books and verify inclusion
 
@@ -120,6 +140,26 @@ Verification never throws on hostile input; it returns a reason.
 Secret discipline: at least 16 characters, generated per operator,
 held in the environment, never in the repo. Rotate by accepting the
 new secret, then retiring the old one after the retry window passes.
+
+## MCP server for agents
+
+`npm run mcp` runs a Model Context Protocol server over stdio,
+newline delimited JSON-RPC 2.0, protocol version 2024-11-05. Tools:
+`issue_address`, `expect_payment`, `inspect_payment`,
+`inclusion_proof` (build or verify) and `solvency`. Every tool is
+pure computation over the SDK core: no keys, no funds moved, no
+network. Amounts are integer stroops as strings.
+
+## x402 style paywall
+
+`npm run x402-demo` serves `/paid` on localhost:8402. Unpaid requests
+get HTTP 402 with payment requirements: scheme exact, network
+stellar-testnet, the customer W address, exact amount in stroops and
+a SEP-7 URI. Pay on testnet, retry with `X-Payment: <txHash>`, and
+the endpoint reads the transfer event from public Soroban RPC and
+inspects it with the till exact match rule; only PAID serves, and a
+spent transaction hash replayed is refused. Honest label: x402 style,
+not an official x402 facilitator, testnet only, no real money.
 
 ## Honest limits
 

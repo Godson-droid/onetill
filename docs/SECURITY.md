@@ -60,6 +60,55 @@ separate key from the operator, can veto it. A pending root grants no
 withdrawal headroom. Activation after the delay needs no operator
 cooperation, so a watched and unvetoed root cannot be held back.
 
+Guardian capture by one key. The guardian is a classic Stellar
+account, so it can be set to multisig thresholds natively. Proven
+live 26 December 2026 on pool
+CDEJ7CE7V24FF6OKUXW5R5PNUS2UR3W6VD4KXOGEJR4QUGPXVOHM4SCW: guardian
+account 2 of 3, master weight 1, two added signers weight 1, every
+threshold 2, read back from Horizon. A false root was proposed; a
+veto authorised by the operator alone failed on chain because the
+operator is not a guardian signer, a veto authorised by one
+guardian signer failed below threshold, and a veto authorised by
+two guardian signers succeeded and killed the pending root.
+Activation submitted from the guardian account also failed with one
+signature and succeeded with two after the watcher delay.
+Activation after the delay remains callable by anyone by design;
+the guardian proof is that veto power cannot be exercised by the
+operator or by any single guardian key. All three signer keys are
+ours in this testnet proof, so this proves the mechanism, not an
+independent guardian organisation. Evidence
+evidence/security-2026-12-26-073129.json, with four failed attempts
+the same day preserved and labelled FAIL while the multisig auth
+signing was being built.
+
+Wrong amount at the till. A deposit that is the right pool,
+customer and asset but the wrong amount is real money in the pool,
+so it is quarantined at invoice level rather than ignored or
+accepted. The inspector returns PARTIAL_PAYMENT or OVERPAYMENT with
+disposition QUARANTINED, the exact shortfall or excess in stroops,
+and an action: hold goods for operator review, then top up or
+refund a short payment, refund the excess or credit it on an
+overpayment. The till matcher stays NOT PAID and lists the
+quarantined deposit; a later exact payment can still pay the
+invoice while the held amount stays listed for the refund decision.
+The credit remains in the recomputable subledger and the anchored
+root throughout, so quarantine never hides money. Proven live
+26 December 2026 in the security proof above: one stroop short and
+one stroop over a 0.2500000 XLM invoice both quarantined with the
+till NOT PAID, exact payment paid.
+
+Refund presented as payment. A refund is a transfer out of the
+pool, and the inspector recognises it as REFUNDED with disposition
+REFUNDED, never as payment, however exact the amount looks; the
+till stays NOT PAID. The refund path itself is an operator
+withdrawal to the payer inside the active liability cap, receipted
+in the hash chained log with its disposition. Proven live
+26 December 2026: the quarantined short payment was refunded to
+the payer, tx
+c93180fc27e224c70f1eafb790bf7723f9e472133fc87322584ab6e5eb5d9eed,
+inspector verdict REFUNDED, till NOT PAID, receipt chain verified
+across the quarantine and refund entries.
+
 Withdrawal beyond liabilities. Cumulative withdrawals can never exceed
 the active root total liabilities, enforced on chain with checked
 arithmetic. The cap is cumulative across root versions, so a later
@@ -133,19 +182,72 @@ are unchanged from the deployed proof, and migrating the event format
 without a fresh live run would trade a warning for an unproven
 change, so it stays until the next deployment.
 
-There are no external users, no customer pilot and no revenue. Every
-count in the proof comes from our own testnet runs, labelled as such.
+One external user has run the judge path cold on 26 December 2026,
+not a customer and not a pilot. There is no customer pilot and no
+revenue. Every other count in the proof comes from our own testnet
+runs, labelled as such.
+
+## Owner key compromise runbook
+
+Written 26 December 2026. Owner here means the operator key, the
+only key that can propose roots and withdraw, and each guardian
+signer key. This is an operations runbook, not a claim that
+compromise is defended by the contract: a compromised operator key
+can withdraw up to the active liabilities cap until it is rotated,
+and the contract has no pause or operator rotation function today.
+That gap is stated plainly and closing it is a mainnet gate.
+
+Detect. Watchers recompute every proposed root during the watcher
+delay and alarm on any root that does not match recomputation, any
+withdrawal that does not match a receipted customer instruction,
+and any pending root proposed outside the normal anchoring cadence.
+The guardian signers hold a standing instruction: veto first, ask
+after, on any root a watcher cannot recompute.
+
+Contain, operator key. One, guardian vetoes any pending root with
+two signer signatures so no new liability cap can activate. Two,
+stop issuing new deposit addresses and tell staff the till is
+closed; deposits to existing W addresses still credit the pool and
+stay recomputable, but no goods release against them. Three, if a
+false root is already active, the withdrawal cap is that root total
+and cannot be lowered by veto; the remaining defence is speed,
+moving the pooled balance by legitimate withdrawal to a fresh pool
+under a new operator key before the attacker drains to the cap,
+with the move receipted and announced. Four, deploy a fresh pool
+with a new operator key and the same 2 of 3 guardian, re-anchor the
+recomputed subledger there, and only then reopen the till.
+
+Contain, guardian signer. One compromised signer cannot veto or
+activate alone under the 2 of 3 threshold, which is the point of
+the threshold. The other two signers rotate the compromised signer
+out with a set options transaction signed by two remaining
+signers, then verify thresholds and signers read back on chain
+before trusting the account again. Two compromised guardian
+signers can freeze root updates by vetoing everything; they cannot
+move funds. Recovery then is a fresh pool naming a new guardian,
+as above.
+
+Afterwards. Publish what happened with transaction hashes, which
+roots were vetoed, what was withdrawn and by whom as far as the
+chain shows, and the new pool and guardian addresses. Rotate every
+secret that shared a machine with the compromised key, including
+the webhook secret. Do not reuse the compromised key for anything,
+including testnet proof, so its later transactions are never
+confused with legitimate ones.
 
 ## Mainnet readiness, in order
 
 None of this is claimed done. Before real money: independent watchers
 recomputing every proposed root during the watcher delay; a guardian
-held outside the operator, multisig, so veto power cannot be captured
-by the operator alone; operator key in managed custody with
-withdrawal limits and rotation; external audit of the contract and
+held outside the operator, with its 2 of 3 signers held by people
+or organisations the operator does not control, so veto power
+cannot be captured by the operator alone; the multisig mechanism
+itself is proven on testnet, the independent holders are not; operator key in managed custody with
+withdrawal limits, plus a contract pause and operator rotation
+path, which the current contract does not have; external audit of the contract and
 the recomputation code; measured mainnet fees, trustline behaviour
 and SAC behaviour under load; and Nigerian regulatory advice before
 holding customer balances. Until then OneTill is testnet proof with
-zero customers, zero users and zero revenue, and operator custody
+zero customers and zero revenue, one external user run, and operator custody
 remains the central trust assumption, made visible rather than
 removed.
