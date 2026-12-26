@@ -14,7 +14,13 @@
   const $ = id => document.getElementById(id);
   const RPC_URL = 'https://soroban-testnet.stellar.org';
   const EXPLORER = 'https://stellar.expert/explorer/testnet';
-  const MAX_LIVE_STROOPS = 1000000000n; // 100 XLM cap for the demo payer
+  const MAX_LIVE_STROOPS = 1000000000n; // 100 unit cap for the demo payer
+  const CIRCLE_ISSUER = 'GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5';
+  const CIRCLE_SAC = 'CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA';
+  const assetCode = () => {
+    const el = $('tillAsset');
+    return el && el.value === 'USDC' ? 'USDC' : 'XLM';
+  };
 
   const stroopsToXlm = s => {
     const v = BigInt(s);
@@ -29,21 +35,22 @@
     const id = Math.min(100, Math.max(1, parseInt($('tillCustomer').value, 10) || 7));
     const cust = D.customers.find(c => c.id === id);
     const stroops = parseXlmToStroops($('tillAmount').value);
-    return { id, cust, stroops };
+    return { id, cust, stroops, asset: assetCode() };
   }
-  function sep7Uri(destination, stroops) {
+  function sep7Uri(destination, stroops, asset) {
     const params = new URLSearchParams({
       destination,
       amount: stroopsToXlm(stroops),
-      asset_code: 'XLM',
+      asset_code: asset,
       network_passphrase: 'Test SDF Network ; September 2015',
     });
+    if (asset === 'USDC') params.set('asset_issuer', CIRCLE_ISSUER);
     return 'web+stellar:pay?' + params.toString();
   }
 
   /* ---------- scannable QR encoding the SEP-7 URI ---------- */
   function drawQr() {
-    const { cust, stroops } = invoice();
+    const { cust, stroops, asset } = invoice();
     const canvas = $('payQr');
     const uriEl = $('sep7Uri');
     if (!cust || stroops === null || stroops <= 0n) {
@@ -54,7 +61,7 @@
       window.__onetillQrUri = null;
       return;
     }
-    const uri = sep7Uri(cust.wAddress, stroops);
+    const uri = sep7Uri(cust.wAddress, stroops, asset);
     const qr = window.qrcode(0, 'M'); // auto version, medium correction
     qr.addData(uri);
     qr.make();
@@ -73,7 +80,7 @@
     }
     canvas.setAttribute('aria-label',
       'Scannable QR code encoding a SEP-7 payment URI for customer ' + cust.id +
-      ', ' + stroopsToXlm(stroops) + ' XLM to their W address');
+      ', ' + stroopsToXlm(stroops) + ' ' + asset + ' to their W address');
     uriEl.textContent = uri;
     uriEl.href = uri;
     window.__onetillQrUri = uri;
@@ -83,6 +90,8 @@
   $('tillCustomer').addEventListener('input', drawQr);
   $('tillAmount').addEventListener('change', drawQr);
   $('tillAmount').addEventListener('input', drawQr);
+  const assetEl = $('tillAsset');
+  if (assetEl) assetEl.addEventListener('change', drawQr);
   drawQr();
 
   /* ---------- live testnet deposit ---------- */
@@ -149,13 +158,13 @@
 
   async function livePay(shortByOneStroop) {
     if (busy) return;
-    const { id, cust, stroops } = invoice();
+    const { id, cust, stroops, asset } = invoice();
     if (!cust || stroops === null || stroops <= 1n) {
       reject('Enter a valid invoice amount first, above one stroop.', {});
       return;
     }
     if (stroops > MAX_LIVE_STROOPS) {
-      reject('Live demo is capped at 100 XLM of testnet funds. Lower the invoice amount.', {});
+      reject('Live demo is capped at 100 ' + asset + ' of testnet funds. Lower the invoice amount.', {});
       return;
     }
     if (!window.StellarSdk) {
@@ -171,9 +180,42 @@
       const server = new Sdk.rpc.Server(RPC_URL);
       const kp = await ensurePayer(Sdk, server);
       logStatus('Sending a real testnet SAC transfer of <strong>' + stroopsToXlm(payStroops) +
-        ' XLM</strong> to the W address of customer ' + id + '…');
+        ' ' + asset + '</strong> to the W address of customer ' + id + '…');
+      if (asset === 'USDC' && !window.__onetillUsdcReady) {
+        const usdc = new Sdk.Asset('USDC', CIRCLE_ISSUER);
+        const submitClassic = async (ops, label) => {
+          logStatus(label + '…');
+          const acct = await server.getAccount(kp.publicKey());
+          const b = new Sdk.TransactionBuilder(acct, {
+            fee: '1000000', networkPassphrase: Sdk.Networks.TESTNET,
+          });
+          ops.forEach(op => b.addOperation(op));
+          const txc = b.setTimeout(180).build();
+          txc.sign(kp);
+          const sentc = await server.sendTransaction(txc);
+          if (sentc.status === 'ERROR') throw new Error(label + ' rejected by RPC');
+          for (let i = 0; i < 60; i++) {
+            await sleep(700);
+            const gotc = await server.getTransaction(sentc.hash);
+            if (gotc.status === 'SUCCESS') return sentc.hash;
+            if (gotc.status !== 'NOT_FOUND') throw new Error(label + ' did not succeed: ' + gotc.status);
+          }
+          throw new Error(label + ' never landed');
+        };
+        await submitClassic([Sdk.Operation.changeTrust({ asset: usdc })],
+          'Adding a Circle testnet USDC trustline to the ephemeral payer');
+        const acqHash = await submitClassic([Sdk.Operation.pathPaymentStrictSend({
+          sendAsset: Sdk.Asset.native(), sendAmount: '5',
+          destination: kp.publicKey(), destAsset: usdc, destMin: '1', path: [],
+        })], 'Acquiring Circle testnet USDC on the Stellar testnet DEX, 5 XLM path payment');
+        window.__onetillUsdcReady = true;
+        window.__onetillUsdcAcquisitionTx = acqHash;
+        logStatus('Circle testnet USDC acquired, acquisition ' +
+          '<a target="_blank" rel="noopener" href="' + EXPLORER + '/tx/' + acqHash + '">' +
+          acqHash.slice(0, 10) + '… ↗</a>. Sending the invoice payment…');
+      }
       const account = await server.getAccount(kp.publicKey());
-      const sac = new Sdk.Contract(D.sac);
+      const sac = new Sdk.Contract(asset === 'USDC' ? CIRCLE_SAC : D.sac);
       let tx = new Sdk.TransactionBuilder(account, {
         fee: '1000000', networkPassphrase: Sdk.Networks.TESTNET,
       }).addOperation(sac.call(
@@ -212,28 +254,30 @@
       }
       const checks = {
         customer: match.muxedId === BigInt(id) ? 'ok' : 'bad',
-        asset: match.asset === 'native' ? 'ok' : 'bad',
+        asset: (asset === 'USDC'
+          ? (String(match.asset).includes('USDC') || String(match.asset).includes(CIRCLE_ISSUER))
+          : match.asset === 'native') ? 'ok' : 'bad',
         amount: match.amount === stroops ? 'ok' : 'bad',
         fresh: seenTx.has(sent.hash) ? 'bad' : 'ok',
       };
       logStatus('Read back from public RPC at ledger ' + reread.ledger + ': transfer event to pool, ' +
         'muxed customer ' + String(match.muxedId) + ', ' + stroopsToXlm(match.amount) +
-        ' XLM, asset ' + match.asset + '. ' + txLink);
+        ' ' + asset + ', asset ' + match.asset + '. ' + txLink);
       if (checks.customer === 'ok' && checks.asset === 'ok' &&
           checks.amount === 'ok' && checks.fresh === 'ok') {
         seenTx.add(sent.hash);
         $('tillScreen').classList.add('paid');
         $('screenState').textContent = 'PAID';
         $('screenMeta').textContent = 'Live testnet deposit matched on chain for customer ' + id + '.';
-        $('screenReason').textContent = stroopsToXlm(match.amount) + ' XLM arrived at the W address ' +
+        $('screenReason').textContent = stroopsToXlm(match.amount) + ' ' + asset + ' arrived at the W address ' +
           'and the transfer event was read back from the public RPC. Release the goods.';
         setChecks(checks);
         window.__onetillLivePaidTx = sent.hash;
       } else {
         seenTx.add(sent.hash);
         const why = checks.amount !== 'ok'
-          ? 'Live payment was ' + stroopsToXlm(match.amount) + ' XLM, one stroop short of the ' +
-            stroopsToXlm(stroops) + ' XLM invoice. Exact match required, screen stays NOT PAID.'
+          ? 'Live payment was ' + stroopsToXlm(match.amount) + ' ' + asset + ', one stroop short of the ' +
+            stroopsToXlm(stroops) + ' ' + asset + ' invoice. Exact match required, screen stays NOT PAID.'
           : 'Live payment did not match this invoice exactly. Screen stays NOT PAID.';
         reject(why, checks);
         window.__onetillLiveShortTx = sent.hash;

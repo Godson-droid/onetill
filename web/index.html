@@ -148,7 +148,7 @@
         <p class="sectionNote">Try the attacks staff actually face, then pay for real on testnet. The QR
           encodes a SEP-7 payment URI for this W address and amount. The live buttons generate an ephemeral
           payer in your browser, fund it from Friendbot, send a real Stellar testnet transfer, and read the
-          event back from the public RPC. A screenshot and a one stroop short live payment stay NOT PAID.</p>
+          event back from the public RPC. A screenshot and a one stroop short live payment stay NOT PAID. Switch the invoice asset to Circle testnet USDC and the QR, amount label and asset check update together.</p>
       </div>
 
       <div class="tillGrid">
@@ -162,7 +162,14 @@
             <input id="tillCustomer" type="number" min="1" max="100" value="7">
           </label>
           <label class="field">
-            <span>Invoice amount (XLM)</span>
+            <span>Invoice asset</span>
+            <select id="tillAsset" aria-label="Invoice asset">
+              <option value="XLM" selected>XLM · native</option>
+              <option value="USDC">USDC · Circle testnet</option>
+            </select>
+          </label>
+          <label class="field">
+            <span id="tillAmountLabel">Invoice amount (XLM)</span>
             <input id="tillAmount" type="text" inputmode="decimal" value="0.2500000">
           </label>
           <div class="payTo">
@@ -188,7 +195,7 @@
           </div>
           <p class="liveStatus" id="liveStatus" aria-live="polite">Live payer is generated in your browser
             and funded by Friendbot. Its secret never leaves this tab and is never stored. Testnet funds only,
-            capped at 100 XLM.</p>
+            capped at 100 units. In USDC mode the live payer adds a Circle testnet trustline and acquires testnet USDC on the Stellar DEX before paying.</p>
         </div>
 
         <div class="tillScreen" id="tillScreen">
@@ -199,7 +206,7 @@
           <p class="screenReason" id="screenReason"></p>
           <ul class="screenChecks" id="screenChecks">
             <li data-check="customer">Customer number in the W address</li>
-            <li data-check="asset">Asset is native XLM</li>
+            <li data-check="asset" id="checkAsset">Asset is native XLM</li>
             <li data-check="amount">Amount matches to the stroop</li>
             <li data-check="fresh">Transaction never seen before</li>
           </ul>
