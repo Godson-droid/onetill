@@ -96,7 +96,9 @@ requestAnimationFrame(drawChart);
 
 /* ---------- till ---------- */
 let invoiceSeq = 1042;
-const tillCustomer = $('tillCustomer'), tillAmount = $('tillAmount');
+const tillCustomer = $('tillCustomer'), tillAmount = $('tillAmount'), tillAsset = $('tillAsset');
+const assetCode = () => (tillAsset && tillAsset.value === 'USDC') ? 'USDC' : 'XLM';
+window.__onetillAssetCode = assetCode;
 function parseXlmToStroops(text) {
   const m = /^(\d+)(?:\.(\d{1,7}))?$/.exec(String(text).trim());
   if (!m) return null;
@@ -118,7 +120,9 @@ function tillReset(reason) {
   $('tillWAddress').textContent = cust.wAddress;
   // QR for this W address and amount is drawn by live.js
   const stroops = parseXlmToStroops(tillAmount.value);
-  $('screenAmount').textContent = stroops === null ? 'Enter a valid amount' : stroopsToXlm(stroops) + ' XLM';
+  $('screenAmount').textContent = stroops === null ? 'Enter a valid amount' : stroopsToXlm(stroops) + ' ' + assetCode();
+  $('tillAmountLabel').textContent = 'Invoice amount (' + assetCode() + ')';
+  $('checkAsset').textContent = assetCode() === 'USDC' ? 'Asset is Circle testnet USDC' : 'Asset is native XLM';
   $('invoiceNo').textContent = 'Invoice ' + invoiceSeq;
   const screen = $('tillScreen');
   screen.classList.remove('paid');
@@ -152,7 +156,7 @@ $('btnExact').addEventListener('click', () => {
   $('tillScreen').classList.add('paid');
   $('screenState').textContent = 'PAID';
   $('screenMeta').textContent = 'Exact deposit matched on chain for customer ' + id + '.';
-  $('screenReason').textContent = stroopsToXlm(s) + ' XLM (' + fmtInt(s.toString()) +
+  $('screenReason').textContent = stroopsToXlm(s) + ' ' + assetCode() + ' (' + fmtInt(s.toString()) +
     ' stroops) arrived at the W address. Release the goods.';
   setChecks({ customer: 'ok', asset: 'ok', amount: 'ok', fresh: 'ok' });
 });
@@ -164,7 +168,7 @@ $('btnFake').addEventListener('click', () => {
 $('btnPartial').addEventListener('click', () => {
   const s = invoiceStroops(); if (s === null) return;
   const got = s > 1n ? s - 1n : s;
-  tillReject('Partial payment: ' + stroopsToXlm(got) + ' XLM arrived, one stroop short of the invoice. ' +
+  tillReject('Partial payment: ' + stroopsToXlm(got) + ' ' + assetCode() + ' arrived, one stroop short of the invoice. ' +
     'Exact match required, screen stays NOT PAID.',
     { customer: 'ok', asset: 'ok', amount: 'bad', fresh: 'ok' });
 });
@@ -176,13 +180,14 @@ $('btnReplay').addEventListener('click', () => {
 });
 $('btnWrongAsset').addEventListener('click', () => {
   if (invoiceStroops() === null) return;
-  tillReject('Wrong asset: the deposit arrived in a different asset than native XLM. ' +
+  tillReject('Wrong asset: the deposit arrived in a different asset than ' + (assetCode() === 'USDC' ? 'Circle testnet USDC' : 'native XLM') + '. ' +
     'It does not settle this invoice, screen stays NOT PAID.',
     { customer: 'ok', asset: 'bad', amount: 'ok', fresh: 'ok' });
 });
 $('btnReset').addEventListener('click', () => { invoiceSeq++; tillReset(''); });
 tillCustomer.addEventListener('change', () => tillReset(''));
 tillAmount.addEventListener('change', () => tillReset(''));
+if (tillAsset) tillAsset.addEventListener('change', () => tillReset('Invoice asset switched to ' + assetCode() + '. QR updated.'));
 tillReset('');
 
 /* ---------- SHA 256: SubtleCrypto with a pure JS fallback ---------- */

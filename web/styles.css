@@ -122,9 +122,9 @@ section{margin-top:52px}
 .invoiceNo{font-weight:700;color:var(--ink)}
 .field{display:block;margin-bottom:16px}
 .field span{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
-.field input{width:100%;padding:13px 15px;font-size:19px;font-weight:700;border:1.5px solid var(--line);
+.field input,.field select{width:100%;padding:13px 15px;font-size:19px;font-weight:700;border:1.5px solid var(--line);
   border-radius:12px;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
-.field input:focus{outline:2px solid var(--green2);outline-offset:1px;background:#fff}
+.field input:focus,.field select:focus{outline:2px solid var(--green2);outline-offset:1px;background:#fff}
 .payTo{display:flex;gap:16px;align-items:center;background:var(--mintSoft);border:1px dashed var(--green2);
   border-radius:14px;padding:16px;margin:20px 0}
 .payQr{flex:0 0 168px;width:168px;height:168px;background:#fff;border-radius:10px;

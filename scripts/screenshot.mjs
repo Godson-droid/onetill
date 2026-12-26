@@ -46,7 +46,7 @@ await desktop.goto(url, { waitUntil: 'load' });
 await desktop.waitForTimeout(2900); // count up and chart settle
 
 assert(await desktop.textContent('#liabXlm') === '20.13928', 'liabilities correct on first paint, 20.13928 XLM');
-assert((await desktop.textContent('.freshStrip')).includes('Judge rerun 14/14'), 'fresh 25 Dec strip above campaign hero');
+assert((await desktop.textContent('.freshStrip')).includes('Final judge 14/14'), 'fresh proof strip above campaign hero');
 assert((await desktop.inputValue('#tillAmount')) === '0.2500000', 'default invoice matches live proof 0.25 XLM');
 assert(await desktop.textContent('#poolXlm') === '20.1393355', 'pooled correct on first paint, 20.1393355 XLM');
 assert((await desktop.textContent('#screenState')) === 'NOT PAID', 'till starts NOT PAID');
@@ -57,6 +57,24 @@ assert(qrUri.startsWith('web+stellar:pay?'), 'QR encodes a SEP-7 pay URI');
 assert(qrParsed.searchParams.get('destination') ===
   (await desktop.textContent('#tillWAddress')).trim(), 'QR destination is the customer W address');
 assert(qrParsed.searchParams.get('amount') === '0.2500000', 'QR amount matches the invoice exactly');
+
+await desktop.selectOption('#tillAsset', 'USDC');
+await desktop.waitForTimeout(400);
+const usdcUri = new URL(await desktop.evaluate(() => window.__onetillQrUri));
+assert(usdcUri.searchParams.get('asset_code') === 'USDC', 'QR switches to USDC');
+assert(usdcUri.searchParams.get('asset_issuer') ===
+  'GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5', 'QR USDC issuer is Circle testnet');
+assert(usdcUri.searchParams.get('amount') === '0.2500000', 'QR USDC amount stays exact 0.25');
+assert((await desktop.textContent('#screenAmount')).includes('USDC'), 'till screen amount switches to USDC');
+assert((await desktop.textContent('#checkAsset')).includes('Circle testnet USDC'), 'asset check names Circle USDC');
+await desktop.click('#btnExact');
+await desktop.waitForTimeout(500);
+assert((await desktop.textContent('#screenState')) === 'PAID', 'USDC exact simulated flips PAID');
+await desktop.selectOption('#tillAsset', 'XLM');
+await desktop.waitForTimeout(400);
+assert(new URL(await desktop.evaluate(() => window.__onetillQrUri)).searchParams.get('asset_code') === 'XLM',
+  'QR switches back to XLM');
+assert((await desktop.textContent('#screenState')) === 'NOT PAID', 'asset switch resets till NOT PAID');
 
 await desktop.click('#btnPartial');
 await desktop.waitForTimeout(600);
@@ -97,6 +115,12 @@ const mobile = await browser.newPage({ viewport: { width: 390, height: 844 } });
 watch(mobile);
 await mobile.goto(url, { waitUntil: 'load' });
 await mobile.waitForTimeout(2900);
+await mobile.selectOption('#tillAsset', 'USDC');
+await mobile.waitForTimeout(400);
+assert((await mobile.evaluate(() => window.__onetillQrUri)).includes('asset_code=USDC'),
+  'mobile QR switches to Circle USDC');
+await mobile.selectOption('#tillAsset', 'XLM');
+await mobile.waitForTimeout(300);
 await mobile.click('#btnReplay');
 await mobile.waitForTimeout(600);
 assert((await mobile.textContent('#screenState')) === 'NOT PAID', 'mobile replay stays NOT PAID');
