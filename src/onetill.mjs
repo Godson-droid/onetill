@@ -235,14 +235,19 @@ export function withdrawalAllowed(credits, priorWithdrawals, id, amount) {
 // ledger, an event with no ledger is refused rather than assumed fresh.
 export function matchInvoice(invoice, events, seenTxHashes) {
   const reasons = [];
+  // Wrong amount deposits that are otherwise the right pool, customer
+  // and asset are quarantined at invoice level: the till stays NOT
+  // PAID and goods stay held, while the credit remains visible in the
+  // subledger for an operator top up, excess credit or refund decision.
+  const quarantined = [];
   let invoiceAmount; let invoiceCustomer;
   try {
     invoiceAmount = positiveAmount(invoice.amount, 'invoice amount');
     invoiceCustomer = customerId(invoice.customerId).toString();
   } catch {
-    return { paid: false, reasons: ['invalid_invoice'] };
+    return { paid: false, disposition: 'REJECTED', action: 'DO_NOT_RELEASE', reasons: ['invalid_invoice'], quarantined };
   }
-  if (!Array.isArray(events)) return { paid: false, reasons: ['no_matching_deposit'] };
+  if (!Array.isArray(events)) return { paid: false, disposition: 'REJECTED', action: 'DO_NOT_RELEASE', reasons: ['no_matching_deposit'], quarantined };
   const seen = seenTxHashes instanceof Set ? seenTxHashes : new Set();
   for (const e of events) {
     if (!e || typeof e.txHash !== 'string') { reasons.push('invalid_event'); continue; }
@@ -258,13 +263,37 @@ export function matchInvoice(invoice, events, seenTxHashes) {
     if (eventCustomer !== invoiceCustomer) { reasons.push('wrong_customer'); continue; }
     if (e.asset !== invoice.asset) { reasons.push('wrong_asset'); continue; }
     if (eventAmount !== invoiceAmount) {
-      reasons.push(eventAmount < invoiceAmount ? 'partial_payment' : 'overpayment'); continue;
+      const reason = eventAmount < invoiceAmount ? 'partial_payment' : 'overpayment';
+      reasons.push(reason);
+      const expiryOk = !invoice.expiresAtLedger
+        || (Number.isSafeInteger(e.ledger) && e.ledger <= invoice.expiresAtLedger);
+      if (expiryOk) {
+        const delta = eventAmount - invoiceAmount;
+        quarantined.push({
+          txHash: e.txHash, reason,
+          expectedStroops: invoiceAmount.toString(),
+          receivedStroops: eventAmount.toString(),
+          deltaStroops: delta.toString(),
+          shortfallStroops: (delta < 0n ? -delta : 0n).toString(),
+          excessStroops: (delta > 0n ? delta : 0n).toString(),
+          action: delta < 0n
+            ? 'HOLD_GOODS_OPERATOR_REVIEW_TOP_UP_OR_REFUND'
+            : 'HOLD_GOODS_OPERATOR_REVIEW_REFUND_EXCESS_OR_CREDIT',
+        });
+      }
+      continue;
     }
     if (invoice.expiresAtLedger) {
       if (!Number.isSafeInteger(e.ledger)) { reasons.push('missing_ledger'); continue; }
       if (e.ledger > invoice.expiresAtLedger) { reasons.push('expired_invoice'); continue; }
     }
-    return { paid: true, txHash: e.txHash, reasons };
+    return { paid: true, disposition: 'PAID', action: 'RELEASE_GOODS', txHash: e.txHash, reasons, quarantined };
   }
-  return { paid: false, reasons: reasons.length ? reasons : ['no_matching_deposit'] };
+  return {
+    paid: false,
+    disposition: quarantined.length ? 'QUARANTINED' : 'REJECTED',
+    action: quarantined.length ? quarantined[0].action : 'DO_NOT_RELEASE',
+    reasons: reasons.length ? reasons : ['no_matching_deposit'],
+    quarantined,
+  };
 }

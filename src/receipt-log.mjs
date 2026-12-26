@@ -40,6 +40,10 @@ export function appendReceipt(entries, receipt) {
     customerId: receipt.customerId === undefined ? null : String(receipt.customerId),
     amount: receipt.amount === undefined ? null : String(receipt.amount),
     asset: receipt.asset ?? null,
+    disposition: receipt.disposition ?? null,
+    action: receipt.action ?? null,
+    deltaStroops: receipt.deltaStroops === undefined || receipt.deltaStroops === null
+      ? null : String(receipt.deltaStroops),
     at: receipt.at ?? new Date().toISOString(),
   };
   entry.hash = receiptHash(entry);
