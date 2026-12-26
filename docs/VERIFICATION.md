@@ -10,6 +10,12 @@ package install.
 
 Canonical install from a clean clone is `npm ci`, exactly the
 committed lockfile. Use `npm install` only when changing dependencies.
+No local setup: open https://codespaces.new/Godson-droid/onetill in
+GitHub Codespaces; the committed `.devcontainer/` provides Node 24,
+Rust with the wasm32v1-none target, and runs `npm ci` on create.
+A hosted read only snapshot listing all 78 verifier checks is at
+https://godson-droid.github.io/onetill/web/verify.html (static list
+captured 26 December 2026; it does not rerun in the browser).
 
 ```bash
 npm ci
@@ -94,6 +100,10 @@ npm run judge
 npm run security-proof
 ```
 
+What success prints, all 14 PASS lines in order plus the closing
+`JUDGE PASS`, is written out in `docs/EXPECTED-JUDGE-TRANSCRIPT.md`
+so a judge can compare their run line by line.
+
 The security proof deploys a fresh pool naming a guardian account
 set to 2 of 3 multisig, proves the operator alone and one guardian
 signer alone cannot veto a false root while two guardian signers
@@ -137,7 +147,7 @@ addresses; OneTill has zero external customers.
   cheat panel 15 of 15 refused, inspector demo verdict PAID,
   verifier 63 of 63, contract tests 8 of 8, `npm run judge` PASS on
   fresh pool CCIB23PKJZH5ODEBAYZGJVQZH6WWB5RRTABLKHKXRGP4EG4XIAO3UCJ5
-  (deploy transaction prefix 81f502).
+  (deploy transaction prefix 81f502). Dated counts: 51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before the multisig, MCP and x402 style closures later that day raised the current suite to 63 tests and the verifier to 78 of 78.
 
 - `evidence/judge-2026-12-26.json`: final judge run, fresh pool
   CB7UDDM5HGZPJ7I57KWBUNUT3TU4IPAU4BMAPPDOP4AAXDETDELBUM5U, all 14

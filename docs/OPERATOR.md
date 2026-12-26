@@ -148,7 +148,9 @@ newline delimited JSON-RPC 2.0, protocol version 2024-11-05. Tools:
 `issue_address`, `expect_payment`, `inspect_payment`,
 `inclusion_proof` (build or verify) and `solvency`. Every tool is
 pure computation over the SDK core: no keys, no funds moved, no
-network. Amounts are integer stroops as strings.
+network. Amounts are integer stroops as strings. A real captured
+stdio session, initialize through solvency, is in
+`docs/MCP-TRANSCRIPT.md` (26 December 2026).
 
 ## x402 style paywall
 
@@ -159,7 +161,10 @@ a SEP-7 URI. Pay on testnet, retry with `X-Payment: <txHash>`, and
 the endpoint reads the transfer event from public Soroban RPC and
 inspects it with the till exact match rule; only PAID serves, and a
 spent transaction hash replayed is refused. Honest label: x402 style,
-not an official x402 facilitator, testnet only, no real money.
+not an official facilitator, testnet only, no real money. A real
+captured receipt, unpaid 402, paid serve on the 26 December 2026 live
+exact transaction, then replay refused, is in
+`docs/X402-STYLE-RECEIPT.md`.
 
 ## Honest limits
 
