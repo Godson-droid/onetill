@@ -50,6 +50,17 @@ assert((await desktop.textContent('.freshStrip')).includes('Final judge 14/14'),
 assert((await desktop.textContent('h1')).includes('hundred customer addresses'), 'hero says customer addresses');
 assert((await desktop.textContent('.heroNote')).includes('simulated campaign'), 'simulated testnet line beside first count');
 assert((await desktop.textContent('#solvency')).includes('100 self created customer addresses'), 'solvency card says customer addresses');
+assert((await desktop.textContent('.freshStrip')).includes('Guardian multisig 2 of 3'), 'fresh card multisig');
+assert((await desktop.textContent('.freshStrip')).includes('Quarantine + refund'), 'fresh card quarantine refund');
+assert((await desktop.textContent('.freshStrip')).includes('External user run'), 'fresh card external run');
+assert((await desktop.textContent('.freshStrip')).includes('51 tests and verifier 63 of 63 at run time'), 'external run dated counts on demo');
+assert((await desktop.textContent('.freshStrip')).includes('MCP transcript'), 'fresh card MCP transcript');
+assert((await desktop.textContent('.freshStrip')).includes('x402 style 402 receipt'), 'fresh card x402 style receipt');
+assert((await desktop.textContent('.freshStrip')).includes('Hosted verifier'), 'fresh card hosted verifier');
+assert((await desktop.textContent('.sidePool')).includes('Fresh pools'), 'sidebar pool header fresh first');
+assert((await desktop.textContent('#evidenceLinks')).includes('Hosted verifier snapshot'), 'evidence links hosted verifier');
+const verifyPage = await desktop.evaluate(async () => { const r = await fetch('verify.html'); return { status: r.status, text: await r.text() }; });
+assert(verifyPage.status === 200 && verifyPage.text.includes('78 of 78') && (verifyPage.text.match(/<li>/g) || []).length >= 78, 'hosted verifier page lists 78 checks');
 assert((await desktop.textContent('#ledgerCount')).includes('100 self created customer addresses'), 'ledger heading says customer addresses');
 assert((await desktop.inputValue('#tillAmount')) === '0.2500000', 'default invoice matches live proof 0.25 XLM');
 assert((await desktop.textContent('#liabStroops')) === '201,392,800', 'static liability stroops in HTML');

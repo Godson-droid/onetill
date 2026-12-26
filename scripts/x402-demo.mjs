@@ -21,8 +21,8 @@ async function observationFor(txHash) {
     const got = await server.getTransaction(txHash);
     if (got.status !== 'SUCCESS') return null;
     const events = (got.events?.contractEventsXdr ?? []).flat().map(ev => ({
-      topics: ev.topics().map(t => scValToNative(t)),
-      data: scValToNative(ev.data()),
+      topics: ev.body.v0.topics.map(t => String(scValToNative(t))),
+      data: scValToNative(ev.body.v0.data),
     }));
     return { txHash, ledger: got.ledger, events };
   } catch { return null; }
