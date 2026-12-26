@@ -98,13 +98,13 @@ Kill test PASS: SAC transfer to a W address, event data
 `{amount: 10000000, to_muxed_id: 42001}`, topic `to` is the underlying
 C address, tx `e1d1d1bca4bc2b8399f7949e39d5a9c34fdadac5d904a4de0e63ba6534cb7b67`.
 
-Campaign PASS: pool contract
+Campaign PASS, simulated testnet with self created customer addresses and zero external customers: pool contract
 `CCTKVHYH7Z27VCKBHNWJJLV4Z6TEV6BOGARVCR6RWKNAJJPF7X4725ID`, 100 W
 addresses, 200 deposits credited exactly 201392800 stroops, replayed
 event ingestion refused 201 duplicates, Merkle sum root
 `3999c19055fd57a1e6cf603534afca9a43d4da23dd814d3acb7c1f2f7828e89e`
 anchored and activated on chain, inclusion proofs verified for all
-100 customers, pooled balance 201393355 stroops against liabilities
+100 customer addresses, pooled balance 201393355 stroops against liabilities
 201392800 (the 555 difference is one plain address deposit classified
 unallocated), one withdrawal settled inside the active cap, one false
 root rejected, 60 till attacks with zero false paid. Counts were re
@@ -136,7 +136,7 @@ Friendbot and the public RPC through Node; transactions and verdicts
 are real testnet, and a judge browser on open internet needs no such
 forwarding. The ephemeral payer secret never leaves the tab and is
 never stored; live payments are capped at 100 XLM of test funds. A
-searchable 100 customer ledger, and inclusion proofs rehashed in the
+searchable ledger of 100 customer addresses, and inclusion proofs rehashed in the
 browser against the anchored root. The data generator refuses to build
 the page if the recomputed root differs from the anchored root.
 Screenshots `web/shots/desktop.png` and `web/shots/mobile.png`, captured
