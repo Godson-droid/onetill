@@ -41,6 +41,7 @@ const judge = load('evidence/judge.json');
 const kill = load('evidence/kill-test.json');
 const firstAttempt = load('evidence/judge-2026-12-14-firstattempt.json');
 const judgeRerun = load('evidence/judge-2026-12-25.json');
+const judgeFinal = load('evidence/judge-2026-12-26.json');
 
 // 2. Campaign internal consistency, 14 December 2026 in period rerun.
 check('campaign dated 14 Dec 2026', campaign.date.startsWith('2026-12-14'), campaign.date);
@@ -116,6 +117,14 @@ check('judge rerun 25 Dec 2026 PASS on fresh hardened pool',
   && judgeRerun.rootHash === judge.rootHash
   && judgeRerun.inclusionProofsVerified === 10
   && judgeRerun.usdc.muxedId === '42');
+
+check('judge final 26 Dec 2026 PASS on fresh pool',
+  judgeFinal.date.startsWith('2026-12-26') && judgeFinal.result === 'PASS'
+  && judgeFinal.poolContract === 'CB7UDDM5HGZPJ7I57KWBUNUT3TU4IPAU4BMAPPDOP4AAXDETDELBUM5U'
+  && judgeFinal.rootHash === judge.rootHash
+  && judgeFinal.inclusionProofsVerified === 10
+  && judgeFinal.usdc.muxedId === '42'
+  && [judgeFinal.falseRootProposeTx, judgeFinal.guardianVetoTx, judgeFinal.trueRootProposeTx, judgeFinal.activateTx, judgeFinal.withdrawalTx].every(hex64));
 
 // 5. Kill test: muxed ID read back from the transfer event.
 check('kill test PASS with muxed id 42001',
@@ -210,6 +219,7 @@ for (const [label, needle] of [
   ['usdc epoch pool contract', usdcEpoch.poolContract],
   ['usdc epoch root hash', usdcEpoch.rootHash],
   ['circle usdc epoch pool contract', circleEpoch.poolContract],
+  ['judge final pool contract', judgeFinal.poolContract],
 ]) {
   check(`README carries ${label}`, readme.includes(needle));
 }
