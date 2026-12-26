@@ -1,0 +1,23 @@
+{
+  "name": "OneTill judge path",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-24-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/rust:1": {
+      "version": "stable",
+      "profile": "default"
+    }
+  },
+  "postCreateCommand": "npm ci && rustup target add wasm32v1-none && node --version && rustc --version",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint"
+      ]
+    }
+  },
+  "forwardPorts": [8080, 8402],
+  "portsAttributes": {
+    "8080": { "label": "OneTill demo (python3 -m http.server -d web 8080)" },
+    "8402": { "label": "OneTill x402 style paywall demo (npm run x402-demo)" }
+  }
+}
