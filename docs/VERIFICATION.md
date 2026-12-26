@@ -8,8 +8,11 @@ judge can stop at any level and still have checked something real.
 Requirements: Node 20 or newer. No keys, no network beyond the
 package install.
 
+Canonical install from a clean clone is `npm ci`, exactly the
+committed lockfile. Use `npm install` only when changing dependencies.
+
 ```bash
-npm install
+npm ci
 npm test        # unit, adversarial and property tests
 npm run verify  # independent evidence verifier, offline
 ```
@@ -20,7 +23,7 @@ the operator SDK, signed credit webhooks, SEP-7 payment URIs, malformed events, 
 refusals, duplicate customer ID spellings, proof tampering in every
 field, a 240 case till attack matrix across 12 attack kinds with zero
 false paid, and seeded property runs: every inclusion proof for every
-tree size from 1 to 130 customers (8,515 proofs), recomputation
+tree size from 1 to 130 self created customer addresses (8,515 proofs), recomputation
 against a naive model under 300 shuffled hostile event streams, and
 2,000 random till events that pay only on an exact match. Seeds are
 fixed, so any failure reproduces exactly.
@@ -54,12 +57,18 @@ and with an independent recomputation. It does not re-read the chain.
 ## Level 2: contract tests
 
 Requirements: Rust with the wasm32v1-none target for the release
-build. Contract tests run on the host target.
+build. Contract tests run on the host target. For the Wasm build,
+stellar-cli 30 or newer is preferred: Soroban SDK 30 refuses a plain
+cargo build unless stellar-cli metadata is present. With Rust only,
+stamp the metadata version the SDK was built against, as the judge
+script does automatically.
 
 ```bash
 cd contracts/onetill-pool
 cargo test
-cargo build --release --target wasm32v1-none
+stellar contract build
+# or, Rust only:
+STELLAR_CLI_VERSION=30.0.1 cargo build --release --target wasm32v1-none
 ```
 
 8 contract tests cover the watcher delay, guardian veto, authorisation
@@ -69,10 +78,11 @@ across root versions. The release profile enables overflow checks.
 
 ## Level 3: live testnet judge run
 
-Requirements: Node 20 or newer, Rust as above, and network access to
-Stellar testnet and friendbot. The script creates its own testnet
-keys under a local folder on first run and funds them from friendbot,
-so no key from us is needed. If the contract wasm is not built yet,
+Before the command: this level needs Rust with the wasm32v1-none
+target (or stellar-cli 30 or newer), it creates its own testnet keys
+under a local folder on first run and funds them from friendbot, so
+no key from us is needed, and it takes about 2 minutes. Requirements:
+Node 20 or newer and network access to Stellar testnet and friendbot. If the contract wasm is not built yet,
 the script builds it, using stellar-cli when present and otherwise
 stamping the SDK metadata version so Rust alone still builds; if
 Rust is missing it stops before any testnet write and prints the
@@ -91,7 +101,7 @@ cap, an over cap withdrawal refused, and a test issued USDC deposit
 attributed by muxed ID. Evidence is written to a new dated file in
 the evidence folder. Reruns never overwrite earlier evidence.
 
-The full campaign is heavier: 100 customers and 200 deposits.
+The full campaign is heavier: 100 self created customer addresses and 200 deposits.
 
 ```bash
 node scripts/campaign.mjs
@@ -100,55 +110,77 @@ node scripts/kill-test.mjs
 
 ## Evidence index
 
-Scored proof, run inside the submission period on 14 December 2026:
+Freshest first. Every count below is self created testnet customer
+addresses; OneTill has zero external customers.
 
-- `evidence/campaign.json`: 100 W addresses, 200 deposits credited
-  exactly 201392800 stroops, 201 replay duplicates refused, root
-  anchored and activated, inclusion proofs 100 of 100, solvent,
-  one withdrawal settled, one false root rejected, 60 till attacks
-  with zero false paid.
-- `evidence/judge.json`: fresh pool judge run, PASS, guardian veto,
-  watcher delay, inclusion proofs 10 of 10, test USDC attributed to
-  muxed ID 42.
-- `evidence/kill-test.json`: SAC transfer to a W address with muxed
-  ID 42001 read back from the transfer event.
+26 December 2026:
 
-Negatives and earlier work, preserved and labelled:
+- External user run, cold clone by an external user, not a customer
+  and not a pilot, testnet only: clone, `npm ci`, 51 tests pass,
+  cheat panel 15 of 15 refused, inspector demo verdict PAID,
+  verifier 63 of 63, contract tests 8 of 8, `npm run judge` PASS on
+  fresh pool CCIB23PKJZH5ODEBAYZGJVQZH6WWB5RRTABLKHKXRGP4EG4XIAO3UCJ5
+  (deploy transaction prefix 81f502).
 
-- `evidence/judge-2026-12-14-firstattempt.json`: FAIL. Redeploying
-  the existing test USDC SAC hit an ExistingValue error. The script
-  now reuses the deterministic SAC address on rerun.
-- `evidence/campaign-2026-12-13-preperiod.json`,
-  `evidence/judge-2026-12-13-preperiod.json` and
-  `evidence/kill-test-2026-12-13-preperiod.json`: the 13 December
-  2026 runs, before the submission period opened. OneTill was first
-  built that day; the scored numbers come from the 14 December rerun.
-- `evidence/judge-2026-12-25.json`: live rerun of the judge path on
-  25 December 2026 against the hardened contract, fresh pool
+- `evidence/judge-2026-12-26.json`: final judge run, fresh pool
+  CB7UDDM5HGZPJ7I57KWBUNUT3TU4IPAU4BMAPPDOP4AAXDETDELBUM5U, all 14
+  checks PASS, guardian veto, watcher delay, inclusion proofs 10 of
+  10, withdrawal settled, over cap refused, test issued USDC
+  attributed to muxed ID 42.
+
+25 December 2026:
+
+- `evidence/judge-2026-12-25.json`: live rerun of the judge path
+  against the hardened contract, fresh pool
   CBQATBRHWH5QY4DYBDZPXSCN7GQVTB7366VI7D5IWEZKIN3WHTBKFXG4, all 14
   checks PASS in about two minutes.
-- `evidence/usdc-epoch-2026-12-25.json`: fresh USDC epoch on
-  25 December 2026, test issued USDC (not Circle USDC), pool
-  CAFCWUVULEF5JDP2PJ5AY6IQAAAWWKLWW7KGCH4KGURKTNGZICUMFW3G,
-  18 deposits to 12 customers credited exactly, wrong asset and
-  replay refusals, root anchored and activated, inclusion proofs
-  12 of 12, pooled balance equal to liabilities, withdrawal inside
-  the cap settled and over cap refused, PASS.
-- `evidence/usdc-epoch-2026-12-25-firstattempt.json`: FAIL,
-  preserved. The first run stopped at the withdrawal step because
-  the operator account had no USDC trustline.
-- `evidence/circle-usdc-epoch-2026-12-25.json`: Circle USDC epoch on
-  25 December 2026, official Circle Stellar testnet issuer
+- `evidence/circle-usdc-epoch-2026-12-25.json`: Circle USDC epoch,
+  official Circle Stellar testnet issuer
   GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5, SAC
   CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA, acquired
   on the testnet DEX by path payment because the Circle faucet is a
   web captcha flow with no API, pool
   CA5PAGIFV7XLPZ3SSH2566LFDO6G5SPIYTY6YEZ37UQKGXPW4POOUEFB,
-  18 deposits to 12 customers credited exactly, wrong asset and
-  replay refusals, root anchored and activated, inclusion proofs
-  12 of 12, pooled balance equal to liabilities, withdrawal inside
-  the cap settled and over cap refused, PASS. Testnet USDC only, no
-  real world value.
+  18 deposits to 12 self created customer addresses credited exactly,
+  wrong asset and replay refusals, root anchored and activated,
+  inclusion proofs 12 of 12, pooled balance equal to liabilities,
+  withdrawal inside the cap settled and over cap refused, PASS.
+  Testnet USDC only, no real world value.
+- `evidence/usdc-epoch-2026-12-25.json`: fresh USDC epoch, test
+  issued USDC (not Circle USDC), pool
+  CAFCWUVULEF5JDP2PJ5AY6IQAAAWWKLWW7KGCH4KGURKTNGZICUMFW3G,
+  18 deposits to 12 self created customer addresses credited exactly,
+  wrong asset and replay refusals, root anchored and activated,
+  inclusion proofs 12 of 12, pooled balance equal to liabilities,
+  withdrawal inside the cap settled and over cap refused, PASS.
+- `evidence/usdc-epoch-2026-12-25-firstattempt.json`: FAIL,
+  preserved. The first run stopped at the withdrawal step because
+  the operator account had no USDC trustline.
+
+14 December 2026, scored proof run inside the submission period:
+
+- `evidence/campaign.json`: 100 self created customer W addresses,
+  200 deposits credited exactly 201392800 stroops, 201 replay
+  duplicates refused, root anchored and activated, inclusion proofs
+  100 of 100, solvent, one withdrawal settled, one false root
+  rejected, 60 till attacks with zero false paid.
+- `evidence/judge.json`: fresh pool judge run, PASS, guardian veto,
+  watcher delay, inclusion proofs 10 of 10, test USDC attributed to
+  muxed ID 42.
+- `evidence/kill-test.json`: SAC transfer to a W address with muxed
+  ID 42001 read back from the transfer event.
+- `evidence/judge-2026-12-14-firstattempt.json`: FAIL. Redeploying
+  the existing test USDC SAC hit an ExistingValue error. The script
+  now reuses the deterministic SAC address on rerun.
+
+13 December 2026, negatives and earlier work, preserved and labelled:
+
+- `evidence/campaign-2026-12-13-preperiod.json`,
+  `evidence/judge-2026-12-13-preperiod.json` and
+  `evidence/kill-test-2026-12-13-preperiod.json`: runs before the
+  submission period opened. OneTill was first built that day; the
+  scored numbers come from the 14 December rerun.
+
 - `evidence/SHA256SUMS`: SHA256 hash of every evidence file above,
   checked by `npm run verify`.
 
@@ -167,4 +199,3 @@ chain state, friendbot funding, and testnet ledger timing. That is
 why the judge run deploys a fresh pool instead of asking anyone to
 trust the old one.
 
-Final judge run 26 December 2026: fresh pool CB7UDDM5HGZPJ7I57KWBUNUT3TU4IPAU4BMAPPDOP4AAXDETDELBUM5U, all 14 checks PASS, evidence evidence/judge-2026-12-26.json.
