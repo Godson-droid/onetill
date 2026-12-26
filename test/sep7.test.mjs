@@ -37,13 +37,13 @@ test('sep7 uri refuses missing destination and non positive amounts', () => {
   assert.throws(() => sep7PayUri({ destination: 'W', amountStroops: '1.5' }), TypeError);
 });
 
-test('sep7 uri supports issued asset with issuer', () => {
+test('sep7 uri supports Circle testnet USDC with official issuer', () => {
   const uri = sep7PayUri({
     destination: wAddress(POOL, 3), amountStroops: 5000000n,
-    assetCode: 'USDC', assetIssuer: 'GARQO22ONCIG6GT5OKR3OKLTJNNNDGNBDCLPXFIWGGI6FPS5ZPONWCSK',
+    assetCode: 'USDC', assetIssuer: 'GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5',
   });
   const url = new URL(uri);
   assert.equal(url.searchParams.get('asset_code'), 'USDC');
   assert.equal(url.searchParams.get('asset_issuer'),
-    'GARQO22ONCIG6GT5OKR3OKLTJNNNDGNBDCLPXFIWGGI6FPS5ZPONWCSK');
+    'GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5');
 });
