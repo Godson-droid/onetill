@@ -2,13 +2,21 @@
 
 [![CI](https://github.com/Godson-droid/onetill/actions/workflows/ci.yml/badge.svg)](https://github.com/Godson-droid/onetill/actions/workflows/ci.yml)
 [![License: Apache License 2.0](https://img.shields.io/badge/License-Apache%20License%202.0-blue.svg)](LICENSE)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Godson-droid/onetill)
 
 Muxed merchant pool: one pooled Stellar contract, a muxed W deposit
 address per customer, a subledger anyone can recompute.
 
 **Live demo: https://godson-droid.github.io/onetill/web/**
 (pay the till live on testnet, exact flips PAID, one stroop short
-stays NOT PAID). Build: https://dorahacks.io/build/56522
+stays NOT PAID). Hosted read only verifier snapshot, all 78 checks
+listed: https://godson-droid.github.io/onetill/web/verify.html
+Build: https://dorahacks.io/build/56522
+
+No local setup: open the repo in
+[GitHub Codespaces](https://codespaces.new/Godson-droid/onetill);
+the committed `.devcontainer/` installs Node 24, Rust with the
+wasm32v1-none target, and runs `npm ci` on create.
 
 One pooled Stellar contract, a deposit address per customer, and a
 subledger anyone can recompute.
@@ -89,7 +97,7 @@ dependencies.
 
 ```bash
 npm ci
-npm test                 # 63 unit, adversarial, property, operator, SEP-7, MCP and x402 tests
+npm test                 # 63 unit, adversarial, property, operator, SEP-7, MCP and x402 style tests
 npm run mcp              # MCP server over stdio: issue, expect, inspect, proof, solvency
 npm run x402-demo        # x402 style paywall demo, unpaid returns 402, testnet
 npm run cheat            # one click cheat panel, 15 cheats refused
@@ -152,12 +160,20 @@ the live buttons pay for real on testnet: an ephemeral payer key is
 generated in the browser, funded by Friendbot, sends a native SAC
 transfer to the W address, and the page reads the transfer event back
 from the public Soroban RPC before flipping. Verified live on
-25 December 2026 in headless Chromium, desktop and mobile, zero console
+26 December 2026 in headless Chromium, desktop and mobile, zero console
 errors: a fake screenshot stayed NOT PAID, a live payment one stroop
-short (tx `716fc37bffa25b8008ed979263708d55a086ec3b34ef7628a5006a8677913a0c`)
-stayed NOT PAID, and a live exact payment of 0.2500000 XLM for customer
-7 (tx `8a18b934dad0622f18a9a11f7092e2c0aa88493bc56b95b982ae55248378c7d1`)
-flipped the screen to PAID with the muxed customer read from the event.
+short (tx `b6727b2f0e99d74101f66e6f6316eb26ce380f61cf09c05f5f7eab3a82fb5227`)
+stayed NOT PAID, a live exact payment of 0.2500000 XLM for customer
+7 (tx `9ef5550de9195a8cc7aebd9833e465144b4ee03e2171cde522c0743e1ce69f00`)
+flipped the screen to PAID with the muxed customer read from the event,
+and switching the invoice to Circle testnet USDC derived the W address
+from the Circle pool and paid exact live (tx
+`cab288ab2c71bcb168f1147785aec6593509e31b2970ab2ad2ad457354eb9cb2`).
+The 25 December 2026 live exact payment (tx
+`8a18b934dad0622f18a9a11f7092e2c0aa88493bc56b95b982ae55248378c7d1`) and
+one stroop short payment (tx
+`716fc37bffa25b8008ed979263708d55a086ec3b34ef7628a5006a8677913a0c`)
+remain in the explorer links below.
 The QR payload was also decoded independently with jsQR and matched the
 SEP-7 URI byte for byte. Sandbox note: headless Chromium here cannot
 tunnel the egress proxy, so the live check harness forwards only
@@ -204,7 +220,7 @@ false root vetoed, watcher delay held, inclusion proofs 10 of 10,
 withdrawal settled, over cap refused, test issued USDC attributed by
 muxed ID 42. Evidence `evidence/judge-2026-12-26.json`.
 
-External user run, 26 December 2026, cold clone by an external user, not a customer and not a pilot, testnet only: clone, `npm ci`, 51 tests pass, cheat panel 15 of 15 refused, inspector demo verdict PAID, verifier 63 of 63, contract tests 8 of 8, and `npm run judge` PASS on fresh pool `CCIB23PKJZH5ODEBAYZGJVQZH6WWB5RRTABLKHKXRGP4EG4XIAO3UCJ5` (deploy transaction prefix `81f502`). Zero customers, zero revenue; this is an independent run of the judge path, nothing more claimed.
+External user run, 26 December 2026, cold clone by an external user, not a customer and not a pilot, testnet only: clone, `npm ci`, 51 tests pass, cheat panel 15 of 15 refused, inspector demo verdict PAID, verifier 63 of 63, contract tests 8 of 8, and `npm run judge` PASS on fresh pool `CCIB23PKJZH5ODEBAYZGJVQZH6WWB5RRTABLKHKXRGP4EG4XIAO3UCJ5` (deploy transaction prefix `81f502`). Zero customers, zero revenue; this is an independent run of the judge path, nothing more claimed. Dated counts: 51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before the multisig, MCP and x402 style closures later that day raised the current suite to 63 tests and the verifier to 78 of 78.
 
 Fresh USDC epoch, 25 December 2026, `npm run usdc-epoch`: a fresh test
 issued USDC asset (not Circle USDC, SAC
@@ -262,7 +278,7 @@ Activation after the delay remains callable by anyone by design.
 Wrong amount handling was paid for real in the same run: customer 7
 paid one stroop short and customer 8 one stroop over a 0.2500000 XLM
 invoice, both were quarantined with the till NOT PAID and goods
-held, customer 9 paid exact and paid. The quarantined credits stay
+held, customer 9 paid exact. The quarantined credits stay
 in the recomputable subledger and the anchored root, inclusion
 proofs verified 3 of 3. The short payment was then refunded to the
 payer by operator withdrawal inside the active cap, tx
@@ -286,7 +302,12 @@ contract tests, then the live testnet judge run on a fresh pool.
 Circle USDC epoch, final judge and security proof anchored Merkle sum roots, verifies all 147
 inclusion proofs, checks the
 evidence hashes in `evidence/SHA256SUMS`, and cross checks the
-contract IDs and counts on this page against the evidence. The
+contract IDs and counts on this page against the evidence. A hosted read only snapshot listing all 78 verifier checks is at
+https://godson-droid.github.io/onetill/web/verify.html (static list
+captured 26 December 2026; it does not rerun in the browser, rerun
+`npm run verify` from a clone for the live result). What a successful
+judge run prints, line by line, is in
+`docs/EXPECTED-JUDGE-TRANSCRIPT.md`. The
 threat model, including what OneTill does not defend, is in
 `docs/SECURITY.md`. Hardening added 25 December 2026 covers wrong
 asset and wrong pool refusals, malformed input discipline, pool
@@ -294,7 +315,8 @@ initialisation authorisation, and dated evidence files so reruns
 never overwrite earlier proof. The failed first judge attempt and
 the 13 December pre period runs stay preserved and labelled in
 `evidence/`. One external user has run the judge path cold on
-26 December 2026, not a customer and not a pilot. There is no
+26 December 2026, not a customer and not a pilot, at the dated
+counts of 51 tests and verifier 63 of 63 (51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before the multisig, MCP and x402 style closures later that day raised the current suite to 63 tests and the verifier to 78 of 78). There is no
 customer pilot and no revenue; every other count comes from our own
 testnet runs, labelled as such.
 
@@ -362,9 +384,12 @@ x402-demo` runs an x402 style paywall endpoint: unpaid requests get
 HTTP 402 with the customer W address, exact amount and SEP-7 URI, and
 a retry carrying the paid transaction hash is inspected with the same
 exact match rule as the till before content serves, replay refused.
-Honest label: x402 style on Stellar testnet, not an official x402
+Honest label: x402 style on Stellar testnet, not an official
 facilitator, no real money. Both are covered by the test suite and
-documented in `docs/OPERATOR.md`.
+documented in `docs/OPERATOR.md`, with a real captured MCP stdio
+transcript in `docs/MCP-TRANSCRIPT.md` and a real x402 style 402,
+paid serve and replay refusal receipt in
+`docs/X402-STYLE-RECEIPT.md`, both captured 26 December 2026.
 
 CI pins Node 24.22.1, installs stellar-cli 30.0.1, runs the contract
 tests and builds the contract Wasm with `stellar contract build`, so
@@ -413,8 +438,12 @@ Fresh proof first, 26 December 2026, then 25 December 2026:
 - Circle USDC epoch pool: https://stellar.expert/explorer/testnet/contract/CA5PAGIFV7XLPZ3SSH2566LFDO6G5SPIYTY6YEZ37UQKGXPW4POOUEFB
 - Circle USDC acquisition, DEX path payment: https://stellar.expert/explorer/testnet/tx/188258e837eaeabcb0d53bf5877d4f16764990ca0fe8e3c84735de17e9dc4010
 - Test issued USDC epoch pool: https://stellar.expert/explorer/testnet/contract/CAFCWUVULEF5JDP2PJ5AY6IQAAAWWKLWW7KGCH4KGURKTNGZICUMFW3G
-- Live exact payment, customer 7, 0.2500000 XLM, PAID: https://stellar.expert/explorer/testnet/tx/8a18b934dad0622f18a9a11f7092e2c0aa88493bc56b95b982ae55248378c7d1
-- Live one stroop short payment, NOT PAID: https://stellar.expert/explorer/testnet/tx/716fc37bffa25b8008ed979263708d55a086ec3b34ef7628a5006a8677913a0c
+- Live exact payment, 26 December 2026, customer 7, 0.2500000 XLM, PAID: https://stellar.expert/explorer/testnet/tx/9ef5550de9195a8cc7aebd9833e465144b4ee03e2171cde522c0743e1ce69f00
+- Live one stroop short payment, 26 December 2026, NOT PAID: https://stellar.expert/explorer/testnet/tx/b6727b2f0e99d74101f66e6f6316eb26ce380f61cf09c05f5f7eab3a82fb5227
+- Live exact Circle testnet USDC payment, 26 December 2026, PAID: https://stellar.expert/explorer/testnet/tx/cab288ab2c71bcb168f1147785aec6593509e31b2970ab2ad2ad457354eb9cb2
+- Quarantined short payment refund, 26 December 2026, REFUNDED: https://stellar.expert/explorer/testnet/tx/c93180fc27e224c70f1eafb790bf7723f9e472133fc87322584ab6e5eb5d9eed
+- Live exact payment, 25 December 2026, customer 7, 0.2500000 XLM, PAID: https://stellar.expert/explorer/testnet/tx/8a18b934dad0622f18a9a11f7092e2c0aa88493bc56b95b982ae55248378c7d1
+- Live one stroop short payment, 25 December 2026, NOT PAID: https://stellar.expert/explorer/testnet/tx/716fc37bffa25b8008ed979263708d55a086ec3b34ef7628a5006a8677913a0c
 - CI runs: https://github.com/Godson-droid/onetill/actions/workflows/ci.yml
 
 Campaign, 14 December 2026:
