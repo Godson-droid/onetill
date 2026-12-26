@@ -34,6 +34,35 @@ guarded: a proposed root sits pending for a watcher delay in ledgers
 and a guardian can veto it before activation; withdrawals are capped
 only by the active root.
 
+## How OneTill compares
+
+Architecture diagram: `web/shots/architecture.jpg`.
+
+Fair reading of the closest public builds, from their own pages.
+Counterfoil is the presentation leader, with hash chained receipts,
+a crisp page and 77 tests stated. ClearMux is the deepest crypto,
+with proof of liabilities, quarantine, WebAuthn and post quantum
+signing, and 42 tests stated. OneTill leads on fresh clone
+verification (`npm run judge`, 14 checks on a fresh pool), official
+Circle testnet USDC epoch proof, live till in the browser, and the
+SDK plus signed webhook plus inspector combination, with an offline
+verifier at 63 of 63 checks and 144 inclusion proofs. Its honest
+drag is operator custody and zero users.
+
+## Threat model and mainnet readiness
+
+Accountability, not trustlessness. Defended: fake alerts, replay,
+wrong asset, wrong pool, omitted customers, false roots during the
+watcher delay, and withdrawals beyond active liabilities. Not
+defended: operator custody and censorship, an unwatched false root
+after the delay, guardian freezing root updates, and key compromise.
+In testnet proof both operator and guardian keys are ours. Mainnet
+path, in order: independent watchers, guardian outside the operator
+with multisig, managed operator key custody, external audit,
+measured mainnet fees and trustlines, and Nigerian regulatory advice
+before holding customer balances. None of that is claimed done.
+Full model in `docs/SECURITY.md`.
+
 ## How to run
 
 ```bash
@@ -192,8 +221,8 @@ USDC and not real money.
 Three levels of proof, cheapest first, are documented in
 `docs/VERIFICATION.md`: offline tests and the evidence verifier,
 contract tests, then the live testnet judge run on a fresh pool.
-`npm run verify` recomputes the campaign, judge, test issued USDC epoch
-and Circle USDC epoch anchored Merkle sum roots, verifies all 144
+`npm run verify` recomputes the campaign, judge, test issued USDC epoch,
+Circle USDC epoch and final judge anchored Merkle sum roots, verifies all 144
 inclusion proofs, checks the
 evidence hashes in `evidence/SHA256SUMS`, and cross checks the
 contract IDs and counts on this page against the evidence. The
