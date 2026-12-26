@@ -135,3 +135,17 @@ change, so it stays until the next deployment.
 
 There are no external users, no customer pilot and no revenue. Every
 count in the proof comes from our own testnet runs, labelled as such.
+
+## Mainnet readiness, in order
+
+None of this is claimed done. Before real money: independent watchers
+recomputing every proposed root during the watcher delay; a guardian
+held outside the operator, multisig, so veto power cannot be captured
+by the operator alone; operator key in managed custody with
+withdrawal limits and rotation; external audit of the contract and
+the recomputation code; measured mainnet fees, trustline behaviour
+and SAC behaviour under load; and Nigerian regulatory advice before
+holding customer balances. Until then OneTill is testnet proof with
+zero customers, zero users and zero revenue, and operator custody
+remains the central trust assumption, made visible rather than
+removed.
