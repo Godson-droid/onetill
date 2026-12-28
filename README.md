@@ -57,7 +57,7 @@ claim in the table). Competitor claims below are as stated on those
 pages at that reading, not independently rerun here:
 [Counterfoil](https://dorahacks.io/build/54535),
 [ClearMux](https://dorahacks.io/build/55706) and
-[MuxPay](https://dorahacks.io/build/56256).
+[MuxPay](https://dorahacks.io/build/56256).  Additional closest public builds, as read on 28 December 2026 (access date for the MuxLedger and BellGate claims in this paragraph): MuxLedger (https://dorahacks.io/build/56510), as described on its page, offers an easy judge demo to try live with no wallet or signup, and describes the whole flow running on testnet in XLM and Circle's USDC, including paid, partial, overpaid, refunded and settled, with the books matching; no test count, pricing or users are stated on its page. BellGate (https://dorahacks.io/build/55657), as described on its page, states 47/47 server tests passing, and its on-chain proof uses TESTUSD, a demo asset, not Circle USDC. These competitor claims are as described on those pages, not independently rerun here, and no ranking is claimed.
 
 |  | OneTill | Counterfoil | ClearMux | MuxPay |
 |---|---|---|---|---|
