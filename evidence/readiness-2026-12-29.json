@@ -1,0 +1,490 @@
+{
+  "date": "2026-12-29",
+  "result": "PASS",
+  "network": "Stellar testnet",
+  "fixture_notice": "Watcher keys and custody approvers are labelled fixtures. Distinct watcher holders, a custody provider, a licence, and full guardian independence are not claimed.",
+  "watcher": {
+    "decision": {
+      "ok": true,
+      "decision": "NO_VETO",
+      "veto": false,
+      "action": "ALLOW_ACTIVATION_AFTER_DELAY",
+      "reasons": [],
+      "warnings": [],
+      "checks": {
+        "networkTestnet": true,
+        "poolContractValid": true,
+        "tokenContractValid": true,
+        "snapshotNotFuture": true,
+        "snapshotFresh": true,
+        "vetoWindowOpen": true,
+        "snapshotAdvances": true,
+        "sourceAuthenticated": true,
+        "sourceComplete": true,
+        "sourceKindKnown": true,
+        "coverageCoversSnapshot": true,
+        "rootMatches": true,
+        "liabilitiesMatch": true,
+        "customerCountMatches": true,
+        "snapshotMatches": true,
+        "guardianPolicyOk": true
+      },
+      "network": "testnet",
+      "poolContractId": "CADQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQP5KR",
+      "tokenContractId": "CAEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQTD2L",
+      "asset": "native",
+      "proposed": {
+        "rootHash": "86cc0af082b2ab089924b9f28a21a0d5d97fa3704b3764314b748f2cf4d6e45b",
+        "totalLiabilitiesStroops": "800",
+        "customerCount": 2,
+        "snapshotLedger": 100,
+        "proposedAtLedger": 101,
+        "activatesAtLedger": 113
+      },
+      "recomputed": {
+        "rootHash": "86cc0af082b2ab089924b9f28a21a0d5d97fa3704b3764314b748f2cf4d6e45b",
+        "totalLiabilitiesStroops": "800",
+        "customerCount": 2,
+        "credits": [
+          {
+            "customerId": "7",
+            "balanceStroops": "550"
+          },
+          {
+            "customerId": "8",
+            "balanceStroops": "250"
+          }
+        ],
+        "report": {
+          "credited": 2,
+          "duplicates": 0,
+          "unallocated": 0,
+          "unknownId": 0,
+          "wrongPool": 0,
+          "wrongAsset": 0,
+          "wrongTokenContract": 0,
+          "invalid": 0,
+          "debited": 0,
+          "debitInvalid": 0,
+          "debitDuplicates": 0,
+          "debitExcess": 0,
+          "poolOutflow": 0,
+          "grossCreditedStroops": "800",
+          "netCreditedStroops": "800"
+        },
+        "watcherReport": {
+          "rawEvents": 2,
+          "nonTransferEvents": 0,
+          "invalidRawEvents": 0,
+          "missingLedgerEvents": 0,
+          "outsideCoverageEvents": 0,
+          "postSnapshotEvents": 0,
+          "missingLedgerDebits": 0,
+          "outsideCoverageDebits": 0,
+          "postSnapshotDebits": 0
+        }
+      },
+      "snapshotLedger": 100,
+      "observedAtLedger": 105,
+      "snapshotAgeLedgers": 5,
+      "source": {
+        "kind": "authenticated_input",
+        "authenticated": true,
+        "complete": true,
+        "coverageFromLedger": 50,
+        "coverageToLedger": 105,
+        "fetchedAtLedger": 105,
+        "endpoint": null
+      },
+      "guardianPolicy": {
+        "ok": true,
+        "operator": "GD7ZWWDUIK3OMZBWW7TXNUSWLC6DEIXHUEEORJSSND3XAGMHJFN6F5H3",
+        "guardianAccount": "GCN7FDKAYZJEIE2AMOSLJURZ3LEWPOTKSPHOJLAXL3VEVDLRVOCVL5XH",
+        "thresholds": {
+          "low": 2,
+          "medium": 2,
+          "high": 2
+        },
+        "threshold": 2,
+        "signerCount": 3,
+        "distinctSigners": 3,
+        "totalWeight": 3,
+        "signers": [
+          {
+            "key": "GAVDTQS55QQWPWBZZGAXFXVS3YPORS6RJSCBIL2ESWHQDSNWPROPQA4Y",
+            "weight": 1,
+            "holder": "John Samuel",
+            "identified": true,
+            "independence": "identified_separate_from_operator",
+            "holderEvidence": "evidence/john-guardian-2026-12-29.json"
+          },
+          {
+            "key": "GCN7FDKAYZJEIE2AMOSLJURZ3LEWPOTKSPHOJLAXL3VEVDLRVOCVL5XH",
+            "weight": 1,
+            "holder": null,
+            "identified": false,
+            "independence": "not_claimed",
+            "holderEvidence": null
+          },
+          {
+            "key": "GD6NUUN2DJ4YRCE42YJ4UZZPL7UZKCHJNLPNI7TPEB23ZXFF2O5ZGWSP",
+            "weight": 1,
+            "holder": null,
+            "identified": false,
+            "independence": "not_claimed",
+            "holderEvidence": null
+          }
+        ],
+        "identifiedSigners": [
+          {
+            "key": "GAVDTQS55QQWPWBZZGAXFXVS3YPORS6RJSCBIL2ESWHQDSNWPROPQA4Y",
+            "holder": "John Samuel",
+            "independence": "identified_separate_from_operator",
+            "holderEvidence": "evidence/john-guardian-2026-12-29.json"
+          }
+        ],
+        "unidentifiedSignerKeys": [
+          "GCN7FDKAYZJEIE2AMOSLJURZ3LEWPOTKSPHOJLAXL3VEVDLRVOCVL5XH",
+          "GD6NUUN2DJ4YRCE42YJ4UZZPL7UZKCHJNLPNI7TPEB23ZXFF2O5ZGWSP"
+        ],
+        "operatorCanVetoAlone": false,
+        "singleSignerCanVeto": false,
+        "independence": {
+          "identifiedSignerCount": 1,
+          "distinctIdentifiedHolders": 1,
+          "fullIndependentGuardianClaimed": false,
+          "note": "Only identified signers are claimed separate from the operator. Unidentified signer holders are not claimed independent."
+        },
+        "reasons": [],
+        "warnings": [
+          "guardian_account_master_key_is_a_signer"
+        ]
+      },
+      "independence": {
+        "distinctPeopleClaimed": false,
+        "note": "One watcher recomputation. Distinct watcher keys in a quorum are not proof of distinct holders without holder evidence."
+      }
+    },
+    "attestations": [
+      {
+        "version": 1,
+        "kind": "onetill_watcher_attestation",
+        "algorithm": "Ed25519",
+        "watcherId": "e09059b3d78a457f8b8a450e74badc3fc7c4e33e31a4715fbf1d80c969987c85",
+        "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAGx273/tJ+8a0hwOzd5Bb7XVsoy0dr54pQiuPoUyP9bE=\n-----END PUBLIC KEY-----\n",
+        "payload": {
+          "version": 1,
+          "kind": "onetill_watcher_attestation",
+          "decision": "NO_VETO",
+          "veto": false,
+          "reasons": [],
+          "network": "testnet",
+          "poolContractId": "CADQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQP5KR",
+          "tokenContractId": "CAEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQTD2L",
+          "asset": "native",
+          "snapshotLedger": 100,
+          "observedAtLedger": 105,
+          "proposedRootHash": "86cc0af082b2ab089924b9f28a21a0d5d97fa3704b3764314b748f2cf4d6e45b",
+          "proposedTotalLiabilitiesStroops": "800",
+          "proposedCustomerCount": 2,
+          "recomputedRootHash": "86cc0af082b2ab089924b9f28a21a0d5d97fa3704b3764314b748f2cf4d6e45b",
+          "recomputedTotalLiabilitiesStroops": "800",
+          "recomputedCustomerCount": 2,
+          "sourceAuthenticated": true,
+          "sourceComplete": true,
+          "coverageFromLedger": 50,
+          "coverageToLedger": 105,
+          "signedAtLedger": 105
+        },
+        "signatureHex": "400e6e6885daee56f80a1610dc715fe89953ca64e8a38062fad12a9fd0cf8bdc4c10cc522156fd9e41aa16c020c537816e1de8935f7458fa8a4a66fd08fd0606"
+      },
+      {
+        "version": 1,
+        "kind": "onetill_watcher_attestation",
+        "algorithm": "Ed25519",
+        "watcherId": "70907b9dfab95cc338b8c1486cd7b401dafcffce47af411f11469d4f0559c166",
+        "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAwSdfId3CB8/yU/7YtRMUNWwtEj2gf2jYXECEgznUFw8=\n-----END PUBLIC KEY-----\n",
+        "payload": {
+          "version": 1,
+          "kind": "onetill_watcher_attestation",
+          "decision": "NO_VETO",
+          "veto": false,
+          "reasons": [],
+          "network": "testnet",
+          "poolContractId": "CADQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQP5KR",
+          "tokenContractId": "CAEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQSCIJBEEQTD2L",
+          "asset": "native",
+          "snapshotLedger": 100,
+          "observedAtLedger": 105,
+          "proposedRootHash": "86cc0af082b2ab089924b9f28a21a0d5d97fa3704b3764314b748f2cf4d6e45b",
+          "proposedTotalLiabilitiesStroops": "800",
+          "proposedCustomerCount": 2,
+          "recomputedRootHash": "86cc0af082b2ab089924b9f28a21a0d5d97fa3704b3764314b748f2cf4d6e45b",
+          "recomputedTotalLiabilitiesStroops": "800",
+          "recomputedCustomerCount": 2,
+          "sourceAuthenticated": true,
+          "sourceComplete": true,
+          "coverageFromLedger": 50,
+          "coverageToLedger": 105,
+          "signedAtLedger": 105
+        },
+        "signatureHex": "90791f0ad7438ba7acaac08bde63e97d24bfb816abf4cc82507ba0ee2c298390148e5eb416d9dc23deef95c6fc54a051b3debb674c3239eb932da63ca4cbfc03"
+      }
+    ],
+    "quorum": {
+      "ok": true,
+      "decision": "NO_VETO",
+      "veto": false,
+      "action": "ALLOW_ACTIVATION_AFTER_DELAY",
+      "quorumMet": true,
+      "allowQuorumMet": true,
+      "vetoQuorumMet": false,
+      "threshold": 2,
+      "authorizedWatcherCount": 2,
+      "distinctWatcherKeys": 2,
+      "allowVotes": 2,
+      "vetoVotes": 0,
+      "allowWatchers": [
+        "e09059b3d78a457f8b8a450e74badc3fc7c4e33e31a4715fbf1d80c969987c85",
+        "70907b9dfab95cc338b8c1486cd7b401dafcffce47af411f11469d4f0559c166"
+      ],
+      "vetoWatchers": [],
+      "conflictingWatchers": [],
+      "invalid": [],
+      "binding": {
+        "network": "testnet",
+        "poolContractId": "CADQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQP5KR",
+        "snapshotLedger": 100,
+        "proposedRootHash": "86cc0af082b2ab089924b9f28a21a0d5d97fa3704b3764314b748f2cf4d6e45b",
+        "proposedTotalLiabilitiesStroops": "800",
+        "proposedCustomerCount": 2
+      },
+      "reasons": [],
+      "independence": {
+        "distinctKeys": 2,
+        "identifiedHolders": [],
+        "distinctIdentifiedHolders": 0,
+        "distinctPeopleClaimed": false,
+        "note": "Distinct watcher keys only. Distinct holders are not claimed without holder evidence for every counted key."
+      }
+    }
+  },
+  "guardian_policy": {
+    "ok": true,
+    "operator": "GD7ZWWDUIK3OMZBWW7TXNUSWLC6DEIXHUEEORJSSND3XAGMHJFN6F5H3",
+    "guardianAccount": "GCN7FDKAYZJEIE2AMOSLJURZ3LEWPOTKSPHOJLAXL3VEVDLRVOCVL5XH",
+    "thresholds": {
+      "low": 2,
+      "medium": 2,
+      "high": 2
+    },
+    "threshold": 2,
+    "signerCount": 3,
+    "distinctSigners": 3,
+    "totalWeight": 3,
+    "signers": [
+      {
+        "key": "GAVDTQS55QQWPWBZZGAXFXVS3YPORS6RJSCBIL2ESWHQDSNWPROPQA4Y",
+        "weight": 1,
+        "holder": "John Samuel",
+        "identified": true,
+        "independence": "identified_separate_from_operator",
+        "holderEvidence": "evidence/john-guardian-2026-12-29.json"
+      },
+      {
+        "key": "GCN7FDKAYZJEIE2AMOSLJURZ3LEWPOTKSPHOJLAXL3VEVDLRVOCVL5XH",
+        "weight": 1,
+        "holder": null,
+        "identified": false,
+        "independence": "not_claimed",
+        "holderEvidence": null
+      },
+      {
+        "key": "GD6NUUN2DJ4YRCE42YJ4UZZPL7UZKCHJNLPNI7TPEB23ZXFF2O5ZGWSP",
+        "weight": 1,
+        "holder": null,
+        "identified": false,
+        "independence": "not_claimed",
+        "holderEvidence": null
+      }
+    ],
+    "identifiedSigners": [
+      {
+        "key": "GAVDTQS55QQWPWBZZGAXFXVS3YPORS6RJSCBIL2ESWHQDSNWPROPQA4Y",
+        "holder": "John Samuel",
+        "independence": "identified_separate_from_operator",
+        "holderEvidence": "evidence/john-guardian-2026-12-29.json"
+      }
+    ],
+    "unidentifiedSignerKeys": [
+      "GCN7FDKAYZJEIE2AMOSLJURZ3LEWPOTKSPHOJLAXL3VEVDLRVOCVL5XH",
+      "GD6NUUN2DJ4YRCE42YJ4UZZPL7UZKCHJNLPNI7TPEB23ZXFF2O5ZGWSP"
+    ],
+    "operatorCanVetoAlone": false,
+    "singleSignerCanVeto": false,
+    "independence": {
+      "identifiedSignerCount": 1,
+      "distinctIdentifiedHolders": 1,
+      "fullIndependentGuardianClaimed": false,
+      "note": "Only identified signers are claimed separate from the operator. Unidentified signer holders are not claimed independent."
+    },
+    "reasons": [],
+    "warnings": [
+      "guardian_account_master_key_is_a_signer"
+    ]
+  },
+  "custody": {
+    "request": {
+      "network": "testnet",
+      "initiatorId": "operator-a",
+      "destination": "GDESTINATIONAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "asset": "native",
+      "amountStroops": "400000",
+      "nonce": "readiness-0001",
+      "purpose": "labelled custody policy fixture",
+      "createdAt": "2026-12-29T12:00:00.000Z",
+      "expiresAt": "2026-12-29T12:02:00.000Z",
+      "id": "csr_7800b17d5785d1f346d951c82d2837b5c5d700a459625b03224da5791cf4a8ba",
+      "status": "PENDING",
+      "approvals": [
+        {
+          "approverId": "operator-b",
+          "role": "operator",
+          "decision": "approve",
+          "at": "2026-12-29T12:00:01.000Z"
+        },
+        {
+          "approverId": "guardian-a",
+          "role": "guardian",
+          "decision": "approve",
+          "at": "2026-12-29T12:00:02.000Z"
+        }
+      ]
+    },
+    "verdict": {
+      "decision": "APPROVED",
+      "reasons": [],
+      "distinctApprovers": 2,
+      "guardianApprovals": 1,
+      "operatorApprovals": 1,
+      "threshold": 2,
+      "velocity": {
+        "windowCount": 0,
+        "windowAmountStroops": "0"
+      }
+    },
+    "provider_claimed": false
+  },
+  "privacy": {
+    "pseudonym": "cust_Ws9jwgckPx674k9JbFvlOeUCejYnTXbc",
+    "commitment": "81ead5d8b37ecfaea1e89c2cde2181548e995173c684e96aa6a656184531ad0f",
+    "opening": {
+      "balanceStroops": "550",
+      "salt": "6044e282826aab37126abd950bc2851dd126d339e28883d42d7b6ced59a37545",
+      "pseudonym": "cust_Ws9jwgckPx674k9JbFvlOeUCejYnTXbc",
+      "epoch": 12,
+      "asset": "native"
+    },
+    "disclosure": {
+      "root": "a6859abee002dad39224c6ab22dcfc8bd833670da6ab63cba4fb4d5c525d7d38",
+      "proof": {
+        "root": "a6859abee002dad39224c6ab22dcfc8bd833670da6ab63cba4fb4d5c525d7d38",
+        "disclosed": [
+          {
+            "key": "epoch",
+            "value": 12,
+            "salt": "c8e94c694a6fef49cd82a812c9f85a93df06fd89162c428e68de2f467b138abf"
+          },
+          {
+            "key": "pseudonym",
+            "value": "cust_Ws9jwgckPx674k9JbFvlOeUCejYnTXbc",
+            "salt": "305b5abcdec51cf7e5c64bfa8e7a16fd4e0fae98b6b51ccb09defed4ec946d6f"
+          }
+        ],
+        "undisclosedLeaves": [
+          {
+            "key": "balanceStroops",
+            "leaf": "fa2b97a179130d5f2c600b1b8932d32c4e8cae5a259dec6382906a8ae801f109"
+          }
+        ]
+      }
+    },
+    "minimized": {
+      "pseudonym": "cust_Ws9jwgckPx674k9JbFvlOeUCejYnTXbc",
+      "email": "[redacted]",
+      "balanceStroops": "550"
+    },
+    "retention": {
+      "generatedAt": "2026-12-29T12:00:00.000Z",
+      "legalHold": false,
+      "categories": [
+        {
+          "name": "customer_identity_mapping",
+          "retentionDays": 90,
+          "action": "delete",
+          "eraseAfter": "2027-03-29T12:00:00.000Z"
+        },
+        {
+          "name": "pseudonym_epoch_keys",
+          "retentionDays": 90,
+          "action": "crypto_shred",
+          "eraseAfter": "2027-03-29T12:00:00.000Z"
+        },
+        {
+          "name": "balance_commitment_openings",
+          "retentionDays": 90,
+          "action": "delete",
+          "eraseAfter": "2027-03-29T12:00:00.000Z"
+        },
+        {
+          "name": "support_messages",
+          "retentionDays": 30,
+          "action": "delete",
+          "eraseAfter": "2027-01-28T12:00:00.000Z"
+        },
+        {
+          "name": "custody_audit_hashes",
+          "retentionDays": 365,
+          "action": "retain_hashes_only",
+          "eraseAfter": "2027-12-29T12:00:00.000Z"
+        }
+      ],
+      "notErasable": [
+        "Stellar chain events, addresses, amounts, timing and transaction hashes are public and cannot be deleted",
+        "copies already shared outside the operator",
+        "audit hashes retained under custody_audit_hashes contain no personal data by design"
+      ],
+      "erasureSteps": [
+        "confirm no legal hold and no open dispute for the subject",
+        "delete the identity mapping and commitment openings for every epoch pseudonym",
+        "destroy pseudonym epoch keys so remaining pseudonyms cannot be relinked",
+        "redact personal fields in support records and exports",
+        "verify by searching stores for the subject identifiers and record the check",
+        "tell the subject plainly that on chain data remains public"
+      ],
+      "chainVisibility": "Stellar chain events, addresses, amounts, timing and transaction hashes are public and cannot be made private or erased by this layer. Pseudonyms, commitments and redaction protect off chain operator records only."
+    },
+    "chain_visibility": {
+      "chainEventsArePublic": true,
+      "statement": "Stellar chain events, addresses, amounts, timing and transaction hashes are public and cannot be made private or erased by this layer. Pseudonyms, commitments and redaction protect off chain operator records only.",
+      "protectedHere": [
+        "off chain customer identifiers (rotating pseudonyms)",
+        "off chain balances until a commitment is opened",
+        "undisclosed fields in a selective disclosure proof",
+        "personal data in minimized or redacted exports"
+      ],
+      "notProtected": [
+        "on chain amounts, addresses, timing and transaction hashes",
+        "linkage an observer can make from public chain data alone",
+        "records already shared outside the operator"
+      ]
+    }
+  },
+  "regulatory": {
+    "document": "docs/REGULATORY-READINESS.md",
+    "decision": "testnet trial only; stop before mainnet customer value until written counsel signoff and required permission or licensed partner",
+    "licence_claimed": false,
+    "legal_advice_claimed": false
+  },
+  "mainnet_claimed": false
+}

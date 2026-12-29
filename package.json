@@ -18,7 +18,9 @@
     "circle-usdc-epoch": "NODE_USE_ENV_PROXY=1 node scripts/circle-usdc-epoch.mjs",
     "mcp": "node scripts/mcp-server.mjs",
     "x402-demo": "NODE_USE_ENV_PROXY=1 node scripts/x402-demo.mjs",
-    "security-proof": "NODE_USE_ENV_PROXY=1 node scripts/security-proof.mjs"
+    "security-proof": "NODE_USE_ENV_PROXY=1 node scripts/security-proof.mjs",
+    "watcher": "node scripts/watcher.mjs",
+    "readiness-proof": "node scripts/readiness-proof.mjs"
   },
   "dependencies": {
     "@stellar/stellar-sdk": "^17.5.0"
@@ -32,7 +34,8 @@
   "bin": {
     "onetill-verify": "scripts/verify-evidence.mjs",
     "onetill-inspect": "scripts/inspect-payment.mjs",
-    "onetill-mcp": "scripts/mcp-server.mjs"
+    "onetill-mcp": "scripts/mcp-server.mjs",
+    "onetill-watcher": "scripts/watcher.mjs"
   },
   "license": "Apache-2.0",
   "exports": {
@@ -41,7 +44,10 @@
     "./webhook": "./src/webhook.mjs",
     "./core": "./src/onetill.mjs",
     "./mcp": "./src/mcp.mjs",
-    "./x402": "./src/x402.mjs"
+    "./x402": "./src/x402.mjs",
+    "./watcher": "./src/watcher.mjs",
+    "./custody": "./src/custody.mjs",
+    "./privacy": "./src/privacy.mjs"
   },
   "homepage": "https://godson-droid.github.io/onetill/web/"
 }

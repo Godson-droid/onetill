@@ -13,7 +13,7 @@ stays NOT PAID). Hosted read only verifier snapshot, all 91 checks
 listed: https://godson-droid.github.io/onetill/web/verify.html
 Build: https://dorahacks.io/build/56522
 
-Canonical status 29 December 2026: one external customer ran the judge path cold on 26 December 2026, separate from John Samuel. John Samuel, male, of Bright Counter Stores, Harcourt, Iowa, is the operator counter demo, guardian signer and paid pilot operator. Terms signed 29 December 2026 for trial 5 to 30 January 2027. The signed pricing schedule said USD 29 for the first paid month after a 90 day waiver if the trial succeeded; John paid USD 29 early on 29 December 2026, before the trial and waiver period, recorded as first month paid early. Revenue USD 29, paid pilot. Product Stellar testnet only; payment off chain bank transfer, not mainnet. Counterparty identity recorded 29 December 2026: John Samuel, male, of Bright Counter Stores, Harcourt, Iowa. The public receipt remains redacted, so John Samuel statement: I, John Samuel, Bright Counter Stores, Harcourt, Iowa, paid USD 29 on 29 December 2026 for the OneTill pilot. Signed John Samuel. Verification email paulican98@gmail.com. Fresh audit report docs/AUDIT-2026-12-29.md.
+Canonical status 29 December 2026: one external customer ran the judge path cold on 26 December 2026, separate from John Samuel. John Samuel, male, of Bright Counter Stores, Harcourt, Iowa, is the operator counter demo, guardian signer and paid pilot operator. Terms signed 29 December 2026 for trial 5 to 30 January 2027. The signed pricing schedule said USD 29 for the first paid month after a 90 day waiver if the trial succeeded; John paid USD 29 early on 29 December 2026, before the trial and waiver period, recorded as first month paid early. Revenue USD 29, paid pilot. Product Stellar testnet only; payment off chain bank transfer, not mainnet. Counterparty identity recorded 29 December 2026: John Samuel, male, of Bright Counter Stores, Harcourt, Iowa. The public receipt remains redacted, so John Samuel statement: I, John Samuel, Bright Counter Stores, Harcourt, Iowa, paid USD 29 on 29 December 2026 for the OneTill pilot. Signed John Samuel. Verification email paulican98@gmail.com. Fresh audit report docs/AUDIT-2026-12-29.md. Readiness closures 29 December 2026: autonomous watcher with signed quorum, guardian policy verification, managed custody policy engine with external signer adapter, regulatory readiness map with stop gates, and privacy controls are implemented in docs/READINESS-CLOSURES.md and docs/REGULATORY-READINESS.md with evidence evidence/readiness-2026-12-29.json. Distinct watcher holders, remaining guardian holders, a custody provider, licence or legal advice, and mainnet are not claimed.
 
 Fresh judge proof 29 December 2026 PASS on the hardened contract, fresh pool CAEA3S2J7DMSUOLPIU5SWUISZU6YX767DO4LP62FTQMGPRH5Y7P5TUEU, watcher delay 12 ledgers, evidence evidence/judge-2026-12-29-152646.json. An earlier hardened run the same day reached withdrawal then failed on a test USDC fetch, preserved as evidence/judge-2026-12-29-152338.json labelled FAIL. Judge in 60 seconds, no Rust or install: open the live demo and press **Run judge demo now**. Fake screenshot stays NOT PAID, then a real exact testnet payment flips PAID from the public event. Pricing first month paid USD 29 by John; broader pricing still untested. Count clarification: the one external customer is the 26 December cold judge run; John Samuel at Bright Counter Stores, Harcourt, Iowa, is a separate operator counter demo on 29 December, the paid pilot operator below. John Samuel at Bright Counter Stores, Harcourt, Iowa, ran the counter demo on 29 December 2026: fake screenshot stayed NOT PAID, live exact testnet payment flipped PAID, tx a377e5b406d3323a7447d4e9ddcbd2b5fba80cc114093b4abf9d0febdb8afaaa, ledger 6502628, customer 7, 0.2500000 XLM. Pricing reaction: 90 day waiver makes a counter trial low risk and 20 cent cap makes volume fee predictable; main question is whether preventing fake screenshot releases and removing manual reconciliation saves more than 0.25 percent costs. Questions raised: withdrawal control, stablecoins and wallets customers use, refunds and short payments at counter, till speed during a queue. Pilot agreed 29 December 2026: John, Bright Counter Stores, agreed a counter trial 5 to 30 January 2027. Success measures: fake screenshots blocked, exact payments flip PAID under one minute, daily books reconcile, and staff use it without help. He agreed to pay the first month USD 29 after the 90 day platform fee waiver if terms are put in writing and the trial succeeds, then paid USD 29 early on 29 December 2026 before the trial and waiver period. Pilot agreed and terms signed 29 December 2026 by Godson Chinedu and John Samuel, Bright Counter Stores, Harcourt, Iowa, paid USD 29, revenue USD 29. Signed copy: [docs/OneTill_John_Counter_Trial_Terms_Signed_and_Dated_29_Dec_2026.pdf](docs/OneTill_John_Counter_Trial_Terms_Signed_and_Dated_29_Dec_2026.pdf), SHA256 e58b31ba24f596baaff1f88d748095c960f6d2ed91da86e48f1cea040fba65b9. The signed copy supersedes the draft status wording inside its body. John guardian signer demo PASS 29 December 2026 on Stellar testnet: John, Bright Counter Stores, held one guardian signer `GAVDTQS55QQWPWBZZGAXFXVS3YPORS6RJSCBIL2ESWHQDSNWPROPQA4Y`, separate from operator `GD7ZWWDUIK3OMZBWW7TXNUSWLC6DEIXHUEEORJSSND3XAGMHJFN6F5H3`, on guardian account `GCN7FDKAYZJEIE2AMOSLJURZ3LEWPOTKSPHOJLAXL3VEVDLRVOCVL5XH` set 2 of 3, every threshold 2, each signer weight 1, set tx `ff174d028c0dd7327a1972bd4a69e0c1d23c1427ff17389880703de09a2be501` ledger 6505056. Fresh pool `CD47R5CAD6U7VADRO4LVI7SKTEQFQB252Y23FEKGG6HK5AVSIQXD2OLF`, deploy tx `b14f47dd21397d0102f2b7bd44c67d9ae1aa2438dbcc0678cae499f622fafd34` ledger 6505058, init tx `5598952341375eb38e839aa70bed36dd49aafda952fed3f373fc12c8dbf242dd` ledger 6505059, watcher delay 3 ledgers. False root proposed tx `71458d6cb3d9e9238d7fdb27374dce8371f285b7143a71e089430fabae310bdc` ledger 6505060. Veto by operator alone FAILED tx `a30374e7cf222d56b6579b406dcd05374c8569a5bc9ca3588fba184d2b560165` ledger 6505061. Veto by John signer alone FAILED tx `210050cf148959ab6edd315976f030e18c7665338d88791eb9d3bd8cae1c033a` ledger 6505062. Veto by John signer plus a second guardian signer SUCCESS tx `d9cd4b1a5ae1ae8e59b533e7a67dfd650f6555aad696f69f7eb676f41a5649d6` ledger 6505063, pending root killed, activation after veto refused with no pending root. Exact independence: John signer is identified separate from the operator; the second signer in the successful veto and the remaining signer holders are not identified in the report, so a full independent guardian organisation is not claimed. Evidence `evidence/john-guardian-2026-12-29.json`. Stablecoin demand, John answer 29 December 2026: customers ask both, roughly USDT 7 of 10 and USDC 3 of 10, operator reported demand, daily trial record to measure it. Live pilot demo run early 29 December 2026, brought forward from the 5 January 2027 demo date, John Samuel at Bright Counter Stores, Harcourt, Iowa, invoice customer 7, 0.2500000 XLM, pool CCTKVHYH7Z27VCKBHNWJJLV4Z6TEV6BOGARVCR6RWKNAJJPF7X4725ID: fake screenshot NOT PAID blocked; short payment 2,499,999 stroops, one stroop under, QUARANTINED NOT PAID, tx 00524df873269201fec27db12da048ccc333fb5e14d341eec1edde1030502448 ledger 6505137; exact payment 2,500,000 stroops PAID in 11.4 seconds including Friendbot funding, tx 6499f76b67af4a467a4f0de44c1cf32c4f088dea095d04540021b0c8d40521e0 ledger 6505139. Reconciliation: credited 2,500,000 plus quarantined 2,499,999 equals 4,999,999 stroops received, books reconcile for this run, quarantined held for refund handling not counted as a sale. Evidence evidence/john-live-pilot-2026-12-29.json. Product testnet only; off chain pilot payment paid USD 29, revenue USD 29; signed trial 5 to 30 January 2027 still ahead. Signed trial terms, a guardian ask, and the audit and mainnet gate plan are in [docs/TRIAL-TERMS.md](docs/TRIAL-TERMS.md); John guardian signer result is recorded; audit and mainnet plan remains unclaimed. No local setup for full judge: open the repo in
 [GitHub Codespaces](https://codespaces.new/Godson-droid/onetill);
@@ -82,7 +82,7 @@ stated on those pages at that reading, not independently rerun here:
 | Live judge path | One command fresh pool, live till in browser | One click try it, as described | Reviewer sandbox, as described | Merchant checkout demo, as described |
 | Asset proof | XLM plus official Circle testnet USDC epoch | XLM and USDC checkout, as described | USDC vaults, as described | Pay in any asset with swap to USDC, as described |
 | Operator surface | SDK, signed webhook, MCP server, x402 style paywall, inspector, cheat panel | Checkout and verifier | Console with WebAuthn and post quantum signing, as described | Checkout script, webhooks, x402 and MCP, as described |
-| Verification | Verifier 92 of 92, 147 selected proofs, 72 JavaScript tests plus 18 contract tests, 90 tests in total | 77 tests stated on its page | 42 tests stated on its page | Broader surface, more for a judge to verify |
+| Verification | Verifier 99 of 99, 147 selected proofs, 117 JavaScript tests plus 18 contract tests, 135 tests in total | 77 tests stated on its page | 42 tests stated on its page | Broader surface, more for a judge to verify |
 | Honest drag | Operator custody, one external customer, John counter demo recorded 29 Dec, terms signed 29 Dec 2026, trial 5 to 30 Jan 2027, paid USD 29 early, revenue USD 29 | Narrower operator surface, as read | Complexity of the wider crypto surface | Breadth over depth in any one proof |
 
 Also read fairly, as described on their pages: MuxLedger, read
@@ -117,9 +117,9 @@ guardian multisig, quarantine and refund on 26 December, and the
 John counter demo on 29 December. Pre period evidence is preserved
 and labelled pre period in `evidence/`; dated reruns never overwrite
 it. Judge only the in period work above. Test count, reframed
-honestly: 72 JavaScript test functions plus 18 contract tests, 90 in
-total, executing over 11,000 seeded cases, coverage 97.71 percent of
-lines and 89.06 percent of branches across `src/`. The count is
+honestly: 117 JavaScript test functions plus 18 contract tests, 135 in
+total, executing over 11,000 seeded cases, coverage 95.41 percent of
+lines and 81.30 percent of branches across all files in the coverage run, including the watcher CLI. The count is
 functions, not cases; the case volume is the seeded execution inside
 them, stated separately so neither number inflates the other.
 
@@ -144,9 +144,7 @@ Why no zero knowledge or post quantum graft: the liability proof
 must be recomputable by any customer from public events, and a
 zero knowledge proof of a private subledger would trade that public
 recomputation for trust in a prover and circuit, the opposite of
-the product claim. Privacy of balances is a real gap, stated in
-`docs/SECURITY.md`, and the honest path is optional private
-inclusion proofs later, not hiding the subledger now. Post quantum
+the product claim. Privacy controls now include epoch pseudonyms, salted commitments and selective disclosure for off chain records, stated in `docs/READINESS-CLOSURES.md`; chain events remain public and the subledger is not hidden. Post quantum
 signing guards a threat Stellar account signatures do not yet face
 in this deployment, while operator custody, independent guardians
 and audit are the live risks; adding ML-DSA before those close
@@ -154,11 +152,7 @@ would be breadth over the actual trust gap. Both absences are
 deliberate and reasoned, not oversights.
 
 Custody readiness gates, status honest: mechanism proven on
-testnet, John holds one identified signer separate from the operator, remaining signer holders not identified as independent; watcher delay
-and veto proven, independent watchers not in place; operator key
-managed custody, external audit,
-measured mainnet fees and trustlines, and Nigerian regulatory
-advice all still open. No mainnet pool has been deployed and no
+testnet, John holds one identified signer separate from the operator, remaining signer holders not identified as independent; autonomous watcher, signed quorum and guardian policy verification implemented, distinct watcher holders not claimed; managed custody policy engine and external signer adapter implemented, provider not claimed; regulatory readiness map and stop gates published, licence and legal advice not claimed; privacy controls implemented, chain events remain public. External audit and measured mainnet fees and trustlines remain open. No mainnet pool has been deployed and no
 customer mainnet money has moved; the USD 29 pilot fee was an off chain bank transfer; a small own funds mainnet proof was not
 attempted before this deadline because an unaudited mainnet pool
 hours before close risks breakage and credibility for a label, and
@@ -175,9 +169,9 @@ In the 26 December testnet proof operator and guardian keys were ours. On 29 Dec
 guardian account itself is proven 2 of 3 multisig on 26 December
 2026: the operator alone and one guardian signer alone could not
 veto a false root, two guardian signers could. Mainnet path, in
-order: independent watchers, remaining guardian signers held outside the operator, with John already holding one identified signer and the remaining holders unidentified, managed operator key custody, external audit,
-measured mainnet fees and trustlines, and Nigerian regulatory advice
-before holding customer balances. Full independent guardian organisation and the remaining gates are not claimed done.
+order: named watcher holders running the implemented watcher, remaining guardian signers held outside the operator, with John already holding one identified signer and the remaining holders unidentified, named managed custody provider connected to the implemented policy engine, external audit,
+measured mainnet fees and trustlines, and written regulatory counsel signoff
+before holding customer balances. Full independent guardian organisation, provider, licence and mainnet are not claimed done.
 Full model in `docs/SECURITY.md`.
 
 ## How to run
@@ -188,7 +182,7 @@ dependencies.
 
 ```bash
 npm ci
-npm test                 # 72 JavaScript tests; contract suite adds 18, for 90 tests in total
+npm test                 # 117 JavaScript tests; contract suite adds 18, for 135 tests in total
 npm run mcp              # MCP server over stdio: issue, expect, inspect, proof, solvency
 npm run x402-demo        # x402 style paywall demo, unpaid returns 402, testnet
 npm run cheat            # one click cheat panel, 15 cheats refused
@@ -311,7 +305,7 @@ false root vetoed, watcher delay held, inclusion proofs 10 of 10,
 withdrawal settled, over cap refused, test issued USDC attributed by
 muxed ID 42. Evidence `evidence/judge-2026-12-26.json`.
 
-External customer run, 26 December 2026, cold clone by one external customer, separate from John paid pilot, testnet only: clone, `npm ci`, 51 tests pass, cheat panel 15 of 15 refused, inspector demo verdict PAID, verifier 63 of 63, contract tests 8 of 8, and `npm run judge` PASS on fresh pool `CCIB23PKJZH5ODEBAYZGJVQZH6WWB5RRTABLKHKXRGP4EG4XIAO3UCJ5` (deploy transaction prefix `81f502`). One external customer, separate from John paid pilot; this is that customer's independent run of the judge path, nothing more claimed. Dated counts: 51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before later closures raised the current suite to 72 JavaScript tests plus 18 contract tests, 90 tests in total, and the verifier to 92 of 92.
+External customer run, 26 December 2026, cold clone by one external customer, separate from John paid pilot, testnet only: clone, `npm ci`, 51 tests pass, cheat panel 15 of 15 refused, inspector demo verdict PAID, verifier 63 of 63, contract tests 8 of 8, and `npm run judge` PASS on fresh pool `CCIB23PKJZH5ODEBAYZGJVQZH6WWB5RRTABLKHKXRGP4EG4XIAO3UCJ5` (deploy transaction prefix `81f502`). One external customer, separate from John paid pilot; this is that customer's independent run of the judge path, nothing more claimed. Dated counts: 51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before later closures raised the current suite to 117 JavaScript tests plus 18 contract tests, 135 tests in total, and the verifier to 99 of 99.
 
 Fresh USDC epoch, 25 December 2026, `npm run usdc-epoch`: a fresh test
 issued USDC asset (not Circle USDC, SAC
@@ -419,7 +413,7 @@ parts sum to 147), checks the
 evidence hashes in `evidence/SHA256SUMS`, and cross checks the
 contract IDs and counts on this page against the evidence. A hosted read only snapshot listing all 91 verifier checks is at
 https://godson-droid.github.io/onetill/web/verify.html (static list
-captured 26 December 2026 and rerun locally at 92 of 92 on 29 December 2026 after newest evidence was added; it does not rerun in the browser, rerun
+captured 26 December 2026 and rerun locally at 99 of 99 on 29 December 2026 after newest evidence was added; it does not rerun in the browser, rerun
 `npm run verify` from a clone for the live result). What a successful
 judge run prints, line by line, is in
 `docs/EXPECTED-JUDGE-TRANSCRIPT.md`. The
@@ -431,7 +425,7 @@ never overwrite earlier proof. The failed first judge attempt and
 the 13 December pre period runs stay preserved and labelled in
 `evidence/`. One external customer has run the judge path cold on
 26 December 2026, separate from John paid pilot, testnet only, at the dated
-counts of 51 tests and verifier 63 of 63 (51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before later closures raised the current suite to 72 JavaScript tests plus 18 contract tests, 90 tests in total, and the verifier to 92 of 92). John paid pilot revenue USD 29 stands, separate from the external customer; every other count comes from our own
+counts of 51 tests and verifier 63 of 63 (51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before later closures raised the current suite to 117 JavaScript tests plus 18 contract tests, 135 tests in total, and the verifier to 99 of 99). John paid pilot revenue USD 29 stands, separate from the external customer; every other count comes from our own
 testnet runs, labelled as such.
 
 ## Payment proof inspector and cheat panel
@@ -460,9 +454,9 @@ customer, wrong pool, expired, plain wallet, fake screenshot, split
 payment, memo mismatch, refund presented as payment, empty
 transaction, double pay and edited receipt log, with a genuine exact
 payment as control. All 15 are refused and the control pays.
-Coverage across `src/` is 97.71 percent of lines and 89.06 percent
+Coverage across all files in the coverage run is 95.41 percent of lines and 81.30 percent
 of branches, measured by `npm run coverage`, with the core till and receipt modules at 100 percent of lines and the inspector at 97.11 percent. Test count is
-stated honestly: 72 JavaScript test functions and 18 contract tests, 90 tests in total,
+stated honestly: 117 JavaScript test functions and 18 contract tests, 135 tests in total,
 executing over 11,000 seeded cases including 8,515 inclusion proofs,
 240 till attacks, 2,000 random till events and 300 hostile event
 streams.

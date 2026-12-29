@@ -151,12 +151,11 @@ Operator custody. Balances are pooled, not segregated on chain. The
 operator controls withdrawals and can censor or delay them. OneTill
 makes that visible against recomputed credits; it does not remove it.
 
-Unwatched false root. If nobody recomputes during the watcher delay
-and the guardian does not act, a false root activates. The delay and
-veto narrow operator trust; they do not abolish it. A production
-deployment needs independent watchers and a guardian the operator
-does not control. In the testnet proof both keys are ours, which is
-stated plainly rather than dressed up.
+Unwatched false root. The autonomous watcher in src/watcher.mjs
+recomputes during the watcher delay, signs attestations, and a quorum
+of distinct authorised keys with zero veto votes is required by policy.
+If no watcher holder runs it, or guardian holders do not act, a false
+root can still activate. Distinct watcher holders are not claimed.
 
 Guardian abuse. The guardian can veto every proposed root and freeze
 liability updates. It cannot move funds or set liabilities itself.
@@ -176,9 +175,11 @@ real world value. Customers must hold
 or receive a Stellar asset. Mainnet fees, trustlines, asset issuer
 risk and SAC behaviour under load are unmeasured.
 
-Privacy. Deposit events and the anchored root are public. Anyone who
-learns a customer ID can verify that balance. Customer IDs must be
-treated as public identifiers, never as secrets.
+Privacy. Deposit events and the anchored root are public. Epoch
+pseudonyms, salted commitments, selective disclosure, minimisation,
+redaction and retention controls protect off chain records. Chain
+events remain public and cannot be erased; customer IDs and pseudonyms
+must be treated as public identifiers, never as secrets.
 
 ## Input discipline
 
@@ -205,7 +206,7 @@ without a fresh live run would trade a warning for an unproven
 change, so it stays until the next deployment.
 
 One external customer has run the judge path cold on 26 December 2026
-(at the dated counts of 51 tests and verifier 63 of 63; 51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before later closures raised the current suite to 72 JavaScript tests plus 18 contract tests, 90 tests in total, and the verifier to 92 of 92),
+(at the dated counts of 51 tests and verifier 63 of 63; 51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before later closures raised the current suite to 117 JavaScript tests plus 18 contract tests, 135 tests in total, and the verifier to 99 of 99),
 testnet only. John paid pilot revenue USD 29 is recorded below; the external customer is separate from John. Every other count in the proof comes from our own testnet
 runs, labelled as such.
 
@@ -260,35 +261,35 @@ confused with legitimate ones.
 
 ## Mainnet readiness, in order
 
-None of this is claimed done. Before real money: independent watchers
-recomputing every proposed root during the watcher delay; a guardian
-held outside the operator, with its 2 of 3 signers held by people
-or organisations the operator does not control, so veto power
-cannot be captured by the operator alone; the multisig mechanism
-itself is proven on testnet; John holds one identified signer separate from the operator as of 29 December 2026, remaining signer holders are not identified as independent; operator key in managed custody, with contract withdrawal limits,
-pause and rotation now in the contract; external audit of the contract and
-the recomputation code; measured mainnet fees, trustline behaviour
-and SAC behaviour under load; and Nigerian regulatory advice before
-holding customer balances. Until then OneTill is testnet proof with
+Implemented 29 December 2026: autonomous watcher with signed quorum,
+guardian policy verification, managed custody policy engine with
+external signer adapter, regulatory readiness map with stop gates, and
+privacy controls. Before real money, external facts still required:
+named watcher holders, remaining guardian signers held outside the
+operator, named custody provider, external audit, measured mainnet
+fees and trustlines, and written regulatory counsel signoff with any
+required licence or licensed partner. John holds one identified signer
+separate from the operator; remaining holders are not identified as
+independent. Until then OneTill is testnet proof with
 one external customer separate from John, John paid pilot revenue USD 29, and operator custody
 remains the central trust assumption, made visible rather than
 removed.
 
 ## Custody readiness gates and deliberate absences
 
-Gate status, 29 December 2026: guardian 2 of 3 multisig mechanism
-proven on testnet, John guardian signer PASS with one identified signer separate from the operator, remaining signer holders not identified as independent, full independent guardian open; watcher delay
-and veto proven, independent watchers open; managed operator key
-custody, external audit,
-measured mainnet fees and trustlines, Nigerian regulatory advice
-all open. No mainnet deployment; product testnet, off chain pilot payment received, pilot agreed with John, Bright Counter Stores, 5 to 30 January 2027, terms signed 29 December 2026, paid USD 29, revenue USD 29. Signed trial terms, guardian ask and the ordered audit and mainnet gates are in [TRIAL-TERMS.md](TRIAL-TERMS.md); signed copy [OneTill_John_Counter_Trial_Terms_Signed_and_Dated_29_Dec_2026.pdf](OneTill_John_Counter_Trial_Terms_Signed_and_Dated_29_Dec_2026.pdf), SHA256 e58b31ba24f596baaff1f88d748095c960f6d2ed91da86e48f1cea040fba65b9, supersedes draft status wording inside its body. A small own funds mainnet proof was deliberately not
+Gate status, 29 December 2026: guardian 2 of 3 mechanism proven,
+John one identified signer, remaining holders unidentified, full
+independence not claimed; autonomous watcher and signed quorum
+implemented, distinct holders not claimed; managed custody policy
+engine implemented, provider not claimed; regulatory readiness and
+privacy controls published, licence and legal advice not claimed;
+external audit and measured mainnet behaviour open. No mainnet deployment; product testnet, off chain pilot payment received, pilot agreed with John, Bright Counter Stores, 5 to 30 January 2027, terms signed 29 December 2026, paid USD 29, revenue USD 29. Signed trial terms, guardian ask and the ordered audit and mainnet gates are in [TRIAL-TERMS.md](TRIAL-TERMS.md); signed copy [OneTill_John_Counter_Trial_Terms_Signed_and_Dated_29_Dec_2026.pdf](OneTill_John_Counter_Trial_Terms_Signed_and_Dated_29_Dec_2026.pdf), SHA256 e58b31ba24f596baaff1f88d748095c960f6d2ed91da86e48f1cea040fba65b9, supersedes draft status wording inside its body. A small own funds mainnet proof was deliberately not
 attempted before the deadline: unaudited, it would prove deployment
 only and risk a broken or misleading mainnet claim. John guardian signer demo PASS 29 December 2026 on Stellar testnet: John, Bright Counter Stores, held one guardian signer `GAVDTQS55QQWPWBZZGAXFXVS3YPORS6RJSCBIL2ESWHQDSNWPROPQA4Y`, separate from operator `GD7ZWWDUIK3OMZBWW7TXNUSWLC6DEIXHUEEORJSSND3XAGMHJFN6F5H3`, on guardian account `GCN7FDKAYZJEIE2AMOSLJURZ3LEWPOTKSPHOJLAXL3VEVDLRVOCVL5XH` set 2 of 3, every threshold 2, each signer weight 1, set tx `ff174d028c0dd7327a1972bd4a69e0c1d23c1427ff17389880703de09a2be501` ledger 6505056. Fresh pool `CD47R5CAD6U7VADRO4LVI7SKTEQFQB252Y23FEKGG6HK5AVSIQXD2OLF`, deploy tx `b14f47dd21397d0102f2b7bd44c67d9ae1aa2438dbcc0678cae499f622fafd34` ledger 6505058, init tx `5598952341375eb38e839aa70bed36dd49aafda952fed3f373fc12c8dbf242dd` ledger 6505059, watcher delay 3 ledgers. False root proposed tx `71458d6cb3d9e9238d7fdb27374dce8371f285b7143a71e089430fabae310bdc` ledger 6505060. Veto by operator alone FAILED tx `a30374e7cf222d56b6579b406dcd05374c8569a5bc9ca3588fba184d2b560165` ledger 6505061. Veto by John signer alone FAILED tx `210050cf148959ab6edd315976f030e18c7665338d88791eb9d3bd8cae1c033a` ledger 6505062. Veto by John signer plus a second guardian signer SUCCESS tx `d9cd4b1a5ae1ae8e59b533e7a67dfd650f6555aad696f69f7eb676f41a5649d6` ledger 6505063, pending root killed, activation after veto refused with no pending root. Exact independence: John signer is identified separate from the operator; the second signer in the successful veto and the remaining signer holders are not identified in the report, so a full independent guardian organisation is not claimed. Evidence `evidence/john-guardian-2026-12-29.json`. Stablecoin demand, John answer 29 December 2026: customers ask both, roughly USDT 7 of 10 and USDC 3 of 10, operator reported demand, daily trial record to measure it.
 
 Zero knowledge absence is deliberate: liabilities must stay publicly
 recomputable from deposit events, so hiding the subledger behind a
-prover would weaken the core claim; balance privacy remains a stated
-gap. Post quantum absence is deliberate: custody, guardians and
+prover would weaken the core claim; off chain privacy controls are implemented and chain visibility remains public. Post quantum absence is deliberate: custody, guardians and
 audit are the live risks, and ML-DSA signing before those close is
 breadth over the actual trust gap.
 

@@ -17,6 +17,8 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { merkleSumTree, verifyInclusion } from '../src/onetill.mjs';
 import { verifyReceiptLog } from '../src/receipt-log.mjs';
+import { evaluateWatcherQuorum, verifyAttestation, verifyGuardianPolicy } from '../src/watcher.mjs';
+import { verifyBalanceCommitment, verifySelectiveDisclosure } from '../src/privacy.mjs';
 
 let failures = 0;
 let checks = 0;
@@ -298,6 +300,42 @@ check('every evidence file is listed in SHA256SUMS manifest', (() => {
   return files.length === listed.size && files.every(f => listed.has(f));
 })());
 
+// 6f. Readiness closures, 29 December 2026: signed watcher quorum,
+// guardian policy mechanics, custody policy verdict, privacy proofs,
+// and regulatory stop gates. Fixtures are labelled; distinct watcher
+// holders, custody provider, licence and mainnet are not claimed.
+const readiness = load('evidence/readiness-2026-12-29.json');
+check('readiness watcher decision and signed attestations verify',
+  readiness.result === 'PASS' && readiness.watcher.decision.decision === 'NO_VETO'
+  && readiness.watcher.attestations.length === 2
+  && readiness.watcher.attestations.every(a => verifyAttestation(a).ok));
+check('readiness watcher quorum two distinct keys no distinct people claim',
+  readiness.watcher.quorum.decision === 'NO_VETO'
+  && readiness.watcher.quorum.independence.distinctPeopleClaimed === false
+  && evaluateWatcherQuorum(readiness.watcher.attestations, {
+    threshold: 2,
+    authorizedWatcherIds: readiness.watcher.attestations.map(a => a.watcherId),
+    decision: readiness.watcher.decision, currentLedger: 105,
+  }).decision === 'NO_VETO');
+check('readiness guardian policy mechanics pass independence not claimed',
+  readiness.guardian_policy.ok === true
+  && readiness.guardian_policy.independence?.fullIndependentGuardianClaimed !== true
+  && /not claimed/.test(readiness.fixture_notice));
+check('readiness custody threshold approved provider not claimed',
+  readiness.custody.verdict.decision === 'APPROVED'
+  && readiness.custody.provider_claimed === false);
+check('readiness privacy commitment disclosure minimisation and chain notice',
+  verifyBalanceCommitment(readiness.privacy.commitment, readiness.privacy.opening)
+  && verifySelectiveDisclosure(readiness.privacy.disclosure.proof, readiness.privacy.disclosure.root)
+  && readiness.privacy.minimized.email === '[redacted]'
+  && readiness.privacy.chain_visibility.chainEventsArePublic === true);
+check('readiness regulatory stop gate and no mainnet licence or advice claim',
+  readiness.regulatory.licence_claimed === false
+  && readiness.regulatory.legal_advice_claimed === false
+  && readiness.mainnet_claimed === false
+  && existsSync('docs/REGULATORY-READINESS.md')
+  && existsSync('docs/READINESS-CLOSURES.md'));
+
 // 7. README carries the same identifiers and counts as the evidence, so
 //    a stale surface fails here instead of reaching a judge.
 const readme = readFileSync('README.md', 'utf8');
@@ -321,9 +359,9 @@ for (const [label, needle] of [
 check('README canonical status separates external customer and John paid pilot',
   readme.includes('Canonical status 29 December 2026')
   && readme.includes('paid USD 29 early')
-  && readme.includes('Verifier 92 of 92, 147 selected proofs, 72 JavaScript tests plus 18 contract tests, 90 tests in total')
-  && readme.includes('coverage 97.71 percent')
-  && readme.includes('89.06 percent of branches')
+  && readme.includes('Verifier 99 of 99, 147 selected proofs, 117 JavaScript tests plus 18 contract tests, 135 tests in total')
+  && readme.includes('coverage 95.41 percent')
+  && readme.includes('81.30 percent of branches')
   && !/zero revenue|no paid pilot/.test(readme));
 check('fresh audit report published with John Samuel statement and verification email', (() => {
   try { const a = readFileSync('docs/AUDIT-2026-12-29.md', 'utf8');
