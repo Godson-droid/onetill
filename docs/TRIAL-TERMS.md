@@ -32,7 +32,7 @@ against the recomputable subledger and liability root; staff use it
 without help by the end of the trial. Each day records payments
 presented, fake or short claims blocked, time to PAID, reconciliation
 result, staff questions, and which stablecoins and wallets customers
-actually asked to use, including USDT demand if any. John answered 29 December 2026 that customers ask both, roughly USDT 7 of 10 and USDC 3 of 10, operator reported demand. The daily trial record will measure it.
+actually asked to use, including measured USDT and USDC demand against John reported USDT 7 of 10 and USDC 3 of 10. John answered 29 December 2026 that customers ask both, roughly USDT 7 of 10 and USDC 3 of 10, operator reported demand. The daily trial record will measure it.
 
 Pricing if the trial succeeds: platform fee waived for the first 90
 days for early operators, volume fee 0.25 percent of credited
@@ -50,7 +50,9 @@ Godson Chinedu, OneTill operator: signed  Date: 29 December 2026
 
 John, Bright Counter Stores: signed  Date: 29 December 2026
 
-## Guardian ask and John signer result 29 December 2026
+## Guardian ask template for remaining holders and John signer result 29 December 2026
+
+John already holds one signer; remaining holders are unidentified.
 
 Hello [name], OneTill pools merchant deposits in one Soroban
 contract with a muxed deposit address per customer and a liability

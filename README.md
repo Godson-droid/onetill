@@ -71,7 +71,7 @@ stated on those pages at that reading, not independently rerun here:
 | Asset proof | XLM plus official Circle testnet USDC epoch | XLM and USDC checkout, as described | USDC vaults, as described | Pay in any asset with swap to USDC, as described |
 | Operator surface | SDK, signed webhook, MCP server, x402 style paywall, inspector, cheat panel | Checkout and verifier | Console with WebAuthn and post quantum signing, as described | Checkout script, webhooks, x402 and MCP, as described |
 | Verification | Verifier 89 of 89, 147 proofs, 71 JavaScript tests plus 8 contract tests, 79 tests in total | 77 tests stated on its page | 42 tests stated on its page | Broader surface, more for a judge to verify |
-| Honest drag | Operator custody, one external customer, John counter demo recorded 29 Dec, pilot agreed 5 to 30 Jan 2027, paid USD 29, revenue USD 29 | Narrower operator surface, as read | Complexity of the wider crypto surface | Breadth over depth in any one proof |
+| Honest drag | Operator custody, one external customer, John counter demo recorded 29 Dec, terms signed 29 Dec 2026, trial 5 to 30 Jan 2027, paid USD 29 early, revenue USD 29 | Narrower operator surface, as read | Complexity of the wider crypto surface | Breadth over depth in any one proof |
 
 Also read fairly, as described on their pages: MuxLedger, read
 28 December 2026, offers an easy judge demo to try live with no wallet
@@ -126,8 +126,7 @@ surface. None of those readings showed a paid pilot, pricing
 validation or revenue either. OneTill contrast is narrower and
 deeper in one job: per customer W deposit addresses, a recomputable
 subledger, Merkle sum liability proof, exact till flip, quarantine
-and refund, one external customer cold run and a named operator
-counter demo, all testnet. No ranking is claimed from this contrast.
+and refund, one external customer cold run separate from John, signed trial 5 to 30 Jan 2027, USD 29 paid early as revenue, product testnet and payment off chain. No ranking is claimed from this contrast.
 
 Why no zero knowledge or post quantum graft: the liability proof
 must be recomputable by any customer from public events, and a
@@ -164,10 +163,9 @@ In the 26 December testnet proof operator and guardian keys were ours. On 29 Dec
 guardian account itself is proven 2 of 3 multisig on 26 December
 2026: the operator alone and one guardian signer alone could not
 veto a false root, two guardian signers could. Mainnet path, in
-order: independent watchers, guardian outside the operator holding
-those signers, managed operator key custody, external audit,
+order: independent watchers, remaining guardian signers held outside the operator, with John already holding one identified signer and the remaining holders unidentified, managed operator key custody, external audit,
 measured mainnet fees and trustlines, and Nigerian regulatory advice
-before holding customer balances. None of that is claimed done.
+before holding customer balances. Full independent guardian organisation and the remaining gates are not claimed done.
 Full model in `docs/SECURITY.md`.
 
 ## How to run
@@ -452,7 +450,7 @@ transaction, double pay and edited receipt log, with a genuine exact
 payment as control. All 15 are refused and the control pays.
 Coverage across `src/` is 98.08 percent of lines and 89.21 percent
 of branches, measured by `npm run coverage`, with the core till and receipt modules at 100 percent of lines and the inspector at 97.11 percent. Test count is
-stated honestly: 71 JavaScript test functions and 8 contract tests,
+stated honestly: 71 JavaScript test functions and 8 contract tests, 79 tests in total,
 executing over 11,000 seeded cases including 8,515 inclusion proofs,
 240 till attacks, 2,000 random till events and 300 hostile event
 streams.
@@ -537,7 +535,13 @@ as a plan. Counter demo protocol: `docs/OPERATOR-OUTREACH.md`.
 
 ## Explorer links, Stellar testnet
 
-Fresh proof first, 26 December 2026, then 25 December 2026:
+Fresh proof first, 29 December 2026, then 26 and 25 December 2026:
+
+- Fresh judge pool, 29 December 2026: https://stellar.expert/explorer/testnet/contract/CBODTFJFCDTNKETC4DUQ5DEA55TGVXUIPB7RIW3JQJ3JMZPZOCRGKNB4
+- John counter demo exact PAID, 29 December 2026: https://stellar.expert/explorer/testnet/tx/a377e5b406d3323a7447d4e9ddcbd2b5fba80cc114093b4abf9d0febdb8afaaa
+- John guardian veto SUCCESS, 29 December 2026: https://stellar.expert/explorer/testnet/tx/d9cd4b1a5ae1ae8e59b533e7a67dfd650f6555aad696f69f7eb676f41a5649d6
+- John live pilot short QUARANTINED, 29 December 2026: https://stellar.expert/explorer/testnet/tx/00524df873269201fec27db12da048ccc333fb5e14d341eec1edde1030502448
+- John live pilot exact PAID, 29 December 2026: https://stellar.expert/explorer/testnet/tx/6499f76b67af4a467a4f0de44c1cf32c4f088dea095d04540021b0c8d40521e0
 
 - Security proof pool, 26 December 2026: https://stellar.expert/explorer/testnet/contract/CDEJ7CE7V24FF6OKUXW5R5PNUS2UR3W6VD4KXOGEJR4QUGPXVOHM4SCW
 - External customer run pool, 26 December 2026: https://stellar.expert/explorer/testnet/contract/CCIB23PKJZH5ODEBAYZGJVQZH6WWB5RRTABLKHKXRGP4EG4XIAO3UCJ5

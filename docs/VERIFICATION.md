@@ -134,6 +134,13 @@ node scripts/kill-test.mjs
 Freshest first. Every count below is self created testnet customer
 addresses, zero external customer addresses in those campaigns; OneTill has one external customer, from the external customer run below, separate from John paid pilot revenue USD 29.
 
+29 December 2026:
+
+- `evidence/judge-2026-12-29.json`: fresh judge PASS, pool CBODTFJFCDTNKETC4DUQ5DEA55TGVXUIPB7RIW3JQJ3JMZPZOCRGKNB4, inclusion proofs 10 of 10.
+- `evidence/john-guardian-2026-12-29.json`: John one identified guardian signer separate from operator, operator alone and John alone veto FAIL, John plus second signer SUCCESS, remaining holders unidentified.
+- `evidence/john-live-pilot-2026-12-29.json`: fake NOT PAID, short QUARANTINED, exact PAID in 11.4 seconds, credited plus quarantined equals received.
+- `evidence/john-paid-pilot-2026-12-29.json`: John paid USD 29 early, revenue USD 29, off chain bank transfer, product testnet.
+
 26 December 2026:
 
 - `evidence/security-2026-12-26-073129.json`: guardian 2 of 3
