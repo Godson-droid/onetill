@@ -736,10 +736,9 @@ mod test {
         let (env, client, _op, _g, _pool) = setup();
         // Insolvent: liabilities above pooled balance (1_000_000).
         let root = BytesN::from_array(&env, &[8u8; 32]);
-        client.anchor_root(&root, &2_000_000, &10, &1_000);
+        // Audit H2: insolvent at proposal is refused immediately.
+        assert!(client.try_anchor_root(&root, &2_000_000, &10, &1_000).is_err());
         env.ledger().set_sequence_number(1_000 + DELAY);
-        assert!(client.try_activate_root().is_err());
-        client.veto_root();
         // Expired: activate after the expiry window.
         let now = env.ledger().sequence();
         client.anchor_root(&root, &400_000, &10, &now);
