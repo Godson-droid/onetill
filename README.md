@@ -70,7 +70,7 @@ stated on those pages at that reading, not independently rerun here:
 | Live judge path | One command fresh pool, live till in browser | One click try it, as described | Reviewer sandbox, as described | Merchant checkout demo, as described |
 | Asset proof | XLM plus official Circle testnet USDC epoch | XLM and USDC checkout, as described | USDC vaults, as described | Pay in any asset with swap to USDC, as described |
 | Operator surface | SDK, signed webhook, MCP server, x402 style paywall, inspector, cheat panel | Checkout and verifier | Console with WebAuthn and post quantum signing, as described | Checkout script, webhooks, x402 and MCP, as described |
-| Verification | Verifier 89 of 89, 147 proofs, 70 JavaScript tests plus 8 contract tests, 78 tests in total | 77 tests stated on its page | 42 tests stated on its page | Broader surface, more for a judge to verify |
+| Verification | Verifier 89 of 89, 147 proofs, 71 JavaScript tests plus 8 contract tests, 79 tests in total | 77 tests stated on its page | 42 tests stated on its page | Broader surface, more for a judge to verify |
 | Honest drag | Operator custody, one external customer, John counter demo recorded 29 Dec, pilot agreed 5 to 30 Jan 2027, paid USD 29, revenue USD 29 | Narrower operator surface, as read | Complexity of the wider crypto surface | Breadth over depth in any one proof |
 
 Also read fairly, as described on their pages: MuxLedger, read
@@ -105,9 +105,9 @@ guardian multisig, quarantine and refund on 26 December, and the
 John counter demo on 29 December. Pre period evidence is preserved
 and labelled pre period in `evidence/`; dated reruns never overwrite
 it. Judge only the in period work above. Test count, reframed
-honestly: 70 JavaScript test functions plus 8 contract tests, 78 in
-total, executing over 11,000 seeded cases, coverage 98.37 percent of
-lines and 89.02 percent of branches across `src/`. The count is
+honestly: 71 JavaScript test functions plus 8 contract tests, 79 in
+total, executing over 11,000 seeded cases, coverage 98.08 percent of
+lines and 89.21 percent of branches across `src/`. The count is
 functions, not cases; the case volume is the seeded execution inside
 them, stated separately so neither number inflates the other.
 
@@ -148,7 +148,7 @@ and veto proven, independent watchers not in place; operator key
 managed custody, contract pause and rotation, external audit,
 measured mainnet fees and trustlines, and Nigerian regulatory
 advice all still open. No mainnet pool has been deployed and no
-real money has moved; a small own funds mainnet proof was not
+customer mainnet money has moved; the USD 29 pilot fee was an off chain bank transfer; a small own funds mainnet proof was not
 attempted before this deadline because an unaudited mainnet pool
 hours before close risks breakage and credibility for a label, and
 it would prove deployment, not custody safety.
@@ -178,7 +178,7 @@ dependencies.
 
 ```bash
 npm ci
-npm test                 # 70 JavaScript tests; contract suite adds 8, for 78 tests in total
+npm test                 # 71 JavaScript tests; contract suite adds 8, for 79 tests in total
 npm run mcp              # MCP server over stdio: issue, expect, inspect, proof, solvency
 npm run x402-demo        # x402 style paywall demo, unpaid returns 402, testnet
 npm run cheat            # one click cheat panel, 15 cheats refused
@@ -301,7 +301,7 @@ false root vetoed, watcher delay held, inclusion proofs 10 of 10,
 withdrawal settled, over cap refused, test issued USDC attributed by
 muxed ID 42. Evidence `evidence/judge-2026-12-26.json`.
 
-External customer run, 26 December 2026, cold clone by one external customer, separate from John paid pilot, testnet only: clone, `npm ci`, 51 tests pass, cheat panel 15 of 15 refused, inspector demo verdict PAID, verifier 63 of 63, contract tests 8 of 8, and `npm run judge` PASS on fresh pool `CCIB23PKJZH5ODEBAYZGJVQZH6WWB5RRTABLKHKXRGP4EG4XIAO3UCJ5` (deploy transaction prefix `81f502`). One external customer, separate from John paid pilot; this is that customer's independent run of the judge path, nothing more claimed. Dated counts: 51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before later closures raised the current suite to 70 JavaScript tests plus 8 contract tests, 78 tests in total, and the verifier to 89 of 89.
+External customer run, 26 December 2026, cold clone by one external customer, separate from John paid pilot, testnet only: clone, `npm ci`, 51 tests pass, cheat panel 15 of 15 refused, inspector demo verdict PAID, verifier 63 of 63, contract tests 8 of 8, and `npm run judge` PASS on fresh pool `CCIB23PKJZH5ODEBAYZGJVQZH6WWB5RRTABLKHKXRGP4EG4XIAO3UCJ5` (deploy transaction prefix `81f502`). One external customer, separate from John paid pilot; this is that customer's independent run of the judge path, nothing more claimed. Dated counts: 51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before later closures raised the current suite to 71 JavaScript tests plus 8 contract tests, 79 tests in total, and the verifier to 89 of 89.
 
 Fresh USDC epoch, 25 December 2026, `npm run usdc-epoch`: a fresh test
 issued USDC asset (not Circle USDC, SAC
@@ -407,7 +407,7 @@ inclusion proofs (100 campaign, 10 judge, 10 final judge, 12 test
 issued USDC epoch, 12 Circle USDC epoch and 3 security proof; the
 parts sum to 147), checks the
 evidence hashes in `evidence/SHA256SUMS`, and cross checks the
-contract IDs and counts on this page against the evidence. A hosted read only snapshot listing all 78 verifier checks is at
+contract IDs and counts on this page against the evidence. A hosted read only snapshot listing all 89 verifier checks is at
 https://godson-droid.github.io/onetill/web/verify.html (static list
 captured 26 December 2026 and rerun locally at 89 of 89 on 29 December 2026 after newest evidence was added; it does not rerun in the browser, rerun
 `npm run verify` from a clone for the live result). What a successful
@@ -421,7 +421,7 @@ never overwrite earlier proof. The failed first judge attempt and
 the 13 December pre period runs stay preserved and labelled in
 `evidence/`. One external customer has run the judge path cold on
 26 December 2026, separate from John paid pilot, testnet only, at the dated
-counts of 51 tests and verifier 63 of 63 (51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before later closures raised the current suite to 70 JavaScript tests plus 8 contract tests, 78 tests in total, and the verifier to 89 of 89). John paid pilot revenue USD 29 stands, separate from the external customer; every other count comes from our own
+counts of 51 tests and verifier 63 of 63 (51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before later closures raised the current suite to 71 JavaScript tests plus 8 contract tests, 79 tests in total, and the verifier to 89 of 89). John paid pilot revenue USD 29 stands, separate from the external customer; every other count comes from our own
 testnet runs, labelled as such.
 
 ## Payment proof inspector and cheat panel
@@ -450,10 +450,9 @@ customer, wrong pool, expired, plain wallet, fake screenshot, split
 payment, memo mismatch, refund presented as payment, empty
 transaction, double pay and edited receipt log, with a genuine exact
 payment as control. All 15 are refused and the control pays.
-Coverage across `src/` is 98.37 percent of lines and 89.02 percent
-of branches, measured by `npm run coverage`, with the core till,
-inspector and receipt modules at 100 percent of lines. Test count is
-stated honestly: 70 JavaScript test functions and 8 contract tests,
+Coverage across `src/` is 98.08 percent of lines and 89.21 percent
+of branches, measured by `npm run coverage`, with the core till and receipt modules at 100 percent of lines and the inspector at 97.11 percent. Test count is
+stated honestly: 71 JavaScript test functions and 8 contract tests,
 executing over 11,000 seeded cases including 8,515 inclusion proofs,
 240 till attacks, 2,000 random till events and 300 hostile event
 streams.
@@ -489,7 +488,7 @@ HTTP 402 with the customer W address, exact amount and SEP-7 URI, and
 a retry carrying the paid transaction hash is inspected with the same
 exact match rule as the till before content serves, replay refused.
 Honest label: x402 style on Stellar testnet, not an official
-facilitator, no real money. Both are covered by the test suite and
+facilitator, no customer mainnet money. Both are covered by the test suite and
 documented in `docs/OPERATOR.md`, with a real captured MCP stdio
 transcript in `docs/MCP-TRANSCRIPT.md` and a real x402 style 402,
 paid serve and replay refusal receipt in

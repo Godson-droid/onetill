@@ -2,7 +2,7 @@
 
 Real captured receipt from `npm run x402-demo` on 26 December 2026.
 Honest label: x402 style on Stellar testnet, not an official
-facilitator, no real money. The endpoint serves `/paid` on
+facilitator, no customer mainnet money. The endpoint serves `/paid` on
 localhost:8402 for customer 7, exact amount 2500000 stroops
 (0.2500000 XLM) to the campaign pool W address. The paid retry
 carries the real 26 December 2026 live exact payment transaction

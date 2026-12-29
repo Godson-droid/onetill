@@ -15,7 +15,7 @@ mainnet deployment. John guardian signer demo PASS 29 December 2026 is recorded 
 
 Parties: Godson Chinedu, operator of OneTill, and John, Bright
 Counter Stores. Trial period 5 to 30 January 2027 at the Bright
-Counter Stores counter. Testnet only during the trial, no real money,
+Counter Stores counter. Testnet only during the trial, no customer mainnet money,
 no customer balances held.
 
 Scope: staff present a OneTill invoice with a customer deposit
@@ -40,7 +40,7 @@ deposits capped at 20 cents per deposit, then USD 29 for the first
 paid month after the waiver. Payment was scheduled only if these terms are
 signed and the trial meets the success measures; John paid USD 29 early on 29 December 2026, before the trial and waiver period, recorded as first month paid early. Either side may end
 the trial at any time with notice to the other. No exclusivity, no
-minimum volume, no real money handling until the audit and mainnet
+minimum volume, no customer mainnet money handling until the audit and mainnet
 gates below close and separate written terms cover custody,
 withdrawals, refunds and regulatory responsibility.
 
@@ -63,7 +63,7 @@ signer keys were ours in that earlier proof, so the independence claim was open 
 
 Will you hold one guardian signer key, outside our control, and veto
 any proposed root you cannot recompute from public deposit events
-during the watcher delay? Testnet first, no real money, no custody of
+during the watcher delay? Testnet first, no customer mainnet money, no custody of
 customer funds, veto only, you cannot move funds alone. We will
 publish the guardian address, the recomputation steps, and every veto
 with transaction hashes. If you agree, we record your name or
@@ -74,8 +74,8 @@ Status: John held one guardian signer in the 29 December 2026 demo below. Exact 
 
 ## Audit and mainnet plan, gates in order
 
-None of this is claimed done. No mainnet deployment and no real money
-until every gate closes in order.
+None of this is claimed done. No mainnet deployment and no customer
+mainnet money until every gate closes in order. The USD 29 pilot fee was paid off chain.
 
 1. Independent watchers recompute every proposed root during the
    watcher delay, from public deposit events, and publish their

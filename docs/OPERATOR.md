@@ -161,7 +161,7 @@ a SEP-7 URI. Pay on testnet, retry with `X-Payment: <txHash>`, and
 the endpoint reads the transfer event from public Soroban RPC and
 inspects it with the till exact match rule; only PAID serves, and a
 spent transaction hash replayed is refused. Honest label: x402 style,
-not an official facilitator, testnet only, no real money. A real
+not an official facilitator, testnet only, no customer mainnet money. A real
 captured receipt, unpaid 402, paid serve on the 26 December 2026 live
 exact transaction, then replay refused, is in
 `docs/X402-STYLE-RECEIPT.md`.

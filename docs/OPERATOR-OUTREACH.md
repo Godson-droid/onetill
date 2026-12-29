@@ -13,7 +13,7 @@ the books can be recomputed against a public liability root.
 
 Can I show you at your counter for 30 minutes? I will run a fake
 screenshot first, it stays NOT PAID, then a live testnet payment flips
-PAID. Testnet only, no real money, no commitment. If useful, pricing
+PAID. Testnet only, no customer mainnet money, no commitment in this original outreach draft. If useful, pricing
 to test is USD 29 monthly plus 0.25 percent capped at 20 cents per
 deposit, first 90 days platform fee waived for early operators.
 
