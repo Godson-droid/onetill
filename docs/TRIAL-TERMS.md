@@ -7,7 +7,7 @@ revenue yet. Signed copy:
 [OneTill_John_Counter_Trial_Terms_Signed_and_Dated_29_Dec_2026.pdf](OneTill_John_Counter_Trial_Terms_Signed_and_Dated_29_Dec_2026.pdf),
 SHA256 e58b31ba24f596baaff1f88d748095c960f6d2ed91da86e48f1cea040fba65b9. The signed copy supersedes the draft status wording
 inside its body. Nothing here is a paid pilot, an audit, an
-independent guardian, or a mainnet deployment.
+mainnet deployment. John guardian signer demo PASS 29 December 2026 is recorded below; a full independent guardian organisation is not claimed.
 
 ## Written trial terms, signed 29 December 2026
 
@@ -30,8 +30,7 @@ against the recomputable subledger and liability root; staff use it
 without help by the end of the trial. Each day records payments
 presented, fake or short claims blocked, time to PAID, reconciliation
 result, staff questions, and which stablecoins and wallets customers
-actually asked to use, including USDT demand if any. That demand
-record is evidence to collect during the trial, not a claim made now.
+actually asked to use, including USDT demand if any. John answered 29 December 2026 that customers ask both, roughly USDT 7 of 10 and USDC 3 of 10, operator reported demand. The daily trial record will measure it.
 
 Pricing if the trial succeeds: platform fee waived for the first 90
 days for early operators, volume fee 0.25 percent of credited
@@ -49,7 +48,7 @@ Godson Chinedu, OneTill operator: signed  Date: 29 December 2026
 
 John, Bright Counter Stores: signed  Date: 29 December 2026
 
-## Guardian ask, draft for Godson to send himself
+## Guardian ask and John signer result 29 December 2026
 
 Hello [name], OneTill pools merchant deposits in one Soroban
 contract with a muxed deposit address per customer and a liability
@@ -58,7 +57,7 @@ delay runs, and a guardian account can veto a false root before it
 activates. The guardian is a 2 of 3 multisig. The mechanism is
 proven on testnet, including a false root veto that needed two
 guardian signers while one signer and the operator alone failed. All
-signer keys are currently ours, so the independence claim is open.
+signer keys were ours in that earlier proof, so the independence claim was open then.
 
 Will you hold one guardian signer key, outside our control, and veto
 any proposed root you cannot recompute from public deposit events
@@ -69,9 +68,7 @@ with transaction hashes. If you agree, we record your name or
 organisation, the date, and the signer address, and only then claim
 an independent guardian signer.
 
-Status: draft ask prepared 29 December 2026. No guardian has been
-asked through this document, none has agreed, and no independent
-guardian is claimed.
+Status: John held one guardian signer in the 29 December 2026 demo below. Exact independence: John signer identified separate from the operator; second signer in the successful veto and remaining signer holders not identified in the report, so a full independent guardian organisation is not claimed. John guardian signer demo PASS 29 December 2026 on Stellar testnet: John, Bright Counter Stores, held one guardian signer `GAVDTQS55QQWPWBZZGAXFXVS3YPORS6RJSCBIL2ESWHQDSNWPROPQA4Y`, separate from operator `GD7ZWWDUIK3OMZBWW7TXNUSWLC6DEIXHUEEORJSSND3XAGMHJFN6F5H3`, on guardian account `GCN7FDKAYZJEIE2AMOSLJURZ3LEWPOTKSPHOJLAXL3VEVDLRVOCVL5XH` set 2 of 3, every threshold 2, each signer weight 1, set tx `ff174d028c0dd7327a1972bd4a69e0c1d23c1427ff17389880703de09a2be501` ledger 6505056. Fresh pool `CD47R5CAD6U7VADRO4LVI7SKTEQFQB252Y23FEKGG6HK5AVSIQXD2OLF`, deploy tx `b14f47dd21397d0102f2b7bd44c67d9ae1aa2438dbcc0678cae499f622fafd34` ledger 6505058, init tx `5598952341375eb38e839aa70bed36dd49aafda952fed3f373fc12c8dbf242dd` ledger 6505059, watcher delay 3 ledgers. False root proposed tx `71458d6cb3d9e9238d7fdb27374dce8371f285b7143a71e089430fabae310bdc` ledger 6505060. Veto by operator alone FAILED tx `a30374e7cf222d56b6579b406dcd05374c8569a5bc9ca3588fba184d2b560165` ledger 6505061. Veto by John signer alone FAILED tx `210050cf148959ab6edd315976f030e18c7665338d88791eb9d3bd8cae1c033a` ledger 6505062. Veto by John signer plus a second guardian signer SUCCESS tx `d9cd4b1a5ae1ae8e59b533e7a67dfd650f6555aad696f69f7eb676f41a5649d6` ledger 6505063, pending root killed, activation after veto refused with no pending root. Exact independence: John signer is identified separate from the operator; the second signer in the successful veto and the remaining signer holders are not identified in the report, so a full independent guardian organisation is not claimed. Evidence `evidence/john-guardian-2026-12-29.json`. Stablecoin demand, John answer 29 December 2026: customers ask both, roughly USDT 7 of 10 and USDC 3 of 10, operator reported demand, daily trial record to measure it.
 
 ## Audit and mainnet plan, gates in order
 
@@ -82,7 +79,7 @@ until every gate closes in order.
    watcher delay, from public deposit events, and publish their
    result before activation.
 2. Independent guardian signers outside operator control hold the
-   2 of 3 veto, per the ask above, with signer addresses published.
+   2 of 3 veto, with signer addresses published. John holds one identified signer separate from the operator; remaining holders still to identify as independent.
 3. Managed custody for the operator key, withdrawal limits, contract
    pause and operator rotation, which the current contract does not
    have.

@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-29",
+  "result": "PASS",
+  "network": "Stellar testnet",
+  "operator": "GD7ZWWDUIK3OMZBWW7TXNUSWLC6DEIXHUEEORJSSND3XAGMHJFN6F5H3",
+  "guardian_account": "GCN7FDKAYZJEIE2AMOSLJURZ3LEWPOTKSPHOJLAXL3VEVDLRVOCVL5XH",
+  "john_signer_public_key": "GAVDTQS55QQWPWBZZGAXFXVS3YPORS6RJSCBIL2ESWHQDSNWPROPQA4Y",
+  "guardian_signers_on_chain": [
+    {
+      "key": "GAVDTQS55QQWPWBZZGAXFXVS3YPORS6RJSCBIL2ESWHQDSNWPROPQA4Y",
+      "weight": 1,
+      "holder": "John, Bright Counter Stores, as reported"
+    },
+    {
+      "key": "GCN7FDKAYZJEIE2AMOSLJURZ3LEWPOTKSPHOJLAXL3VEVDLRVOCVL5XH",
+      "weight": 1,
+      "holder": "not identified in report"
+    },
+    {
+      "key": "GD6NUUN2DJ4YRCE42YJ4UZZPL7UZKCHJNLPNI7TPEB23ZXFF2O5ZGWSP",
+      "weight": 1,
+      "holder": "not identified in report"
+    }
+  ],
+  "thresholds": {
+    "low": 2,
+    "medium": 2,
+    "high": 2
+  },
+  "pool": "CD47R5CAD6U7VADRO4LVI7SKTEQFQB252Y23FEKGG6HK5AVSIQXD2OLF",
+  "watcher_delay_ledgers": 3,
+  "transactions": [
+    {
+      "label": "guardian set 2 of 3",
+      "hash": "ff174d028c0dd7327a1972bd4a69e0c1d23c1427ff17389880703de09a2be501",
+      "ledger": 6505056,
+      "successful": true
+    },
+    {
+      "label": "pool deploy",
+      "hash": "b14f47dd21397d0102f2b7bd44c67d9ae1aa2438dbcc0678cae499f622fafd34",
+      "ledger": 6505058,
+      "successful": true
+    },
+    {
+      "label": "pool init naming multisig guardian",
+      "hash": "5598952341375eb38e839aa70bed36dd49aafda952fed3f373fc12c8dbf242dd",
+      "ledger": 6505059,
+      "successful": true
+    },
+    {
+      "label": "false root proposed",
+      "hash": "71458d6cb3d9e9238d7fdb27374dce8371f285b7143a71e089430fabae310bdc",
+      "ledger": 6505060,
+      "successful": true
+    },
+    {
+      "label": "veto operator alone",
+      "hash": "a30374e7cf222d56b6579b406dcd05374c8569a5bc9ca3588fba184d2b560165",
+      "ledger": 6505061,
+      "successful": false
+    },
+    {
+      "label": "veto John signer alone",
+      "hash": "210050cf148959ab6edd315976f030e18c7665338d88791eb9d3bd8cae1c033a",
+      "ledger": 6505062,
+      "successful": false
+    },
+    {
+      "label": "veto John signer plus second guardian signer",
+      "hash": "d9cd4b1a5ae1ae8e59b533e7a67dfd650f6555aad696f69f7eb676f41a5649d6",
+      "ledger": 6505063,
+      "successful": true
+    }
+  ],
+  "activation_after_veto": "refused, no pending root, as reported",
+  "independence_exact": "John signer identified separate from operator. Second signer in successful veto and remaining signer holders not identified in report, so full independent guardian organisation not claimed.",
+  "stablecoin_demand_john_answer": "customers ask both, roughly USDT 7 of 10 and USDC 3 of 10, operator reported, trial daily record to measure",
+  "verified": "Horizon testnet transaction success flags, ledgers, guardian thresholds and signers read back 29 December 2026"
+}
