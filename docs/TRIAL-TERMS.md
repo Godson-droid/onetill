@@ -8,7 +8,7 @@ Counter Stores, signed and dated the counter trial terms on
 revenue USD 29. Signed copy:
 [OneTill_John_Counter_Trial_Terms_Signed_and_Dated_29_Dec_2026.pdf](OneTill_John_Counter_Trial_Terms_Signed_and_Dated_29_Dec_2026.pdf),
 SHA256 e58b31ba24f596baaff1f88d748095c960f6d2ed91da86e48f1cea040fba65b9. The signed copy supersedes the draft status wording
-inside its body. Paid pilot revenue USD 29 is recorded below; nothing here is an audit, an
+inside its body. Paid pilot revenue USD 29 is recorded below; nothing here is an external audit or a
 mainnet deployment. John guardian signer demo PASS 29 December 2026 is recorded below; a full independent guardian organisation is not claimed.
 
 ## Written trial terms, signed 29 December 2026
