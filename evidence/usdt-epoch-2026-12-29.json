@@ -1,0 +1,179 @@
+{
+  "date": "2026-12-29T18:43:05.894Z",
+  "network": "testnet",
+  "asset": "USDT",
+  "note": "test issued USDT, not Tether USDT, no Tether backing or redemption. Fresh issuer, fresh SAC, fresh pool, ephemeral keys.",
+  "watcherDelayLedgers": 12,
+  "operator": "GCRNT4QDKSRYNN2EMEPGLRG2W3DHEWVQFB3ZRD3UNROXP26ZZJDXFH6S",
+  "guardian": "GCFNX5ABZVIAQCIQQPNA5KTXGGK5KXBVSP4PSZVH6K2IMH73GYXH7GQR",
+  "issuer": "GBIC7G5CO3ZCXWXJ6YYDFMKXPNHMYJFPG4AKUAHXH3XOKOZQP7V4CLXN",
+  "payer": "GCT2KKZZ5L2CX4UHWEFPW62E3D4VKLALO2MJQDE6IJ7X3APAW7BZGEOQ",
+  "usdtSac": "CBZT6NFAN7WKYMJUX7HKXYKTV5LQY3OMFTMQXBRC5M2BNGYM4PJ233U3",
+  "usdtSacDeployTx": "91251090488d2ef78f4a4237c265b67430ddf2d6b0c8097ad606c70655999558",
+  "issuanceTx": "c726c883fa8e6249a1fe0766eb91576002956f582624d6234a08aa09cef292f2",
+  "poolContract": "CDS5RATBYX3MBMZEBNFMPWTX6SKP7PFIFPKZEKRKMRHDE5K2QJE3P5LU",
+  "deployTx": "a63466b1679949fe2030ccf0cd79b1dff9cd52e2ddd2fe46aba63072c8b07ef5",
+  "initTx": "4126a3ab766f5d2017fa7a228f9e2b82a9cb1fb228877f34828086ffbef28294",
+  "depositSchedule": [
+    {
+      "customer": 1,
+      "amountStroops": "5137000",
+      "txHash": "7f700311652c8f67c93493dd389d4c5a6c54a6de898de696de3b980114715b58"
+    },
+    {
+      "customer": 1,
+      "amountStroops": "5228000",
+      "txHash": "628462c04dcb25d0aaa6d866bab0c8665ff38ee9595d3240c2cf035b7336a489"
+    },
+    {
+      "customer": 2,
+      "amountStroops": "5274000",
+      "txHash": "6cb118f0913341d1c8a5ffecd33388d7be7b0587d019e8ff62dfa48b30c51597"
+    },
+    {
+      "customer": 2,
+      "amountStroops": "5365000",
+      "txHash": "646e70d70fd900adda624a9930de82c8b52bfaf17ba966944a6922baf6bbaff1"
+    },
+    {
+      "customer": 3,
+      "amountStroops": "5411000",
+      "txHash": "aabd75b5da3b00be0d2ca7cb106cfb5e45da334249bc80b491368f6a231a354a"
+    },
+    {
+      "customer": 3,
+      "amountStroops": "5502000",
+      "txHash": "d9a9fa5c5311b89e38cf9a84bcdd138dbddc6661453dba3140331070c743158a"
+    },
+    {
+      "customer": 4,
+      "amountStroops": "5548000",
+      "txHash": "4dea045aaeb8dc0bfdc9272ce84fa6ec40e6b2b3a30a7d7d9e0e3941a8880370"
+    },
+    {
+      "customer": 4,
+      "amountStroops": "5639000",
+      "txHash": "bb7726596ae7550692d9ff3fe9de72099c5b1aceeb18f8c607ddd819022545ac"
+    },
+    {
+      "customer": 5,
+      "amountStroops": "5685000",
+      "txHash": "b1d4f9b7f7ddae2340b24748f8b7a035de2b34ca87ff799733124d8954389b5f"
+    },
+    {
+      "customer": 5,
+      "amountStroops": "5776000",
+      "txHash": "66d330d01d97e8a3be01c204031c379dd272df529bfeed7161d746971ccb4798"
+    },
+    {
+      "customer": 6,
+      "amountStroops": "5822000",
+      "txHash": "d74ba7a25efcc0d1faf5954ccdbf1e4f3f66724b0138f084750ae1e0c374ea4b"
+    },
+    {
+      "customer": 6,
+      "amountStroops": "5913000",
+      "txHash": "0fa9d6680c26c860e5d1b33534bd0ad0d8d7bf2c4ffec9b1743a6a3f3fceefb8"
+    },
+    {
+      "customer": 7,
+      "amountStroops": "5959000",
+      "txHash": "bb5fee9ddb1276a3729c2658e5de0ff2253646480f5df7b694d72ef7ccf9d476"
+    },
+    {
+      "customer": 8,
+      "amountStroops": "6096000",
+      "txHash": "392bc329fa73f297845541da2fad3298e4537125d3c4f53333c34a4c5e813c1f"
+    },
+    {
+      "customer": 9,
+      "amountStroops": "6233000",
+      "txHash": "7f549077719c28917a47b11790a977cdefdb239597d94b85f2d771c7db5628c0"
+    },
+    {
+      "customer": 10,
+      "amountStroops": "6370000",
+      "txHash": "6d908e9625be6e27772b6a3f32b0a3cde58fb6b694b60c67125f42e7509063c0"
+    },
+    {
+      "customer": 11,
+      "amountStroops": "6507000",
+      "txHash": "2e3710675b9f3ca060a524932ed7307bda31d6150b4ec53907c709d47bd92704"
+    },
+    {
+      "customer": 12,
+      "amountStroops": "6644000",
+      "txHash": "d6a15a01b37ec9d43dae6e23ff2d59afd124306c388ddeb14a3f0dd62c7cbb73"
+    }
+  ],
+  "depositTxs": [
+    "7f700311652c8f67c93493dd389d4c5a6c54a6de898de696de3b980114715b58",
+    "628462c04dcb25d0aaa6d866bab0c8665ff38ee9595d3240c2cf035b7336a489",
+    "6cb118f0913341d1c8a5ffecd33388d7be7b0587d019e8ff62dfa48b30c51597",
+    "646e70d70fd900adda624a9930de82c8b52bfaf17ba966944a6922baf6bbaff1",
+    "aabd75b5da3b00be0d2ca7cb106cfb5e45da334249bc80b491368f6a231a354a",
+    "d9a9fa5c5311b89e38cf9a84bcdd138dbddc6661453dba3140331070c743158a",
+    "4dea045aaeb8dc0bfdc9272ce84fa6ec40e6b2b3a30a7d7d9e0e3941a8880370",
+    "bb7726596ae7550692d9ff3fe9de72099c5b1aceeb18f8c607ddd819022545ac",
+    "b1d4f9b7f7ddae2340b24748f8b7a035de2b34ca87ff799733124d8954389b5f",
+    "66d330d01d97e8a3be01c204031c379dd272df529bfeed7161d746971ccb4798",
+    "d74ba7a25efcc0d1faf5954ccdbf1e4f3f66724b0138f084750ae1e0c374ea4b",
+    "0fa9d6680c26c860e5d1b33534bd0ad0d8d7bf2c4ffec9b1743a6a3f3fceefb8",
+    "bb5fee9ddb1276a3729c2658e5de0ff2253646480f5df7b694d72ef7ccf9d476",
+    "392bc329fa73f297845541da2fad3298e4537125d3c4f53333c34a4c5e813c1f",
+    "7f549077719c28917a47b11790a977cdefdb239597d94b85f2d771c7db5628c0",
+    "6d908e9625be6e27772b6a3f32b0a3cde58fb6b694b60c67125f42e7509063c0",
+    "2e3710675b9f3ca060a524932ed7307bda31d6150b4ec53907c709d47bd92704",
+    "d6a15a01b37ec9d43dae6e23ff2d59afd124306c388ddeb14a3f0dd62c7cbb73"
+  ],
+  "wrongAssetTx": "8dcbf757a9b7d86eac29a21175bfae1da6cfe848dd41ecb365196ad2ced3f7da",
+  "creditedReport": {
+    "credited": 18,
+    "duplicates": 0,
+    "unallocated": 0,
+    "unknownId": 0,
+    "wrongPool": 0,
+    "wrongAsset": 1,
+    "wrongTokenContract": 0,
+    "invalid": 0,
+    "debited": 0,
+    "debitInvalid": 0,
+    "debitDuplicates": 0,
+    "debitExcess": 0,
+    "poolOutflow": 0,
+    "grossCreditedStroops": "104109000",
+    "netCreditedStroops": "104109000"
+  },
+  "creditedTotal": "104109000",
+  "expectedTotal": "104109000",
+  "credits": {
+    "1": "10365000",
+    "2": "10639000",
+    "3": "10913000",
+    "4": "11187000",
+    "5": "11461000",
+    "6": "11735000",
+    "7": "5959000",
+    "8": "6096000",
+    "9": "6233000",
+    "10": "6370000",
+    "11": "6507000",
+    "12": "6644000"
+  },
+  "replayDuplicatesRefused": 18,
+  "customers": 12,
+  "totalLiabilities": "104109000",
+  "rootHash": "fda1479bac438e715893bb58812787e1c54bc8d388915365741ab22d086d6b8d",
+  "anchorTx": "0090269379dc86099e0020bbada9e66edf6df683555f800f17925784cb7a6a01",
+  "snapshotLedger": 6509251,
+  "activatesAtLedger": 6509264,
+  "activateTx": "0f96611e2e208a1ad728cb7ba64eed86da35897c32c81693c8c714637f3ea253",
+  "inclusionProofsVerified": 12,
+  "pooledBalance": "104109000",
+  "solvent": true,
+  "allowlistTx": "b75f1d44c59c9fb620a5736022529bcd20db6bbb58256a2e14a97241cab0ffc0",
+  "withdrawalTx": "a6621a86edc07c36722064d9de574e211472325097de3cc4c795aa83678d9292",
+  "withdrawalAmount": "1000000",
+  "pooledBalanceAfterWithdrawal": "103109000",
+  "result": "PASS"
+}

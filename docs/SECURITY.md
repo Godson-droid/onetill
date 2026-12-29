@@ -206,7 +206,7 @@ without a fresh live run would trade a warning for an unproven
 change, so it stays until the next deployment.
 
 One external customer has run the judge path cold on 26 December 2026
-(at the dated counts of 51 tests and verifier 63 of 63; 51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before later closures raised the current suite to 1151 JavaScript tests plus 18 contract tests, 1169 tests in total, and the verifier to 100 of 100),
+(at the dated counts of 51 tests and verifier 63 of 63; 51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before later closures raised the current suite to 1151 JavaScript tests plus 18 contract tests, 1169 tests in total, and the verifier to 101 of 101),
 testnet only. John paid pilot revenue USD 29 is recorded below; the external customer is separate from John. Every other count in the proof comes from our own testnet
 runs, labelled as such.
 

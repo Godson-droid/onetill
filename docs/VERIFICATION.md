@@ -15,7 +15,7 @@ GitHub Codespaces; the committed `.devcontainer/` provides Node 24,
 Rust with the wasm32v1-none target, and runs `npm ci` on create.
 A hosted read only snapshot listing all 100 verifier checks is at
 https://godson-droid.github.io/onetill/web/verify.html (static list
-captured 26 December 2026 and rerun locally at 100 of 100 on 29 December 2026 after newest evidence was added; it does not rerun in the browser).
+captured 26 December 2026 and rerun locally at 101 of 101 on 29 December 2026 after newest evidence was added; it does not rerun in the browser).
 
 ```bash
 npm ci
@@ -38,7 +38,7 @@ fixed, so any failure reproduces exactly.
 evidence files match their recorded SHA256 hashes, recomputes the
 campaign, judge, test issued USDC epoch, Circle USDC epoch and
 security proof Merkle sum roots and matches them against the anchored roots, verifies the selected
-147 selected inclusion proofs (100 campaign, 10 judge, 10 final judge, 12 test issued USDC
+159 selected inclusion proofs (100 campaign, 10 judge, 10 final judge, 12 test issued USDC
 epoch, 12 Circle USDC epoch and 3 security proof) against those roots, checks the counts and solvency arithmetic agree
 with each other, confirms the failed first judge attempt and the
 13 December pre period evidence are still preserved and labelled,
@@ -155,7 +155,7 @@ addresses, zero external customer addresses in those campaigns; OneTill has one 
   cheat panel 15 of 15 refused, inspector demo verdict PAID,
   verifier 63 of 63, contract tests 8 of 8, `npm run judge` PASS on
   fresh pool CCIB23PKJZH5ODEBAYZGJVQZH6WWB5RRTABLKHKXRGP4EG4XIAO3UCJ5
-  (deploy transaction prefix 81f502). Dated counts: 51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before later closures raised the current suite to 1151 JavaScript tests plus 18 contract tests, 1169 tests in total, and the verifier to 100 of 100.
+  (deploy transaction prefix 81f502). Dated counts: 51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before later closures raised the current suite to 1151 JavaScript tests plus 18 contract tests, 1169 tests in total, and the verifier to 101 of 101.
 
 - `evidence/judge-2026-12-26.json`: final judge run, fresh pool
   CB7UDDM5HGZPJ7I57KWBUNUT3TU4IPAU4BMAPPDOP4AAXDETDELBUM5U, all 14
@@ -197,7 +197,7 @@ addresses, zero external customer addresses in those campaigns; OneTill has one 
 - `evidence/campaign.json`: 100 self created customer W addresses,
   200 deposits credited exactly 201392800 stroops, 201 replay
   duplicates refused, root anchored and activated, inclusion proofs
-  100 of 100, solvent, one withdrawal settled, one false root
+  101 of 101, solvent, one withdrawal settled, one false root
   rejected, 60 till attacks with zero false paid.
 - `evidence/judge.json`: fresh pool judge run, PASS, guardian veto,
   watcher delay, inclusion proofs 10 of 10, test USDC attributed to

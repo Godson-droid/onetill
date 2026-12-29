@@ -16,6 +16,7 @@
     "usdc-epoch": "NODE_USE_ENV_PROXY=1 node scripts/usdc-epoch.mjs",
     "live-check": "node scripts/live-check.mjs",
     "circle-usdc-epoch": "NODE_USE_ENV_PROXY=1 node scripts/circle-usdc-epoch.mjs",
+    "usdt-epoch": "NODE_USE_ENV_PROXY=1 node scripts/usdt-epoch.mjs",
     "mcp": "node scripts/mcp-server.mjs",
     "x402-demo": "NODE_USE_ENV_PROXY=1 node scripts/x402-demo.mjs",
     "security-proof": "NODE_USE_ENV_PROXY=1 node scripts/security-proof.mjs",
