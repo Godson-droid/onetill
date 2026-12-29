@@ -13,7 +13,7 @@ committed lockfile. Use `npm install` only when changing dependencies.
 No local setup: open https://codespaces.new/Godson-droid/onetill in
 GitHub Codespaces; the committed `.devcontainer/` provides Node 24,
 Rust with the wasm32v1-none target, and runs `npm ci` on create.
-A hosted read only snapshot listing all 89 verifier checks is at
+A hosted read only snapshot listing all 91 verifier checks is at
 https://godson-droid.github.io/onetill/web/verify.html (static list
 captured 26 December 2026 and rerun locally at 91 of 91 on 29 December 2026 after newest evidence was added; it does not rerun in the browser).
 
@@ -23,7 +23,7 @@ npm test        # unit, adversarial and property tests
 npm run verify  # independent evidence verifier, offline
 ```
 
-`npm test` runs 71 JavaScript tests. The contract suite adds 8 tests,
+`npm test` runs 71 JavaScript tests. The contract suite adds 15 tests, for 86 tests in total,
 for 86 tests in total. Beyond the original 10, the suite added
 25 December 2026 covers the payment inspector, hash chained receipts,
 the operator SDK, signed credit webhooks, SEP-7 payment URIs, malformed events, wrong asset and wrong pool
@@ -35,7 +35,7 @@ against a naive model under 300 shuffled hostile event streams, and
 2,000 random till events that pay only on an exact match. Seeds are
 fixed, so any failure reproduces exactly.
 
-`npm run verify` runs 89 checks with no network. It confirms the
+`npm run verify` runs 91 checks with no network. It confirms the
 evidence files match their recorded SHA256 hashes, recomputes the
 campaign, judge, test issued USDC epoch, Circle USDC epoch and
 security proof Merkle sum roots and matches them against the anchored roots, verifies the selected
@@ -136,7 +136,8 @@ addresses, zero external customer addresses in those campaigns; OneTill has one 
 
 29 December 2026:
 
-- `evidence/judge-2026-12-29.json`: fresh judge PASS, pool CBODTFJFCDTNKETC4DUQ5DEA55TGVXUIPB7RIW3JQJ3JMZPZOCRGKNB4, inclusion proofs 10 of 10.
+- `evidence/judge-2026-12-29-152646.json`: hardened fresh judge PASS, pool CAEA3S2J7DMSUOLPIU5SWUISZU6YX767DO4LP62FTQMGPRH5Y7P5TUEU, watcher delay 12 ledgers, inclusion proofs 10 of 10.
+- `evidence/judge-2026-12-29.json`: earlier judge PASS, pool CBODTFJFCDTNKETC4DUQ5DEA55TGVXUIPB7RIW3JQJ3JMZPZOCRGKNB4, inclusion proofs 10 of 10.
 - `evidence/john-guardian-2026-12-29.json`: John one identified guardian signer separate from operator, operator alone and John alone veto FAIL, John plus second signer SUCCESS, remaining holders unidentified.
 - `evidence/john-live-pilot-2026-12-29.json`: fake NOT PAID, short QUARANTINED, exact PAID in 11.4 seconds, credited plus quarantined equals received.
 - `evidence/john-paid-pilot-2026-12-29.json`: John paid USD 29 early, revenue USD 29, off chain bank transfer, product testnet.

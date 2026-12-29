@@ -357,6 +357,9 @@ $('evidenceStrip').innerHTML = cells.map(([big, small]) =>
   '<div class="evCell"><strong>' + big + '</strong><span>' + small + '</span></div>').join('');
 
 const links = [
+  ['29 Dec hardened judge pool', 'CAEA3S2J7DMSUOLPIU5SWUISZU6YX767DO4LP62FTQMGPRH5Y7P5TUEU', 'contract'],
+  ['29 Dec earlier judge pool', 'CBODTFJFCDTNKETC4DUQ5DEA55TGVXUIPB7RIW3JQJ3JMZPZOCRGKNB4', 'contract'],
+  ['29 Dec John Samuel guardian pool', 'CD47R5CAD6U7VADRO4LVI7SKTEQFQB252Y23FEKGG6HK5AVSIQXD2OLF', 'contract'],
   ['26 Dec security multisig pool', 'CDEJ7CE7V24FF6OKUXW5R5PNUS2UR3W6VD4KXOGEJR4QUGPXVOHM4SCW', 'contract'],
   ['26 Dec quarantine refund tx REFUNDED', 'c93180fc27e224c70f1eafb790bf7723f9e472133fc87322584ab6e5eb5d9eed'],
   ['26 Dec external customer run pool', 'CCIB23PKJZH5ODEBAYZGJVQZH6WWB5RRTABLKHKXRGP4EG4XIAO3UCJ5', 'contract'],

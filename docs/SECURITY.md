@@ -1,7 +1,7 @@
 # OneTill security model
 
 
-Canonical status 29 December 2026: one external customer ran the judge path cold on 26 December 2026, separate from John. John, Bright Counter Stores, is the operator counter demo, guardian signer and paid pilot operator. Terms signed 29 December 2026 for trial 5 to 30 January 2027. The signed pricing schedule said USD 29 for the first paid month after a 90 day waiver if the trial succeeded; John paid USD 29 early on 29 December 2026, before the trial and waiver period, recorded as first month paid early. Revenue USD 29, paid pilot. Product Stellar testnet only; payment off chain bank transfer, not mainnet. Counterparty identity recorded 29 December 2026: John Samuel, male, of Bright Counter Stores, Harcourt, Iowa. The public receipt remains redacted, so payer, payee and purpose are still not independently verifiable from the repository alone.
+Canonical status 29 December 2026: one external customer ran the judge path cold on 26 December 2026, separate from John Samuel. John Samuel, male, of Bright Counter Stores, Harcourt, Iowa, is the operator counter demo, guardian signer and paid pilot operator. Terms signed 29 December 2026 for trial 5 to 30 January 2027. The signed pricing schedule said USD 29 for the first paid month after a 90 day waiver if the trial succeeded; John paid USD 29 early on 29 December 2026, before the trial and waiver period, recorded as first month paid early. Revenue USD 29, paid pilot. Product Stellar testnet only; payment off chain bank transfer, not mainnet. Counterparty identity recorded 29 December 2026: John Samuel, male, of Bright Counter Stores, Harcourt, Iowa. The public receipt remains redacted, so payer, payee and purpose are still not independently verifiable from the repository alone.
 Written 25 December 2026. This page states what OneTill defends, what
 it does not defend, and where the remaining trust sits. The short
 version: accountability, not trustlessness.
@@ -295,7 +295,7 @@ breadth over the actual trust gap.
 
 ## Paid pilot revenue, 29 December 2026
 
-Paid pilot update 29 December 2026: John, Bright Counter Stores, paid USD 29 first month, completed 29 December 2026 14:30 WAT, NGN 39,137.99 received via Kuda, amount sent USD 29.00, status Completed. Revenue USD 29. Redacted receipt evidence/john-paid-pilot-receipt-redacted-2026-12-29.jpg SHA256 783fc122c16fb34dab2d97409e77c09849b2f433e37f463d5b3f677383d7a9ca; original receipt SHA256 26d1d42e983e368aaa0fec2144f12411f3dd8d730130dd9a3d5acc5088034310, account details redacted in public copy. Product remains Stellar testnet; payment was off chain bank transfer, not mainnet.
+Paid pilot update 29 December 2026: John Samuel, Bright Counter Stores, Harcourt, Iowa, paid USD 29 first month, completed 29 December 2026 14:30 WAT, NGN 39,137.99 received via Kuda, amount sent USD 29.00, status Completed. Revenue USD 29. Redacted receipt evidence/john-paid-pilot-receipt-redacted-2026-12-29.jpg SHA256 783fc122c16fb34dab2d97409e77c09849b2f433e37f463d5b3f677383d7a9ca; original receipt SHA256 26d1d42e983e368aaa0fec2144f12411f3dd8d730130dd9a3d5acc5088034310, account details redacted in public copy. Product remains Stellar testnet; payment was off chain bank transfer, not mainnet.
 
 Hardening 29 December 2026: invoice binding is the default. An invoice
 or expectation with no issued at ledger lower bound and no invoice ID
