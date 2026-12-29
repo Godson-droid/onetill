@@ -1,10 +1,15 @@
 # Operator counter demo outreach
 
-Status 29 December 2026: no named operator counter demo, operator
-quote, signed interest, paid pilot or revenue is claimed. One external
-customer ran the judge path on 26 December 2026. This draft is for
+Status 29 December 2026: John at Bright Counter Stores approved a
+30 minute counter demo for 29 December 2026 at 10:31 WAT. Approved
+only: no demo result is recorded yet, and it is not a pilot, signed pilot terms, a paid
+pilot or revenue. No pricing reaction has been recorded. One external
+customer ran the judge path on 26 December 2026. This draft was for
 Godson to send himself only to an operator he already knows. No cold
 outreach is authorised by this document.
+
+Next step: run the demo with John at the approved time, follow the
+protocol below, and record only the observed result.
 
 ## Draft Godson sends himself
 

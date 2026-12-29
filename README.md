@@ -13,7 +13,7 @@ stays NOT PAID). Hosted read only verifier snapshot, all 78 checks
 listed: https://godson-droid.github.io/onetill/web/verify.html
 Build: https://dorahacks.io/build/56522
 
-Fresh judge proof 29 December 2026 PASS, fresh pool CBODTFJFCDTNKETC4DUQ5DEA55TGVXUIPB7RIW3JQJ3JMZPZOCRGKNB4, evidence evidence/judge-2026-12-29.json. Judge in 60 seconds, no Rust or install: open the live demo and press **Run judge demo now**. Fake screenshot stays NOT PAID, then a real exact testnet payment flips PAID from the public event. Pricing is untested, no operator quote or paid pilot claimed. No local setup for full judge: open the repo in
+Fresh judge proof 29 December 2026 PASS, fresh pool CBODTFJFCDTNKETC4DUQ5DEA55TGVXUIPB7RIW3JQJ3JMZPZOCRGKNB4, evidence evidence/judge-2026-12-29.json. Judge in 60 seconds, no Rust or install: open the live demo and press **Run judge demo now**. Fake screenshot stays NOT PAID, then a real exact testnet payment flips PAID from the public event. Pricing is untested. John at Bright Counter Stores approved a 30 minute counter demo for 29 December 2026 at 10:31 WAT. No demo result is recorded yet and it is not a pilot. No paid pilot or revenue is claimed. No local setup for full judge: open the repo in
 [GitHub Codespaces](https://codespaces.new/Godson-droid/onetill);
 the committed `.devcontainer/` installs Node 24, Rust with the
 wasm32v1-none target, and runs `npm ci` on create.
@@ -69,7 +69,7 @@ stated on those pages at that reading, not independently rerun here:
 | Asset proof | XLM plus official Circle testnet USDC epoch | XLM and USDC checkout, as described | USDC vaults, as described | Pay in any asset with swap to USDC, as described |
 | Operator surface | SDK, signed webhook, MCP server, x402 style paywall, inspector, cheat panel | Checkout and verifier | Console with WebAuthn and post quantum signing, as described | Checkout script, webhooks, x402 and MCP, as described |
 | Verification | Verifier 78 of 78, 147 proofs, 63 JavaScript tests plus 8 contract tests, 71 tests in total | 77 tests stated on its page | 42 tests stated on its page | Broader surface, more for a judge to verify |
-| Honest drag | Operator custody, one external customer, zero revenue | Narrower operator surface, as read | Complexity of the wider crypto surface | Breadth over depth in any one proof |
+| Honest drag | Operator custody, one external customer, approved counter demo, result not yet recorded, zero revenue | Narrower operator surface, as read | Complexity of the wider crypto surface | Breadth over depth in any one proof |
 
 Also read fairly, as described on their pages: MuxLedger, read
 28 December 2026, offers an easy judge demo to try live with no wallet
@@ -468,11 +468,16 @@ till: 29 dollars per operator per month including the first 1,000
 customer addresses, plus 0.25 percent of credited deposits capped at
 20 cents per deposit. First 10 operators get the platform fee waived
 for 90 days with the volume fee live from day one, so willingness to
-pay is measured rather than assumed. No operator has seen this
-pricing yet. If three of five pilot operators refuse the volume fee,
-the pricing shape is wrong and changes before any expansion.
-OneTill has one external customer and zero revenue today, from that
-customer's external customer run of the judge path on 26 December 2026, no paid pilot; this section is the plan, labelled as a plan.
+pay is measured rather than assumed. John at Bright Counter Stores
+approved a 30 minute counter demo for 29 December 2026 at 10:31 WAT.
+That approval is for the demo only. No demo result or pricing
+reaction has been recorded yet, and it is not a pilot,
+signed pilot terms, a paid pilot or revenue. If three of five pilot
+operators refuse the volume fee, the pricing shape is wrong and
+changes before any expansion. OneTill has one external customer and
+zero revenue today, from that customer's external customer run of the
+judge path on 26 December 2026; this section is the plan, labelled
+as a plan. Counter demo protocol: `docs/OPERATOR-OUTREACH.md`.
 
 ## Explorer links, Stellar testnet
 
