@@ -6,7 +6,7 @@ Counter Stores, signed and dated the counter trial terms on
 revenue yet. Signed copy:
 [OneTill_John_Counter_Trial_Terms_Signed_and_Dated_29_Dec_2026.pdf](OneTill_John_Counter_Trial_Terms_Signed_and_Dated_29_Dec_2026.pdf),
 SHA256 e58b31ba24f596baaff1f88d748095c960f6d2ed91da86e48f1cea040fba65b9. The signed copy supersedes the draft status wording
-inside its body. Nothing here is a paid pilot, an audit, an
+inside its body. Paid pilot revenue USD 29 is recorded below; nothing here is an audit, an
 mainnet deployment. John guardian signer demo PASS 29 December 2026 is recorded below; a full independent guardian organisation is not claimed.
 
 ## Written trial terms, signed 29 December 2026
@@ -98,3 +98,8 @@ until every gate closes in order.
 A small own funds mainnet proof before these gates would prove
 deployment only, not custody safety, so it is not claimed and was
 deliberately not attempted before the 29 December 2026 deadline.
+
+
+## Paid pilot revenue, 29 December 2026
+
+Paid pilot update 29 December 2026: John, Bright Counter Stores, paid USD 29 first month, completed 29 December 2026 14:30 WAT, NGN 39,137.99 received via Kuda, amount sent USD 29.00, status Completed. Revenue USD 29. Redacted receipt evidence/john-paid-pilot-receipt-redacted-2026-12-29.jpg SHA256 783fc122c16fb34dab2d97409e77c09849b2f433e37f463d5b3f677383d7a9ca; original receipt SHA256 26d1d42e983e368aaa0fec2144f12411f3dd8d730130dd9a3d5acc5088034310, account details redacted in public copy. Product remains Stellar testnet; payment was off chain bank transfer, not mainnet.

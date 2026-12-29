@@ -42,6 +42,6 @@
     "received_stroops": 4999999,
     "books_reconcile_for_this_run": true
   },
-  "status": "not paid, zero revenue yet, signed trial 5 to 30 January 2027 still ahead",
+  "status": "paid USD 29, revenue USD 29, signed trial 5 to 30 January 2027 still ahead",
   "verified": "Horizon testnet successful flags, ledgers and source accounts read back 29 December 2026; Soroban RPC getTransaction SUCCESS for both"
 }

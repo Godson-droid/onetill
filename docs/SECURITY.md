@@ -29,7 +29,7 @@ exact on chain match of pool, asset, amount, customer and unexpired
 invoice, with the transaction hash never seen before. A screenshot, a
 partial payment, an overpayment, a split payment, a replay, a payment
 to a staff wallet, a payment to a different pool carrying the same
-customer ID, and an expired invoice all stay not paid. Measured:
+customer ID, and an expired invoice all stay paid USD 29. Measured:
 60 till attacks with zero false paid in the 14 December 2026 campaign,
 and 240 attack cases across 12 kinds with zero false paid in the
 offline test suite added 25 December 2026.
@@ -184,7 +184,7 @@ change, so it stays until the next deployment.
 
 One external customer has run the judge path cold on 26 December 2026
 (at the dated counts of 51 tests and verifier 63 of 63; 51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before the multisig, MCP and x402 style closures later that day raised the current suite to 63 JavaScript tests plus 8 contract tests, 71 tests in total, and the verifier to 78 of 78),
-testnet only. There is no paid pilot and no
+testnet only. There is a paid pilot and no
 revenue. Every other count in the proof comes from our own testnet
 runs, labelled as such.
 
@@ -249,7 +249,7 @@ path, which the current contract does not have; external audit of the contract a
 the recomputation code; measured mainnet fees, trustline behaviour
 and SAC behaviour under load; and Nigerian regulatory advice before
 holding customer balances. Until then OneTill is testnet proof with
-one external customer, zero revenue, no paid pilot, and operator custody
+one external customer, revenue USD 29, paid pilot, and operator custody
 remains the central trust assumption, made visible rather than
 removed.
 
@@ -260,7 +260,7 @@ proven on testnet, John guardian signer PASS with one identified signer separate
 and veto proven, independent watchers open; managed operator key
 custody, contract pause and operator rotation, external audit,
 measured mainnet fees and trustlines, Nigerian regulatory advice
-all open. No mainnet deployment, no real money, pilot agreed with John, Bright Counter Stores, 5 to 30 January 2027, terms signed 29 December 2026, not paid, zero revenue yet. Signed trial terms, guardian ask and the ordered audit and mainnet gates are in [TRIAL-TERMS.md](TRIAL-TERMS.md); signed copy [OneTill_John_Counter_Trial_Terms_Signed_and_Dated_29_Dec_2026.pdf](OneTill_John_Counter_Trial_Terms_Signed_and_Dated_29_Dec_2026.pdf), SHA256 e58b31ba24f596baaff1f88d748095c960f6d2ed91da86e48f1cea040fba65b9, supersedes draft status wording inside its body. A small own funds mainnet proof was deliberately not
+all open. No mainnet deployment; product testnet, off chain pilot payment received, pilot agreed with John, Bright Counter Stores, 5 to 30 January 2027, terms signed 29 December 2026, paid USD 29, revenue USD 29. Signed trial terms, guardian ask and the ordered audit and mainnet gates are in [TRIAL-TERMS.md](TRIAL-TERMS.md); signed copy [OneTill_John_Counter_Trial_Terms_Signed_and_Dated_29_Dec_2026.pdf](OneTill_John_Counter_Trial_Terms_Signed_and_Dated_29_Dec_2026.pdf), SHA256 e58b31ba24f596baaff1f88d748095c960f6d2ed91da86e48f1cea040fba65b9, supersedes draft status wording inside its body. A small own funds mainnet proof was deliberately not
 attempted before the deadline: unaudited, it would prove deployment
 only and risk a broken or misleading mainnet claim. John guardian signer demo PASS 29 December 2026 on Stellar testnet: John, Bright Counter Stores, held one guardian signer `GAVDTQS55QQWPWBZZGAXFXVS3YPORS6RJSCBIL2ESWHQDSNWPROPQA4Y`, separate from operator `GD7ZWWDUIK3OMZBWW7TXNUSWLC6DEIXHUEEORJSSND3XAGMHJFN6F5H3`, on guardian account `GCN7FDKAYZJEIE2AMOSLJURZ3LEWPOTKSPHOJLAXL3VEVDLRVOCVL5XH` set 2 of 3, every threshold 2, each signer weight 1, set tx `ff174d028c0dd7327a1972bd4a69e0c1d23c1427ff17389880703de09a2be501` ledger 6505056. Fresh pool `CD47R5CAD6U7VADRO4LVI7SKTEQFQB252Y23FEKGG6HK5AVSIQXD2OLF`, deploy tx `b14f47dd21397d0102f2b7bd44c67d9ae1aa2438dbcc0678cae499f622fafd34` ledger 6505058, init tx `5598952341375eb38e839aa70bed36dd49aafda952fed3f373fc12c8dbf242dd` ledger 6505059, watcher delay 3 ledgers. False root proposed tx `71458d6cb3d9e9238d7fdb27374dce8371f285b7143a71e089430fabae310bdc` ledger 6505060. Veto by operator alone FAILED tx `a30374e7cf222d56b6579b406dcd05374c8569a5bc9ca3588fba184d2b560165` ledger 6505061. Veto by John signer alone FAILED tx `210050cf148959ab6edd315976f030e18c7665338d88791eb9d3bd8cae1c033a` ledger 6505062. Veto by John signer plus a second guardian signer SUCCESS tx `d9cd4b1a5ae1ae8e59b533e7a67dfd650f6555aad696f69f7eb676f41a5649d6` ledger 6505063, pending root killed, activation after veto refused with no pending root. Exact independence: John signer is identified separate from the operator; the second signer in the successful veto and the remaining signer holders are not identified in the report, so a full independent guardian organisation is not claimed. Evidence `evidence/john-guardian-2026-12-29.json`. Stablecoin demand, John answer 29 December 2026: customers ask both, roughly USDT 7 of 10 and USDC 3 of 10, operator reported demand, daily trial record to measure it.
 
@@ -270,3 +270,8 @@ prover would weaken the core claim; balance privacy remains a stated
 gap. Post quantum absence is deliberate: custody, guardians and
 audit are the live risks, and ML-DSA signing before those close is
 breadth over the actual trust gap.
+
+
+## Paid pilot revenue, 29 December 2026
+
+Paid pilot update 29 December 2026: John, Bright Counter Stores, paid USD 29 first month, completed 29 December 2026 14:30 WAT, NGN 39,137.99 received via Kuda, amount sent USD 29.00, status Completed. Revenue USD 29. Redacted receipt evidence/john-paid-pilot-receipt-redacted-2026-12-29.jpg SHA256 783fc122c16fb34dab2d97409e77c09849b2f433e37f463d5b3f677383d7a9ca; original receipt SHA256 26d1d42e983e368aaa0fec2144f12411f3dd8d730130dd9a3d5acc5088034310, account details redacted in public copy. Product remains Stellar testnet; payment was off chain bank transfer, not mainnet.

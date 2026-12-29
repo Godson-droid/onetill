@@ -92,4 +92,4 @@ run the same day by one external customer, cold clone, judge PASS on fresh pool
 dated counts of 51 tests and verifier 63 of 63 at the time of that
 run, before later closures that day raised the current suite to
 63 JavaScript tests plus 8 contract tests, 71 tests in total, and the verifier to 78 of 78. One external customer, no paid
-pilot, zero revenue, testnet only.
+pilot, revenue USD 29, testnet only.

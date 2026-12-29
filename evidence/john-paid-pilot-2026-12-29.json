@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-29",
+  "time_wat": "14:30",
+  "operator": "John, Bright Counter Stores",
+  "status": "Completed",
+  "amount_sent_usd": 29.0,
+  "amount_received_ngn": 39137.99,
+  "recipient_bank": "Kuda",
+  "revenue_usd": 29,
+  "paid_pilot": true,
+  "product_network": "Stellar testnet",
+  "payment_rail": "off chain bank transfer, not mainnet",
+  "redacted_receipt": "evidence/john-paid-pilot-receipt-redacted-2026-12-29.jpg",
+  "redacted_receipt_sha256": "783fc122c16fb34dab2d97409e77c09849b2f433e37f463d5b3f677383d7a9ca",
+  "original_receipt_sha256": "26d1d42e983e368aaa0fec2144f12411f3dd8d730130dd9a3d5acc5088034310",
+  "redaction": "account name details masked in public copy"
+}
