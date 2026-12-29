@@ -13,7 +13,7 @@
 // Honest scope: this proves the evidence pack agrees with itself and
 // with the recomputation. It does not re-read the chain. The judge run
 // (npm run judge) is the live chain proof on a fresh pool.
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { merkleSumTree, verifyInclusion } from '../src/onetill.mjs';
 import { verifyReceiptLog } from '../src/receipt-log.mjs';
@@ -107,6 +107,8 @@ for (const id of judgeCredits.keys()) {
 }
 check('judge inclusion proofs verify 10 of 10',
   judgeProofs === 10 && judge.inclusionProofsVerified === 10);
+const judgeProofsFor = run => [...judgeCredits.keys()]
+  .filter(id => verifyInclusion(judgeTree.proofFor(id), run.rootHash, run.totalLiabilities)).length;
 check('judge guardian veto and activation tx hashes present',
   [judge.falseRootProposeTx, judge.guardianVetoTx, judge.trueRootProposeTx, judge.activateTx].every(hex64));
 check('judge test USDC attributed to muxed id 42, labelled not Circle USDC',
@@ -116,14 +118,14 @@ check('judge rerun 25 Dec 2026 PASS on fresh hardened pool',
   judgeRerun.date.startsWith('2026-12-25') && judgeRerun.result === 'PASS'
   && judgeRerun.poolContract === 'CBQATBRHWH5QY4DYBDZPXSCN7GQVTB7366VI7D5IWEZKIN3WHTBKFXG4'
   && judgeRerun.rootHash === judge.rootHash
-  && judgeRerun.inclusionProofsVerified === 10
+  && judgeRerun.inclusionProofsVerified === 10 && judgeProofsFor(judgeRerun) === 10
   && judgeRerun.usdc.muxedId === '42');
 
 check('judge final 26 Dec 2026 PASS on fresh pool',
   judgeFinal.date.startsWith('2026-12-26') && judgeFinal.result === 'PASS'
   && judgeFinal.poolContract === 'CB7UDDM5HGZPJ7I57KWBUNUT3TU4IPAU4BMAPPDOP4AAXDETDELBUM5U'
   && judgeFinal.rootHash === judge.rootHash
-  && judgeFinal.inclusionProofsVerified === 10
+  && judgeFinal.inclusionProofsVerified === 10 && judgeProofsFor(judgeFinal) === 10
   && judgeFinal.usdc.muxedId === '42'
   && [judgeFinal.falseRootProposeTx, judgeFinal.guardianVetoTx, judgeFinal.trueRootProposeTx, judgeFinal.activateTx, judgeFinal.withdrawalTx].every(hex64));
 
@@ -268,7 +270,7 @@ const judge29 = load('evidence/judge-2026-12-29.json');
 check('judge 29 Dec 2026 PASS fresh pool proofs 10 of 10',
   judge29.date.startsWith('2026-12-29') && judge29.result === 'PASS'
   && judge29.poolContract === 'CBODTFJFCDTNKETC4DUQ5DEA55TGVXUIPB7RIW3JQJ3JMZPZOCRGKNB4'
-  && judge29.inclusionProofsVerified === 10
+  && judge29.inclusionProofsVerified === 10 && judgeProofsFor(judge29) === 10
   && [judge29.deployTx, judge29.guardianVetoTx, judge29.activateTx].every(hex64));
 const johnGuardian = load('evidence/john-guardian-2026-12-29.json');
 check('john guardian 2 of 3 threshold pattern and independence limit stated',
@@ -291,11 +293,9 @@ check('john paid pilot USD 29 completed off chain testnet product',
   && hex64(johnPaid.redacted_receipt_sha256));
 check('every evidence file is listed in SHA256SUMS manifest', (() => {
   const listed = new Set(manifest.map(line => line.trim().split(/\s+/)[1]));
-  return [
-    'evidence/judge-2026-12-29.json', 'evidence/john-guardian-2026-12-29.json',
-    'evidence/john-live-pilot-2026-12-29.json', 'evidence/john-paid-pilot-2026-12-29.json',
-    'evidence/john-paid-pilot-receipt-redacted-2026-12-29.jpg',
-  ].every(f => listed.has(f));
+  const files = readdirSync('evidence').filter(f => f !== 'SHA256SUMS')
+    .map(f => `evidence/${f}`);
+  return files.length === listed.size && files.every(f => listed.has(f));
 })());
 
 // 7. README carries the same identifiers and counts as the evidence, so
@@ -321,6 +321,9 @@ for (const [label, needle] of [
 check('README canonical status separates external customer and John paid pilot',
   readme.includes('Canonical status 29 December 2026')
   && readme.includes('paid USD 29 early')
+  && readme.includes('Verifier 89 of 89, 147 selected proofs, 71 JavaScript tests plus 8 contract tests, 79 tests in total')
+  && readme.includes('coverage 98.08 percent')
+  && readme.includes('89.21 percent of branches')
   && !/zero revenue|no paid pilot/.test(readme));
 console.log(`\n${checks - failures}/${checks} checks passed`);
 console.log(failures === 0 ? 'VERIFY PASS' : `VERIFY FAIL (${failures} checks failed)`);

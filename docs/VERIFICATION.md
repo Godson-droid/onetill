@@ -38,8 +38,8 @@ fixed, so any failure reproduces exactly.
 `npm run verify` runs 89 checks with no network. It confirms the
 evidence files match their recorded SHA256 hashes, recomputes the
 campaign, judge, test issued USDC epoch, Circle USDC epoch and
-security proof Merkle sum roots and matches them against the anchored roots, verifies all
-147 inclusion proofs (100 campaign, 10 judge, 10 final judge, 12 test issued USDC
+security proof Merkle sum roots and matches them against the anchored roots, verifies the selected
+147 selected inclusion proofs (100 campaign, 10 judge, 10 final judge, 12 test issued USDC
 epoch, 12 Circle USDC epoch and 3 security proof) against those roots, checks the counts and solvency arithmetic agree
 with each other, confirms the failed first judge attempt and the
 13 December pre period evidence are still preserved and labelled,

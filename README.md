@@ -70,7 +70,7 @@ stated on those pages at that reading, not independently rerun here:
 | Live judge path | One command fresh pool, live till in browser | One click try it, as described | Reviewer sandbox, as described | Merchant checkout demo, as described |
 | Asset proof | XLM plus official Circle testnet USDC epoch | XLM and USDC checkout, as described | USDC vaults, as described | Pay in any asset with swap to USDC, as described |
 | Operator surface | SDK, signed webhook, MCP server, x402 style paywall, inspector, cheat panel | Checkout and verifier | Console with WebAuthn and post quantum signing, as described | Checkout script, webhooks, x402 and MCP, as described |
-| Verification | Verifier 89 of 89, 147 proofs, 71 JavaScript tests plus 8 contract tests, 79 tests in total | 77 tests stated on its page | 42 tests stated on its page | Broader surface, more for a judge to verify |
+| Verification | Verifier 89 of 89, 147 selected proofs, 71 JavaScript tests plus 8 contract tests, 79 tests in total | 77 tests stated on its page | 42 tests stated on its page | Broader surface, more for a judge to verify |
 | Honest drag | Operator custody, one external customer, John counter demo recorded 29 Dec, terms signed 29 Dec 2026, trial 5 to 30 Jan 2027, paid USD 29 early, revenue USD 29 | Narrower operator surface, as read | Complexity of the wider crypto surface | Breadth over depth in any one proof |
 
 Also read fairly, as described on their pages: MuxLedger, read
@@ -400,7 +400,7 @@ Three levels of proof, cheapest first, are documented in
 `docs/VERIFICATION.md`: offline tests and the evidence verifier,
 contract tests, then the live testnet judge run on a fresh pool.
 `npm run verify` recomputes the campaign, judge, test issued USDC epoch,
-Circle USDC epoch, final judge and security proof anchored Merkle sum roots, verifies all 147
+Circle USDC epoch, final judge and security proof anchored Merkle sum roots, verifies the selected 147
 inclusion proofs (100 campaign, 10 judge, 10 final judge, 12 test
 issued USDC epoch, 12 Circle USDC epoch and 3 security proof; the
 parts sum to 147), checks the
