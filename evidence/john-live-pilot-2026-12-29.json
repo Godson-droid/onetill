@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-29",
+  "label": "John live pilot demo run early, brought forward from 5 January 2027 demo date",
+  "operator": "John, Bright Counter Stores",
+  "network": "Stellar testnet, no real money",
+  "invoice": {
+    "customer": 7,
+    "amount_stroops": 2500000,
+    "asset": "native XLM",
+    "pool": "CCTKVHYH7Z27VCKBHNWJJLV4Z6TEV6BOGARVCR6RWKNAJJPF7X4725ID",
+    "w_address": "WCTKVHYH7Z27VCKBHNWJJLV4Z6TEV6BOGARVCR6RWKNAJJPF7X472AAAAAAAAAAAA755A"
+  },
+  "claims": [
+    {
+      "kind": "fake screenshot",
+      "result": "NOT PAID, blocked"
+    },
+    {
+      "kind": "short payment one stroop under",
+      "amount_stroops": 2499999,
+      "payer": "GAQ6EUCAV6AJFVVBHJRWAOYT6OO35PG3QA7L76NPCC5U5UHPMGJTTP5L",
+      "tx": "00524df873269201fec27db12da048ccc333fb5e14d341eec1edde1030502448",
+      "ledger": 6505137,
+      "successful": true,
+      "seconds_including_friendbot": 11.3,
+      "result": "QUARANTINED, NOT PAID"
+    },
+    {
+      "kind": "exact payment",
+      "amount_stroops": 2500000,
+      "payer": "GA5JDR3QG4TWSDW5H6BXC35NJI3GEGGC2FW6UAMGQQ5XDH5ULJ3WKP5E",
+      "tx": "6499f76b67af4a467a4f0de44c1cf32c4f088dea095d04540021b0c8d40521e0",
+      "ledger": 6505139,
+      "successful": true,
+      "seconds_including_friendbot": 11.4,
+      "result": "PAID"
+    }
+  ],
+  "reconciliation": {
+    "credited_stroops": 2500000,
+    "quarantined_stroops": 2499999,
+    "received_stroops": 4999999,
+    "books_reconcile_for_this_run": true
+  },
+  "status": "not paid, zero revenue yet, signed trial 5 to 30 January 2027 still ahead",
+  "verified": "Horizon testnet successful flags, ledgers and source accounts read back 29 December 2026; Soroban RPC getTransaction SUCCESS for both"
+}
