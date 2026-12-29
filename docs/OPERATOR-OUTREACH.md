@@ -1,15 +1,8 @@
-# Operator counter demo outreach
+# Operator counter demo
 
-Status 29 December 2026: John at Bright Counter Stores approved a
-30 minute counter demo for 29 December 2026 at 10:31 WAT. Approved
-only: no demo result is recorded yet, and it is not a pilot, signed pilot terms, a paid
-pilot or revenue. No pricing reaction has been recorded. One external
-customer ran the judge path on 26 December 2026. This draft was for
-Godson to send himself only to an operator he already knows. No cold
-outreach is authorised by this document.
+Status 29 December 2026: John at Bright Counter Stores ran the counter demo on 29 December 2026: fake screenshot stayed NOT PAID, live exact testnet payment flipped PAID, tx a377e5b406d3323a7447d4e9ddcbd2b5fba80cc114093b4abf9d0febdb8afaaa, ledger 6502628, customer 7, 0.2500000 XLM. Pricing reaction: 90 day waiver makes a counter trial low risk and 20 cent cap makes volume fee predictable; main question is whether preventing fake screenshot releases and removing manual reconciliation saves more than 0.25 percent costs. Questions before any real pilot: withdrawal control, stablecoins and wallets customers use, refunds and short payments at counter, till speed during a queue. No pilot, signed terms, paid pilot, revenue or commitment.
 
-Next step: run the demo with John at the approved time, follow the
-protocol below, and record only the observed result.
+One external customer ran the judge path on 26 December 2026. No cold outreach is authorised by this document.
 
 ## Draft Godson sends himself
 

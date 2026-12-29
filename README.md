@@ -13,7 +13,7 @@ stays NOT PAID). Hosted read only verifier snapshot, all 78 checks
 listed: https://godson-droid.github.io/onetill/web/verify.html
 Build: https://dorahacks.io/build/56522
 
-Fresh judge proof 29 December 2026 PASS, fresh pool CBODTFJFCDTNKETC4DUQ5DEA55TGVXUIPB7RIW3JQJ3JMZPZOCRGKNB4, evidence evidence/judge-2026-12-29.json. Judge in 60 seconds, no Rust or install: open the live demo and press **Run judge demo now**. Fake screenshot stays NOT PAID, then a real exact testnet payment flips PAID from the public event. Pricing is untested. John at Bright Counter Stores approved a 30 minute counter demo for 29 December 2026 at 10:31 WAT. No demo result is recorded yet and it is not a pilot. No paid pilot or revenue is claimed. No local setup for full judge: open the repo in
+Fresh judge proof 29 December 2026 PASS, fresh pool CBODTFJFCDTNKETC4DUQ5DEA55TGVXUIPB7RIW3JQJ3JMZPZOCRGKNB4, evidence evidence/judge-2026-12-29.json. Judge in 60 seconds, no Rust or install: open the live demo and press **Run judge demo now**. Fake screenshot stays NOT PAID, then a real exact testnet payment flips PAID from the public event. Pricing is untested. John at Bright Counter Stores ran the counter demo on 29 December 2026: fake screenshot stayed NOT PAID, live exact testnet payment flipped PAID, tx a377e5b406d3323a7447d4e9ddcbd2b5fba80cc114093b4abf9d0febdb8afaaa, ledger 6502628, customer 7, 0.2500000 XLM. Pricing reaction: 90 day waiver makes a counter trial low risk and 20 cent cap makes volume fee predictable; main question is whether preventing fake screenshot releases and removing manual reconciliation saves more than 0.25 percent costs. Questions before any real pilot: withdrawal control, stablecoins and wallets customers use, refunds and short payments at counter, till speed during a queue. No pilot, signed terms, paid pilot, revenue or commitment. No local setup for full judge: open the repo in
 [GitHub Codespaces](https://codespaces.new/Godson-droid/onetill);
 the committed `.devcontainer/` installs Node 24, Rust with the
 wasm32v1-none target, and runs `npm ci` on create.
@@ -468,11 +468,7 @@ till: 29 dollars per operator per month including the first 1,000
 customer addresses, plus 0.25 percent of credited deposits capped at
 20 cents per deposit. First 10 operators get the platform fee waived
 for 90 days with the volume fee live from day one, so willingness to
-pay is measured rather than assumed. John at Bright Counter Stores
-approved a 30 minute counter demo for 29 December 2026 at 10:31 WAT.
-That approval is for the demo only. No demo result or pricing
-reaction has been recorded yet, and it is not a pilot,
-signed pilot terms, a paid pilot or revenue. If three of five pilot
+pay is measured rather than assumed. John at Bright Counter Stores ran the counter demo on 29 December 2026: fake screenshot stayed NOT PAID, live exact testnet payment flipped PAID, tx a377e5b406d3323a7447d4e9ddcbd2b5fba80cc114093b4abf9d0febdb8afaaa, ledger 6502628, customer 7, 0.2500000 XLM. Pricing reaction: 90 day waiver makes a counter trial low risk and 20 cent cap makes volume fee predictable; main question is whether preventing fake screenshot releases and removing manual reconciliation saves more than 0.25 percent costs. Questions before any real pilot: withdrawal control, stablecoins and wallets customers use, refunds and short payments at counter, till speed during a queue. No pilot, signed terms, paid pilot, revenue or commitment. If three of five pilot
 operators refuse the volume fee, the pricing shape is wrong and
 changes before any expansion. OneTill has one external customer and
 zero revenue today, from that customer's external customer run of the
