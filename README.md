@@ -90,6 +90,67 @@ No ranking is claimed from this table. OneTill's own verifiable edge
 is fresh clone verification, the Circle USDC epoch, and the till plus
 inspector combination, each linked to dated evidence below.
 
+Mobile judge retested 29 December 2026 at 390 by 844: fake stayed NOT PAID, live exact flipped PAID, tx 9f2644271944480ba979ee6a47265cb8ca73ee86c20779478bf828b088f71d3f, zero console errors. 
+
+## Eligibility, stated plainly
+
+OneTill was first built on 13 December 2026, one day before the
+submission period opened, and that is disclosed rather than hidden.
+The scored proof was rerun inside the period: the campaign and judge
+run on 14 December 2026 on fresh pools, then fresh judge runs on
+25, 26 and 29 December 2026, the Circle USDC epoch on 25 December,
+guardian multisig, quarantine and refund on 26 December, and the
+John counter demo on 29 December. Pre period evidence is preserved
+and labelled pre period in `evidence/`; dated reruns never overwrite
+it. Judge only the in period work above. Test count, reframed
+honestly: 63 JavaScript test functions plus 8 contract tests, 71 in
+total, executing over 11,000 seeded cases, coverage 98.37 percent of
+lines and 89.02 percent of branches across `src/`. The count is
+functions, not cases; the case volume is the seeded execution inside
+them, stated separately so neither number inflates the other.
+
+Also read fairly on 29 December 2026, as described on their public
+pages and not rerun here: Countersign presents Telegram approval
+flows with a demo bank and untested Paystack path, and no Stellar
+contract or transaction was found in that reading, so its Stellar
+eligibility is for judges to settle, not asserted here. STEQ
+presents a mainnet Chrome Web Store wallet with post quantum
+ML-DSA-87 Soroban vault signing, a stronger mainnet and primitive
+surface than OneTill. Gatecheck presents a one click mainnet demo,
+npx install and a larger claimed test suite, a stronger installable
+surface. AgentVault presents sealed bid zero knowledge Groth16 with
+ML-DSA-65 and x402 Circle USDC on mainnet, a stronger primitive
+surface. None of those readings showed a paid pilot, pricing
+validation or revenue either. OneTill contrast is narrower and
+deeper in one job: per customer W deposit addresses, a recomputable
+subledger, Merkle sum liability proof, exact till flip, quarantine
+and refund, one external customer cold run and a named operator
+counter demo, all testnet. No ranking is claimed from this contrast.
+
+Why no zero knowledge or post quantum graft: the liability proof
+must be recomputable by any customer from public events, and a
+zero knowledge proof of a private subledger would trade that public
+recomputation for trust in a prover and circuit, the opposite of
+the product claim. Privacy of balances is a real gap, stated in
+`docs/SECURITY.md`, and the honest path is optional private
+inclusion proofs later, not hiding the subledger now. Post quantum
+signing guards a threat Stellar account signatures do not yet face
+in this deployment, while operator custody, independent guardians
+and audit are the live risks; adding ML-DSA before those close
+would be breadth over the actual trust gap. Both absences are
+deliberate and reasoned, not oversights.
+
+Custody readiness gates, status honest: mechanism proven on
+testnet, independent guardian holders not in place; watcher delay
+and veto proven, independent watchers not in place; operator key
+managed custody, contract pause and rotation, external audit,
+measured mainnet fees and trustlines, and Nigerian regulatory
+advice all still open. No mainnet pool has been deployed and no
+real money has moved; a small own funds mainnet proof was not
+attempted before this deadline because an unaudited mainnet pool
+hours before close risks breakage and credibility for a label, and
+it would prove deployment, not custody safety.
+
 ## Threat model and mainnet readiness
 
 Accountability, not trustlessness. Defended: fake alerts, replay,

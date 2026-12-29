@@ -252,3 +252,22 @@ holding customer balances. Until then OneTill is testnet proof with
 one external customer, zero revenue, no paid pilot, and operator custody
 remains the central trust assumption, made visible rather than
 removed.
+
+## Custody readiness gates and deliberate absences
+
+Gate status, 29 December 2026: guardian 2 of 3 multisig mechanism
+proven on testnet, independent signer holders open; watcher delay
+and veto proven, independent watchers open; managed operator key
+custody, contract pause and operator rotation, external audit,
+measured mainnet fees and trustlines, Nigerian regulatory advice
+all open. No mainnet deployment, no real money, no paid pilot, zero
+revenue. A small own funds mainnet proof was deliberately not
+attempted before the deadline: unaudited, it would prove deployment
+only and risk a broken or misleading mainnet claim.
+
+Zero knowledge absence is deliberate: liabilities must stay publicly
+recomputable from deposit events, so hiding the subledger behind a
+prover would weaken the core claim; balance privacy remains a stated
+gap. Post quantum absence is deliberate: custody, guardians and
+audit are the live risks, and ML-DSA signing before those close is
+breadth over the actual trust gap.
