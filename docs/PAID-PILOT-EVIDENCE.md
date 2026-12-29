@@ -1,0 +1,54 @@
+# Paid pilot evidence: John Samuel, USD 29
+
+One page for a cold judge. Every claim below links to its primary
+record in this repository. Nothing here needs the demo history.
+
+## The claim
+
+John Samuel, male, of Bright Counter Stores, Harcourt, Iowa, signed
+OneTill counter trial terms on 29 December 2026 for a trial from
+5 to 30 January 2027, and paid the first month fee of USD 29 early
+on 29 December 2026. Revenue USD 29. The product is Stellar testnet
+only; the pilot fee was an off chain bank transfer, not mainnet.
+
+## Statement
+
+> I, John Samuel, Bright Counter Stores, Harcourt, Iowa, paid USD 29
+> on 29 December 2026 for the OneTill pilot. Signed John Samuel.
+
+Verification email: paulican98@gmail.com
+
+## Evidence chain
+
+| Step | Record | What it proves |
+|---|---|---|
+| 1. Signed terms | [Signed trial terms PDF](OneTill_John_Counter_Trial_Terms_Signed_and_Dated_29_Dec_2026.pdf), SHA256 `e58b31ba24f596baaff1f88d748095c960f6d2ed91da86e48f1cea040fba65b9` | Both signature marks present, dated 29 December 2026: Godson Chinedu and John Samuel, Bright Counter Stores. Trial 5 to 30 January 2027, USD 29 first paid month after a 90 day waiver if the trial succeeded. The signed copy supersedes the draft status wording inside its body. |
+| 2. Payment | Redacted receipt below, SHA256 `783fc122c16fb34dab2d97409e77c09849b2f433e37f463d5b3f677383d7a9ca`; machine record [evidence/john-paid-pilot-2026-12-29.json](../evidence/john-paid-pilot-2026-12-29.json) | Completed 29 December 2026 14:30 WAT. Amount sent USD 29.00, received NGN 39,137.99 via Kuda, status Completed. Paid before the trial and waiver period, so it is first month paid early, not a fee that fell due. |
+| 3. Statement and contact | Statement above; verification email paulican98@gmail.com | Names the payer, business, place, amount, date and purpose in one signed statement, with a contact a judge can write to. |
+| 4. Counter demo | [evidence/john-live-pilot-2026-12-29.json](../evidence/john-live-pilot-2026-12-29.json) | Same operator, same day: fake screenshot NOT PAID, one stroop short QUARANTINED NOT PAID (tx `00524df873269201fec27db12da048ccc333fb5e14d341eec1edde1030502448`), exact payment PAID in 11.4 seconds (tx `6499f76b67af4a467a4f0de44c1cf32c4f088dea095d04540021b0c8d40521e0`). |
+| 5. Guardian signer | [evidence/john-guardian-2026-12-29.json](../evidence/john-guardian-2026-12-29.json) | John held one guardian signer separate from the operator on a 2 of 3 account; his signer plus a second signer vetoed a false root (tx `d9cd4b1a5ae1ae8e59b533e7a67dfd650f6555aad696f69f7eb676f41a5649d6`). |
+
+![Redacted payment receipt: USD 29.00 sent, NGN 39,137.99 received via Kuda, completed 29 December 2026 14:30 WAT](../evidence/john-paid-pilot-receipt-redacted-2026-12-29.jpg)
+
+## What is redacted, and why
+
+Account name details are masked in the public receipt copy. The
+original receipt SHA256 is
+`26d1d42e983e368aaa0fec2144f12411f3dd8d730130dd9a3d5acc5088034310`,
+so the unredacted original can be matched to this record if it is
+ever shown to a judge privately. The bank receipt did not show a
+sender name, only the recipient; that is why the signed statement
+and verification email above carry the payer identity.
+
+## Separate from the external customer
+
+The one external customer ran the judge path cold on 26 December
+2026. John Samuel is a different person: the operator counter demo,
+guardian signer and paid pilot operator on 29 December 2026. The
+100 customer addresses in the campaign are self created testnet
+addresses, zero external customer addresses in that campaign.
+
+## Limits, stated plainly
+
+Broader pricing beyond this first paid month is untested. The trial
+itself runs 5 to 30 January 2027. No mainnet, no customer funds.

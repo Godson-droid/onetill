@@ -1,7 +1,12 @@
 {
   "date": "2026-12-29",
   "time_wat": "14:30",
-  "operator": "John, Bright Counter Stores",
+  "operator": "John Samuel, Bright Counter Stores, Harcourt, Iowa",
+  "verification_email": "paulican98@gmail.com",
+  "statement": "I, John Samuel, Bright Counter Stores, Harcourt, Iowa, paid USD 29 on 29 December 2026 for the OneTill pilot. Signed John Samuel.",
+  "signed_terms": "docs/OneTill_John_Counter_Trial_Terms_Signed_and_Dated_29_Dec_2026.pdf",
+  "signed_terms_sha256": "e58b31ba24f596baaff1f88d748095c960f6d2ed91da86e48f1cea040fba65b9",
+  "evidence_page": "docs/PAID-PILOT-EVIDENCE.md",
   "status": "Completed",
   "amount_sent_usd": 29.0,
   "amount_received_ngn": 39137.99,
