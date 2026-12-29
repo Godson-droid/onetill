@@ -63,6 +63,9 @@ export function inspectPayment(observation, expectation, seenTxHashes) {
   if (!observation || typeof observation.txHash !== 'string' || !observation.txHash) {
     return finish({ verdict: 'INVALID', paid: false, checks, reasons: ['missing_tx_hash'] });
   }
+  if (expectation.expiresAtLedger !== undefined && (!Number.isSafeInteger(expectation.expiresAtLedger) || expectation.expiresAtLedger <= 0)) {
+    return finish({ verdict: 'INVALID', paid: false, checks, reasons: ['invalid_expiry'] });
+  }
   if (seen.has(observation.txHash)) {
     checks.duplicate = true;
     return finish({ verdict: 'DUPLICATE', paid: false, checks, reasons: ['tx_already_seen'] });
@@ -111,6 +114,7 @@ export function inspectPayment(observation, expectation, seenTxHashes) {
   let bestFailure = null;
   let refundCandidate = null;
   for (const e of events) {
+    if (Number.isSafeInteger(e.eventIndex) && seen.has(`${observation.txHash}:${e.eventIndex}`)) continue;
     const amount = asBigInt(e.amount);
     if (amount === null || amount <= 0n) continue;
     // Refund candidate (hardening): funds leaving the pool, exact amount
@@ -137,7 +141,7 @@ export function inspectPayment(observation, expectation, seenTxHashes) {
     const amountOk = diff <= tolerance;
     if (poolOk && customerOk && assetOk && tokenOk && amountOk && checks.memo && checks.expiry) {
       checks.pool = checks.customer = checks.asset = checks.amount = checks.tokenContract = true;
-      seen.add(observation.txHash);
+      seen.add(Number.isSafeInteger(e.eventIndex) ? `${observation.txHash}:${e.eventIndex}` : observation.txHash);
       return finish({
         verdict: diff === 0n ? 'PAID' : 'PAID_WITHIN_TOLERANCE',
         paid: true, checks, reasons, matchedEvent: e,
@@ -155,6 +159,10 @@ export function inspectPayment(observation, expectation, seenTxHashes) {
       reasons: ['transfer_out_of_pool_matches_amount_and_asset'],
       matchedEvent: refundCandidate.e,
     }, expectedAmount, refundCandidate.amount);
+  }
+  if (!bestFailure && events.every(e => Number.isSafeInteger(e.eventIndex) && seen.has(`${observation.txHash}:${e.eventIndex}`))) {
+    checks.duplicate = true;
+    return finish({ verdict: 'DUPLICATE', paid: false, checks, reasons: ['event_already_seen'] }, expectedAmount);
   }
   if (!bestFailure) {
     // Hardening: every event malformed is an INVALID verdict, not a crash.

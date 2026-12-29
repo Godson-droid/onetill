@@ -5,7 +5,7 @@ import { handleMcpMessage, callTool, MCP_TOOLS } from '../src/mcp.mjs';
 import { paymentRequirements, handlePaywall } from '../src/x402.mjs';
 
 const POOL = 'CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC';
-const EVENT = { txHash: 'abc123', eventIndex: 0, from: 'GABC', to: POOL, asset: 'native', amount: '2500000', muxedId: '7', ledger: 10 };
+const EVENT = { txHash: 'abc123', eventIndex: 0, contractId: 'CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC', from: 'GABC', to: POOL, asset: 'native', amount: '2500000', muxedId: '7', ledger: 10 };
 
 test('mcp initialize and tools list', () => {
   const init = handleMcpMessage({ jsonrpc: '2.0', id: 1, method: 'initialize' });

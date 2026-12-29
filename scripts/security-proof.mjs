@@ -189,7 +189,7 @@ function transferEvents(got, txHash) {
   return (got.events?.contractEventsXdr ?? []).flat().map((ev, i) => parseTransferEvent({
     topics: ev.body.v0.topics.map(t => String(scValToNative(t))),
     data: scValToNative(ev.body.v0.data),
-    txHash, eventIndex: i,
+    txHash, eventIndex: i, contractId: ev.contractId ? ev.contractId().toString() : null,
   })).filter(Boolean);
 }
 // Build a veto_root tx whose guardian auth entry is signed by exactly

@@ -97,7 +97,8 @@ export function callTool(name, args = {}) {
       return jsonSafe(till().expectPayment(args));
     case 'inspect_payment': {
       const seen = new Set(args.seenTxHashes ?? []);
-      return jsonSafe(till().inspect(args.observation, args.expectation, seen));
+      const verdict = till().inspect(args.observation, args.expectation, seen);
+      return jsonSafe({ ...verdict, seenTxHashes: [...seen] });
     }
     case 'inclusion_proof': {
       const t = new OneTill({ poolContractId: args.poolContractId ?? 'CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC' });

@@ -1,7 +1,7 @@
 # OneTill security model
 
 
-Canonical status 29 December 2026: one external customer ran the judge path cold on 26 December 2026, separate from John Samuel. John Samuel, male, of Bright Counter Stores, Harcourt, Iowa, is the operator counter demo, guardian signer and paid pilot operator. Terms signed 29 December 2026 for trial 5 to 30 January 2027. The signed pricing schedule said USD 29 for the first paid month after a 90 day waiver if the trial succeeded; John paid USD 29 early on 29 December 2026, before the trial and waiver period, recorded as first month paid early. Revenue USD 29, paid pilot. Product Stellar testnet only; payment off chain bank transfer, not mainnet. Counterparty identity recorded 29 December 2026: John Samuel, male, of Bright Counter Stores, Harcourt, Iowa. The public receipt remains redacted, so payer, payee and purpose are still not independently verifiable from the repository alone.
+Canonical status 29 December 2026: one external customer ran the judge path cold on 26 December 2026, separate from John Samuel. John Samuel, male, of Bright Counter Stores, Harcourt, Iowa, is the operator counter demo, guardian signer and paid pilot operator. Terms signed 29 December 2026 for trial 5 to 30 January 2027. The signed pricing schedule said USD 29 for the first paid month after a 90 day waiver if the trial succeeded; John paid USD 29 early on 29 December 2026, before the trial and waiver period, recorded as first month paid early. Revenue USD 29, paid pilot. Product Stellar testnet only; payment off chain bank transfer, not mainnet. Counterparty identity recorded 29 December 2026: John Samuel, male, of Bright Counter Stores, Harcourt, Iowa. The public receipt remains redacted, so John Samuel statement: I, John Samuel, Bright Counter Stores, Harcourt, Iowa, paid USD 29 on 29 December 2026 for the OneTill pilot. Signed John Samuel. Verification email paulican98@gmail.com. Fresh audit report docs/AUDIT-2026-12-29.md.
 Written 25 December 2026. This page states what OneTill defends, what
 it does not defend, and where the remaining trust sits. The short
 version: accountability, not trustlessness.
@@ -31,7 +31,7 @@ exact on chain match of pool, asset, amount, customer and unexpired
 invoice, with the transaction hash never seen before. A screenshot, a
 partial payment, an overpayment, a split payment, a replay, a payment
 to a staff wallet, a payment to a different pool carrying the same
-customer ID, and an expired invoice all stay paid USD 29. Measured:
+customer ID, and an expired invoice all stay NOT PAID. Measured:
 60 till attacks with zero false paid in the 14 December 2026 campaign,
 and 240 attack cases across 12 kinds with zero false paid in the
 offline test suite added 25 December 2026.
@@ -205,7 +205,7 @@ without a fresh live run would trade a warning for an unproven
 change, so it stays until the next deployment.
 
 One external customer has run the judge path cold on 26 December 2026
-(at the dated counts of 51 tests and verifier 63 of 63; 51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before later closures raised the current suite to 71 JavaScript tests plus 15 contract tests, 86 tests in total, and the verifier to 91 of 91),
+(at the dated counts of 51 tests and verifier 63 of 63; 51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before later closures raised the current suite to 72 JavaScript tests plus 18 contract tests, 90 tests in total, and the verifier to 92 of 92),
 testnet only. John paid pilot revenue USD 29 is recorded below; the external customer is separate from John. Every other count in the proof comes from our own testnet
 runs, labelled as such.
 

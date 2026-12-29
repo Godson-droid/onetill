@@ -26,7 +26,7 @@ test('muxed transfer event parses amount and customer id', () => {
 
 test('plain address deposit is unallocated, never credited', () => {
   const e = parseTransferEvent({
-    topics: ['transfer', 'GABC', POOL, 'native'], data: 500n, txHash: 'bb', eventIndex: 0,
+    topics: ['transfer', 'GABC', POOL, 'native'], data: 500n, txHash: 'bb', eventIndex: 0, contractId: POOL,
   });
   assert.equal(e.muxedId, null);
   const { credits, report } = recomputeSubledger([e], { poolContractId: POOL, knownIds: new Set(['1']) });
@@ -35,14 +35,14 @@ test('plain address deposit is unallocated, never credited', () => {
 });
 
 test('replayed event ingestion credits once', () => {
-  const e = { txHash: 'cc', eventIndex: 0, from: 'G', to: POOL, asset: 'native', amount: 700n, muxedId: 7n };
+  const e = { txHash: 'cc', eventIndex: 0, contractId: 'CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC', from: 'G', to: POOL, asset: 'native', amount: 700n, muxedId: 7n };
   const { credits, report } = recomputeSubledger([e, e, e], { poolContractId: POOL, knownIds: new Set(['7']) });
   assert.equal(credits.get('7'), 700n);
   assert.equal(report.duplicates, 2);
 });
 
 test('unknown customer id is refused, not credited', () => {
-  const e = { txHash: 'dd', eventIndex: 0, from: 'G', to: POOL, asset: 'native', amount: 700n, muxedId: 999n };
+  const e = { txHash: 'dd', eventIndex: 0, contractId: 'CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC', from: 'G', to: POOL, asset: 'native', amount: 700n, muxedId: 999n };
   const { credits, report } = recomputeSubledger([e], { poolContractId: POOL, knownIds: new Set(['7']) });
   assert.equal(credits.size, 0);
   assert.equal(report.unknownId, 1);

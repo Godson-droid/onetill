@@ -51,7 +51,7 @@ if (args.demo) {
   } catch { memo = undefined; }
   const events = (got.events?.contractEventsXdr ?? []).flat().map(ev => ({
     topics: ev.body.v0.topics.map(t => String(scValToNative(t))),
-    data: scValToNative(ev.body.v0.data),
+    data: scValToNative(ev.body.v0.data), contractId: ev.contractId ? ev.contractId().toString() : null,
   }));
   observation = { txHash: args.tx, ledger: got.ledger, memo, events };
   expectation = {

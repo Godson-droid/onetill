@@ -13,7 +13,7 @@ import { sep7PayUri } from './sep7.mjs';
 
 export function paymentRequirements({ poolContractId, customerId, amountStroops, asset = 'native', assetCode = 'XLM', assetIssuer = null, resource = '/paid', issuedAtLedger, memo, invoiceId, tokenContractId, allowUnboundInvoice } = {}) {
   const till = new OneTill({ poolContractId, asset, tokenContractId });
-  const { address, expectation } = till.expectPayment({ customerId, amountStroops, asset, issuedAtLedger, memo, invoiceId, tokenContractId, allowUnboundInvoice });
+  const { address, expectation } = till.expectPayment({ customerId, amountStroops, asset, issuedAtLedger, memo, invoiceId: invoiceId ?? resource, tokenContractId, allowUnboundInvoice });
   return {
     x402Version: 1,
     style: 'x402-style, OneTill testnet, not an official facilitator',
@@ -35,9 +35,10 @@ export function paymentRequirements({ poolContractId, customerId, amountStroops,
 // Decide one request. headers carry x-payment with the paid tx hash;
 // observation is that transaction read from chain by the caller, so
 // this stays pure and testable. seenTxHashes is the spent store.
-export function handlePaywall({ requirements, headers = {}, observation = null, seenTxHashes = new Set() } = {}) {
+export function handlePaywall({ requirements, headers = {}, observation = null, seenTxHashes = new Set(), resource } = {}) {
   const req = requirements?.accepts?.[0];
   if (!req) return { status: 500, body: { error: 'paywall misconfigured' } };
+  if (resource !== undefined && req.resource !== resource) return { status: 402, body: { error: 'resource_mismatch' } };
   const txHash = headers['x-payment'] ?? headers['X-Payment'];
   if (!txHash) {
     return { status: 402, headers: { 'content-type': 'application/json' }, body: requirements };
@@ -46,7 +47,7 @@ export function handlePaywall({ requirements, headers = {}, observation = null, 
     return { status: 402, body: { ...requirements, error: 'payment transaction not found on chain' } };
   }
   const till = new OneTill({ poolContractId: req.poolContractId, asset: req.asset });
-  const verdict = till.inspect(observation, req.expectation, seenTxHashes);
+  const verdict = till.inspect({ ...observation, invoiceId: req.resource }, req.expectation, seenTxHashes);
   if (!verdict.paid) {
     return { status: 402, body: { ...requirements, error: verdict.verdict, reasons: verdict.reasons } };
   }

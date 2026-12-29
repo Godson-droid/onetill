@@ -50,7 +50,11 @@ export function appendReceipt(entries, receipt) {
   return [...entries, entry];
 }
 
-export function verifyReceiptLog(entries) {
+export function receiptLogHead(entries) {
+  const v = verifyReceiptLog(entries);
+  return v.ok ? v.headHash : null;
+}
+export function verifyReceiptLog(entries, expectedHeadHash) {
   if (!Array.isArray(entries)) return { ok: false, brokenAt: 0, reason: 'not_an_array' };
   let prevHash = GENESIS;
   for (let i = 0; i < entries.length; i++) {
@@ -59,6 +63,9 @@ export function verifyReceiptLog(entries) {
     if (e.prevHash !== prevHash) return { ok: false, brokenAt: i, reason: 'prev_hash_mismatch' };
     if (e.hash !== receiptHash(e)) return { ok: false, brokenAt: i, reason: 'hash_mismatch' };
     prevHash = e.hash;
+  }
+  if (expectedHeadHash !== undefined && expectedHeadHash !== prevHash) {
+    return { ok: false, brokenAt: entries.length, reason: 'head_hash_mismatch', headHash: prevHash };
   }
   return { ok: true, entries: entries.length, headHash: prevHash };
 }
@@ -79,7 +86,7 @@ export function parseReceiptLog(text) {
 // Spreadsheet export for merchant reconciliation. Fields are quoted so
 // a verdict or identifier can never break a row.
 export function serializeReceiptCsv(entries) {
-  const cell = v => `"${String(v ?? '').replaceAll('"', '""')}"`;
+  const cell = v => { const s = String(v ?? ''); const safe = /^[=+\-@\t\r]/.test(s) ? `'${s}` : s; return `"${safe.replaceAll('"', '""')}"`; };
   const rows = entries.map(e => [e.seq, e.txHash, e.verdict, e.customerId, e.amount, e.asset, e.at, e.hash].map(cell).join(','));
   return ['seq,tx_hash,verdict,customer_id,amount_stroops,asset,at,hash', ...rows].join('\n') + '\n';
 }

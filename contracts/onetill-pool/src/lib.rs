@@ -112,6 +112,14 @@ impl OneTillPool {
         if watcher_delay_ledgers > MAX_WATCHER_DELAY {
             panic!("watcher delay above maximum");
         }
+        // Audit H4: token must answer as a token contract for this pool
+        // (balance and decimals) at init; a non token address traps here
+        // instead of silently anchoring solvency to a dead contract.
+        // Asset identity still must be checked against the published
+        // expected SAC in config getters before addresses are published.
+        let probe = token::Client::new(&env, &token);
+        let _ = probe.balance(&env.current_contract_address());
+        let _ = probe.decimals();
         let s = env.storage().instance();
         s.set(&DataKey::Operator, &operator);
         s.set(&DataKey::Token, &token);
@@ -154,10 +162,11 @@ impl OneTillPool {
     }
     /// Surplus above net liabilities: pooled minus (liabilities minus
     /// cumulative withdrawals). Refunds and recovery may touch only
-    /// this. With no active root, net liabilities are zero and the
-    /// whole balance is surplus, but governed recovery still needs
-    /// operator plus guardian authorisation.
+    /// this. Audit H1 fix: with no active root there is NO surplus.
+    /// Deposits before the first root are unanchored customer funds,
+    /// never recoverable merely because liabilities are unstated.
     fn surplus(env: &Env) -> i128 {
+        if !env.storage().instance().has(&DataKey::Root) { return 0; }
         let liabilities: i128 = env.storage().instance().get(&DataKey::TotalLiabilities).unwrap_or(0);
         let withdrawn: i128 = env.storage().instance().get(&DataKey::TotalWithdrawn).unwrap_or(0);
         let net = liabilities.checked_sub(withdrawn).unwrap_or(0);
@@ -199,6 +208,7 @@ impl OneTillPool {
     /// Returns the ledger at which it becomes activatable.
     pub fn anchor_root(env: Env, root: BytesN<32>, total_liabilities: i128, customer_count: u32, snapshot_ledger: u32) -> u32 {
         Self::operator(&env).require_auth();
+        Self::require_not_paused(&env); // audit H5: pause freezes governance
         Self::bump(&env);
         if total_liabilities < 0 {
             panic!("negative liabilities");
@@ -220,6 +230,18 @@ impl OneTillPool {
         let active_snapshot: u32 = env.storage().instance().get(&DataKey::SnapshotLedger).unwrap_or(0);
         if active_snapshot > 0 && snapshot_ledger <= active_snapshot {
             panic!("snapshot does not advance");
+        }
+        // Audit H2: replacement pending roots must advance snapshot too,
+        // and a root insolvent at proposal time is refused immediately,
+        // not only at activation.
+        let pending_snapshot: u32 = env.storage().instance().get(&DataKey::PendingSnapshot).unwrap_or(0);
+        if pending_snapshot > 0 && snapshot_ledger <= pending_snapshot {
+            panic!("snapshot does not advance past pending");
+        }
+        let withdrawn0: i128 = env.storage().instance().get(&DataKey::TotalWithdrawn).unwrap_or(0);
+        if total_liabilities < withdrawn0 { panic!("liabilities below cumulative withdrawals"); }
+        if total_liabilities.checked_sub(withdrawn0).expect("net overflow") > Self::pooled(&env) {
+            panic!("root insolvent at proposal");
         }
         let activates_at = now.checked_add(delay).expect("activation ledger overflow");
         let window = delay.checked_mul(10).unwrap_or(u32::MAX);
@@ -245,6 +267,7 @@ impl OneTillPool {
     /// Callable by anyone.
     pub fn activate_root(env: Env) -> u32 {
         Self::bump(&env);
+        Self::require_not_paused(&env); // audit H5: pause freezes governance
         let s = env.storage().instance();
         let root: BytesN<32> = s.get(&DataKey::PendingRoot).expect("no pending root");
         let activates_at: u32 = s.get(&DataKey::PendingActivatesAt).unwrap_or(0);
@@ -344,12 +367,14 @@ impl OneTillPool {
     // ---- allowlist: guardian approves every destination ----
     pub fn add_allowlist(env: Env, to: Address) {
         Self::guardian(&env).require_auth();
+        Self::require_not_paused(&env); // audit H5: pause freezes governance
         Self::bump(&env);
         env.storage().instance().set(&DataKey::Allowlist(to.clone()), &true);
         env.events().publish((Symbol::new(&env, "allowlist_added"),), to);
     }
     pub fn remove_allowlist(env: Env, to: Address) {
         Self::guardian(&env).require_auth();
+        Self::require_not_paused(&env); // audit H5: pause freezes governance
         Self::bump(&env);
         env.storage().instance().remove(&DataKey::Allowlist(to.clone()));
         env.events().publish((Symbol::new(&env, "allowlist_removed"),), to);
@@ -378,6 +403,7 @@ impl OneTillPool {
     /// can cancel meanwhile. The old operator cannot veto its removal.
     pub fn propose_operator(env: Env, new_operator: Address) {
         Self::guardian(&env).require_auth();
+        Self::require_not_paused(&env); // audit H5: pause freezes governance
         Self::bump(&env);
         if new_operator == Self::guardian(&env) {
             panic!("operator must differ from guardian");
@@ -389,6 +415,7 @@ impl OneTillPool {
         env.events().publish((Symbol::new(&env, "operator_proposed"),), (new_operator, at));
     }
     pub fn accept_operator(env: Env) {
+        Self::require_not_paused(&env);
         Self::bump(&env);
         let s = env.storage().instance();
         let new_operator: Address = s.get(&DataKey::PendingOperator).expect("no pending operator");
@@ -397,8 +424,11 @@ impl OneTillPool {
         if env.ledger().sequence() < at {
             panic!("rotation delay not elapsed");
         }
+        let old_operator = Self::operator(&env);
         s.set(&DataKey::Operator, &new_operator);
         s.set(&DataKey::Allowlist(new_operator.clone()), &true);
+        // Audit H3: rotated out operator loses allowlist automatically.
+        if old_operator != new_operator { s.remove(&DataKey::Allowlist(old_operator)); }
         s.remove(&DataKey::PendingOperator);
         s.remove(&DataKey::OperatorRotationAt);
         env.events().publish((Symbol::new(&env, "operator_rotated"),), new_operator);
@@ -417,6 +447,7 @@ impl OneTillPool {
     /// silently replace the veto key.
     pub fn propose_guardian(env: Env, new_guardian: Address) {
         Self::operator(&env).require_auth();
+        Self::require_not_paused(&env); // audit H5: pause freezes governance
         Self::bump(&env);
         if new_guardian == Self::operator(&env) {
             panic!("guardian must differ from operator");
@@ -428,6 +459,7 @@ impl OneTillPool {
         env.events().publish((Symbol::new(&env, "guardian_proposed"),), (new_guardian, at));
     }
     pub fn accept_guardian(env: Env) {
+        Self::require_not_paused(&env);
         Self::bump(&env);
         let s = env.storage().instance();
         let new_guardian: Address = s.get(&DataKey::PendingGuardian).expect("no pending guardian");
@@ -892,6 +924,36 @@ mod test {
         assert!(client.try_activate_root().is_err());
     }
 
+    #[test]
+    fn no_surplus_before_first_root() {
+        let (_env, client, operator, _g, _pool) = setup();
+        assert_eq!(client.surplus_balance(), 0);
+        assert!(client.try_refund(&operator, &1).is_err());
+        assert!(client.try_recover_surplus(&operator, &1).is_err());
+    }
+    #[test]
+    fn pause_freezes_governance_but_not_veto() {
+        let (env, client, operator, _g, _pool) = setup();
+        let root = BytesN::from_array(&env, &[4u8; 32]);
+        client.anchor_root(&root, &100_000, &10, &1_000);
+        client.pause(&operator);
+        env.ledger().set_sequence_number(1_000 + DELAY);
+        assert!(client.try_activate_root().is_err());
+        assert!(client.try_anchor_root(&root, &100_000, &10, &(1_000 + DELAY)).is_err());
+        assert!(client.try_add_allowlist(&operator).is_err());
+        client.veto_root(); // protective veto stays available while paused
+        assert!(client.pending_root().is_none());
+    }
+    #[test]
+    fn operator_rotation_removes_old_allowlist() {
+        let (env, client, operator, _g, _pool) = setup();
+        let new_operator = Address::generate(&env);
+        client.propose_operator(&new_operator);
+        env.ledger().set_sequence_number(1_000 + DELAY);
+        client.accept_operator();
+        assert!(!client.is_allowlisted(&operator));
+        assert!(client.is_allowlisted(&new_operator));
+    }
     #[test]
     fn extend_ttl_is_callable_by_anyone() {
         let (env, client, _op, _g, _pool) = setup();

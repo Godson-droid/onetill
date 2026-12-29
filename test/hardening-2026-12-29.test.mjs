@@ -64,7 +64,7 @@ test('hardening old deposit cannot pay later invoice and paid tx is consumed', (
   const seen = new Set();
   const paid = matchInvoice(invoice, [ev({ ledger: 150, invoiceId: 'inv-2' })], seen);
   assert.equal(paid.paid, true);
-  assert.equal(seen.has('tx1'), true);
+  assert.equal(seen.has('tx1:0'), true);
   assert.equal(matchInvoice(invoice, [ev({ ledger: 150, invoiceId: 'inv-2' })], seen).paid, false);
 });
 
@@ -114,7 +114,7 @@ test('hardening inspector consumes paid tx and authenticates token contract', ()
   // Seen registry as a plain array must not crash and must consume.
   const arrSeen = [];
   assert.equal(inspectPayment(good, exp, arrSeen).paid, true);
-  assert.deepEqual(arrSeen, ['pay1']);
+  assert.deepEqual(arrSeen, ['pay1:0']);
   assert.equal(inspectPayment(good, exp, arrSeen).verdict, 'DUPLICATE');
   assert.equal(matchInvoice(
     { customerId: 7, amount: 500n, asset: 'native', poolContractId: POOL },
@@ -143,4 +143,20 @@ test('hardening inspector consumes paid tx and authenticates token contract', ()
   assert.equal(netted.credits.get('7'), 200n);
   assert.equal(netted.report.poolOutflow, 1);
   assert.equal(netted.report.debitDuplicates, 1);
+});
+
+test('fresh audit M2 M3 M4 M6 defaults', async () => {
+  const { recomputeSubledger: rc } = await import('../src/onetill.mjs');
+  const mixed = rc([ev(), ev({ txHash: 'tx2', asset: 'USDC' })], { poolContractId: POOL, knownIds: new Set(['7']) });
+  assert.equal(mixed.report.wrongAsset, 1);
+  const nullFirst = rc([ev({ contractId: null }), ev({ txHash: 'tx3' })], { poolContractId: POOL, knownIds: new Set(['7']), asset: 'native' });
+  assert.equal(nullFirst.credits.get('7'), 500n);
+  assert.equal(matchInvoice({ customerId: 7, amount: 500n, asset: 'native', poolContractId: POOL, issuedAtLedger: 0, expiresAtLedger: 0 }, [ev()], new Set()).paid, false);
+  const { appendReceipt, verifyReceiptLog, receiptLogHead } = await import('../src/receipt-log.mjs');
+  const log = appendReceipt([], { txHash: 'a', verdict: 'PAID' });
+  assert.equal(verifyReceiptLog(log, receiptLogHead(log)).ok, true);
+  assert.equal(verifyReceiptLog([], receiptLogHead(log)).ok, false);
+  const { creditWebhookPayload, verifyWebhook } = await import('../src/webhook.mjs');
+  assert.throws(() => creditWebhookPayload({ poolContractId: OTHER, event: ev() }));
+  assert.equal(verifyWebhook({ body: '{}', headers: {}, secret: 'x'.repeat(20) }).reason, 'missing_event_id');
 });

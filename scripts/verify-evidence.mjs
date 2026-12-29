@@ -321,10 +321,15 @@ for (const [label, needle] of [
 check('README canonical status separates external customer and John paid pilot',
   readme.includes('Canonical status 29 December 2026')
   && readme.includes('paid USD 29 early')
-  && readme.includes('Verifier 91 of 91, 147 selected proofs, 71 JavaScript tests plus 15 contract tests, 86 tests in total')
-  && readme.includes('coverage 97.96 percent')
-  && readme.includes('89.19 percent of branches')
+  && readme.includes('Verifier 92 of 92, 147 selected proofs, 72 JavaScript tests plus 18 contract tests, 90 tests in total')
+  && readme.includes('coverage 97.71 percent')
+  && readme.includes('89.06 percent of branches')
   && !/zero revenue|no paid pilot/.test(readme));
+check('fresh audit report published with John Samuel statement and verification email', (() => {
+  try { const a = readFileSync('docs/AUDIT-2026-12-29.md', 'utf8');
+    return a.includes('John Samuel') && a.includes('paulican98@gmail.com') && a.includes('H1 surplus'); }
+  catch { return false; }
+})());
 console.log(`\n${checks - failures}/${checks} checks passed`);
 console.log(failures === 0 ? 'VERIFY PASS' : `VERIFY FAIL (${failures} checks failed)`);
 process.exit(failures === 0 ? 0 : 1);

@@ -25,7 +25,7 @@ function rng(seed) {
   };
 }
 const ev = (over = {}) => ({
-  txHash: 'tx1', eventIndex: 0, from: 'GABC', to: POOL,
+  txHash: 'tx1', eventIndex: 0, contractId: 'CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC', from: 'GABC', to: POOL,
   asset: 'native', amount: 700n, muxedId: 7n, ledger: 90, ...over,
 });
 

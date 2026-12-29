@@ -106,11 +106,11 @@ export function recomputeSubledger(events, {
   const seen = new Set();
   const credits = new Map();
   const autoDebits = [];
-  let pinnedTokenContract;
+  let pinnedTokenContract; let pinnedAsset;
   const report = {
     credited: 0, duplicates: 0, unallocated: 0, unknownId: 0,
     wrongPool: 0, wrongAsset: 0, wrongTokenContract: 0, invalid: 0,
-    debited: 0, debitInvalid: 0, debitDuplicates: 0, poolOutflow: 0,
+    debited: 0, debitInvalid: 0, debitDuplicates: 0, debitExcess: 0, poolOutflow: 0,
     grossCreditedStroops: '0', netCreditedStroops: '0',
   };
   let gross = 0n;
@@ -128,7 +128,12 @@ export function recomputeSubledger(events, {
     // wrong asset, wrong token contract or unknown ID entry must not
     // poison the key and suppress a later genuine entry.
     const eventContract = e.contractId ?? e.contract_id ?? null;
-    if (asset !== undefined && e.asset !== asset) { report.wrongAsset++; continue; }
+    // Audit M2: omitted asset pins to first asset; mixed assets refused.
+    const expectedAsset = asset ?? pinnedAsset;
+    if (expectedAsset !== undefined && e.asset !== expectedAsset) { report.wrongAsset++; continue; }
+    if (pinnedAsset === undefined && asset === undefined && typeof e.asset === 'string') pinnedAsset = e.asset;
+    // Audit M2: null contract cannot pin stream.
+    if (tokenContractId === undefined && pinnedTokenContract === undefined && !eventContract) { report.wrongTokenContract++; continue; }
     // Token authentication by default where possible: an explicit
     // tokenContractId is enforced; without one, the first contract ID
     // seen pins the stream and any different contract is refused, so a
@@ -176,7 +181,7 @@ export function recomputeSubledger(events, {
       // (or derived from events and also supplied) nets once.
       const dKey = d.txHash !== undefined
         ? `${d.txHash}:${d.eventIndex ?? ''}`
-        : (d.idempotencyKey ?? d.id);
+        : (d.idempotencyKey ?? d.id ?? `nokey:${d.customerId ?? d.muxedId}:${d.amount}`);
       if (dKey !== undefined && dKey !== null) {
         if (debitKeys.has(String(dKey))) { report.debitDuplicates++; continue; }
         debitKeys.add(String(dKey));
@@ -184,7 +189,7 @@ export function recomputeSubledger(events, {
       const idKey = customerId(d.customerId ?? d.muxedId).toString();
       const amount = positiveAmount(d.amount, 'debit amount');
       const current = credits.get(idKey) ?? 0n;
-      if (amount > current) { report.debitInvalid++; continue; }
+      if (amount > current) { report.debitInvalid++; report.debitExcess++; continue; }
       const next = current - amount;
       if (next === 0n) credits.delete(idKey); else credits.set(idKey, next);
       report.debited++;
@@ -327,6 +332,9 @@ export function matchInvoice(invoice, events, seenTxHashes) {
   } catch {
     return { paid: false, disposition: 'REJECTED', action: 'DO_NOT_RELEASE', reasons: ['invalid_invoice'], quarantined };
   }
+  if (invoice.expiresAtLedger !== undefined && (!Number.isSafeInteger(invoice.expiresAtLedger) || invoice.expiresAtLedger <= 0)) {
+    return { paid: false, disposition: 'REJECTED', action: 'DO_NOT_RELEASE', reasons: ['invalid_expiry'], quarantined };
+  }
   if (!Array.isArray(events)) return { paid: false, disposition: 'REJECTED', action: 'DO_NOT_RELEASE', reasons: ['no_matching_deposit'], quarantined };
   const seen = seenRegistry(seenTxHashes);
   // Invoice binding by default: without an issued at ledger lower
@@ -340,7 +348,8 @@ export function matchInvoice(invoice, events, seenTxHashes) {
   }
   for (const e of events) {
     if (!e || typeof e.txHash !== 'string') { reasons.push('invalid_event'); continue; }
-    if (seen.has(e.txHash)) { reasons.push('replayed_tx'); continue; }
+    const seenKey = Number.isSafeInteger(e.eventIndex) ? `${e.txHash}:${e.eventIndex}` : e.txHash;
+    if (seen.has(e.txHash) || seen.has(seenKey)) { reasons.push('replayed_tx'); continue; }
     if (invoice.poolContractId && e.to !== invoice.poolContractId) { reasons.push('wrong_pool'); continue; }
     let eventCustomer = null; let eventAmount;
     try {
@@ -364,7 +373,7 @@ export function matchInvoice(invoice, events, seenTxHashes) {
     if (eventAmount !== invoiceAmount) {
       const reason = eventAmount < invoiceAmount ? 'partial_payment' : 'overpayment';
       reasons.push(reason);
-      const expiryOk = (!invoice.expiresAtLedger
+      const expiryOk = (invoice.expiresAtLedger === undefined
         || (Number.isSafeInteger(e.ledger) && e.ledger <= invoice.expiresAtLedger))
         && (invoice.issuedAtLedger === undefined
           || (Number.isSafeInteger(e.ledger) && e.ledger >= invoice.issuedAtLedger));
@@ -384,16 +393,16 @@ export function matchInvoice(invoice, events, seenTxHashes) {
       }
       continue;
     }
-    if (invoice.expiresAtLedger) {
+    if (invoice.expiresAtLedger !== undefined) {
       if (!Number.isSafeInteger(e.ledger)) { reasons.push('missing_ledger'); continue; }
       if (e.ledger > invoice.expiresAtLedger) { reasons.push('expired_invoice'); continue; }
     }
     // Consume the transaction in the caller supplied registry so the
     // same deposit cannot pay a second invoice (hardening).
-    seen.add(e.txHash);
+    seen.add(seenKey);
     return {
       paid: true, disposition: 'PAID', action: 'RELEASE_GOODS', txHash: e.txHash,
-      consumedTxHash: e.txHash, invoiceId: invoice.invoiceId ?? invoice.memo ?? null,
+      consumedTxHash: seenKey, invoiceId: invoice.invoiceId ?? invoice.memo ?? null,
       reasons, quarantined,
     };
   }

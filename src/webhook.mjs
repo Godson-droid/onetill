@@ -21,7 +21,7 @@ function requireSecret(secret) {
 
 // Build the credit payload from one attributed deposit event. Amounts
 // stay integer stroops as strings, never floats.
-export function creditWebhookPayload({ poolContractId, asset, event, creditedAt } = {}) {
+export function creditWebhookPayload({ poolContractId, asset, tokenContractId, event, creditedAt, seenEventIds } = {}) {
   if (!event || typeof event.txHash !== 'string' || !event.txHash) {
     throw new TypeError('event.txHash is required');
   }
@@ -33,8 +33,17 @@ export function creditWebhookPayload({ poolContractId, asset, event, creditedAt 
   }
   const amount = BigInt(event.amount);
   if (amount <= 0n) throw new RangeError('amount must be positive');
+  // Audit M6: payload must match claimed pool, asset and token contract.
+  if (poolContractId && event.to && event.to !== poolContractId) throw new TypeError('event pool mismatch');
+  if (asset && event.asset && event.asset !== asset) throw new TypeError('event asset mismatch');
+  if (tokenContractId && (event.contractId ?? event.contract_id ?? null) !== tokenContractId) throw new TypeError('event token contract mismatch');
+  const eventId = `evt_${event.txHash}_${event.eventIndex}`;
+  if (seenEventIds) {
+    if (seenEventIds.has(eventId)) throw new TypeError('event already credited');
+    seenEventIds.add(eventId);
+  }
   return {
-    id: `evt_${event.txHash}_${event.eventIndex}`,
+    id: eventId,
     type: 'deposit.credited',
     created: creditedAt ?? Math.floor(Date.now() / 1000),
     data: {
@@ -78,7 +87,7 @@ export function signWebhook({ payload, secret, timestamp } = {}) {
 // the timestamp window. Returns { ok, reason, payload } and never
 // throws on hostile input.
 export function verifyWebhook({
-  body, headers = {}, secret, seenEventIds,
+  body, headers = {}, secret, seenEventIds, allowNoSeenStore = false,
   now = Math.floor(Date.now() / 1000),
   toleranceSeconds = WEBHOOK_TOLERANCE_SECONDS,
 } = {}) {
@@ -105,6 +114,7 @@ export function verifyWebhook({
   let payload;
   try { payload = JSON.parse(body); } catch { return fail('bad_json'); }
   if (!payload || payload.id !== eventId) return fail('event_id_mismatch');
+  if (!seenEventIds && !allowNoSeenStore) return fail('missing_seen_store');
   if (seenEventIds) {
     if (seenEventIds.has(eventId)) return fail('replayed_event');
     seenEventIds.add(eventId);
@@ -123,6 +133,10 @@ export async function deliverWebhook({
   if (typeof url !== 'string' || !/^https:\/\//.test(url)) {
     throw new TypeError('webhook url must be https');
   }
+  const host = new URL(url).hostname.toLowerCase();
+  if (host === 'localhost' || host.endsWith('.local') || /^(127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|::1|0\.)/.test(host)) {
+    throw new TypeError('webhook url host not allowed');
+  }
   if (!Number.isSafeInteger(maxAttempts) || maxAttempts < 1 || maxAttempts > 8) {
     throw new RangeError('maxAttempts must be between 1 and 8');
   }
@@ -130,7 +144,7 @@ export async function deliverWebhook({
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     const { body, headers } = signWebhook({ payload, secret });
     try {
-      const res = await fetchImpl(url, { method: 'POST', headers, body });
+      const res = await fetchImpl(url, { method: 'POST', headers, body, redirect: 'manual', signal: AbortSignal.timeout(10000) });
       if (res.status >= 200 && res.status < 300) {
         return { delivered: true, attempts: attempt, status: res.status };
       }

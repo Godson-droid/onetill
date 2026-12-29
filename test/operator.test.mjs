@@ -10,7 +10,7 @@ import {
 const POOL = 'CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC';
 const SECRET = 'operator-webhook-secret-0123456789';
 const EVENT = {
-  txHash: 'abc123', eventIndex: 2, from: 'GABC', to: POOL,
+  txHash: 'abc123', eventIndex: 2, contractId: 'CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC', from: 'GABC', to: POOL,
   asset: 'native', amount: 5000000n, muxedId: 7n, ledger: 12345,
 };
 const NOW = 1766700000;
