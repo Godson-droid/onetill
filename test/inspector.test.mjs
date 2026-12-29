@@ -21,7 +21,7 @@ test('inspector pays exact match and reports every check', () => {
   const r = inspectPayment(obs([goodEvent]), expectation);
   assert.equal(r.verdict, 'PAID');
   assert.deepEqual(r.checks, {
-    duplicate: false, pool: true, customer: true, asset: true,
+    duplicate: false, pool: true, customer: true, asset: true, tokenContract: true,
     amount: true, memo: true, expiry: true,
   });
 });
