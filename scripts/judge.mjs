@@ -11,7 +11,7 @@
 // withdrawals, capped by the active anchored liabilities.
 import {
   Keypair, Contract, Address, TransactionBuilder, Networks, rpc, Operation,
-  Asset, nativeToScVal, scValToNative, xdr, hash,
+  Asset, nativeToScVal, scValToNative, xdr, hash, authorizeEntry, SorobanDataBuilder,
 } from '@stellar/stellar-sdk';
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
@@ -23,7 +23,7 @@ import { ensureWasm, datedEvidencePath } from './run-helpers.mjs';
 const RPC = 'https://soroban-testnet.stellar.org';
 const NATIVE_SAC = 'CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC';
 const CUSTOMERS = 10;
-const WATCHER_DELAY = 3; // ledgers, small so the judge run stays quick
+const WATCHER_DELAY = 12; // ledgers
 const server = new rpc.Server(RPC);
 const evidence = { date: new Date().toISOString(), network: 'testnet', watcherDelayLedgers: WATCHER_DELAY };
 let failures = 0;
@@ -66,9 +66,46 @@ async function buildTx(ops, signer) {
   for (const op of ops) tx.addOperation(op);
   return tx.setTimeout(180).build();
 }
-async function submit(ops, label, signer = operator) {
+
+// Init now needs guardian consent as well as operator authorisation.
+// prepareTransaction records the guardian as a non source auth entry;
+// that entry must be signed with authorizeEntry, because an extra
+// envelope signature does not sign the entry and would be rejected as
+// an unused signature. Resources are padded because simulation prices
+// auth with placeholder signatures and real verification costs more.
+async function signAuthEntries(tx, authSigners) {
+  if (!authSigners.length) return tx;
+  const latest = await server.getLatestLedger();
+  const invoke = tx.operations[0];
+  const auth = [];
+  for (const entry of invoke.auth ?? []) {
+    if (entry.credentials.type === 'sorobanCredentialsSourceAccount') {
+      auth.push(entry);
+    } else {
+      auth.push(await authorizeEntry(
+        entry, authSigners[0], latest.sequence + 100, Networks.TESTNET));
+    }
+  }
+  const simData = tx.toEnvelope().value.tx.ext.value;
+  const padded = new SorobanDataBuilder(simData)
+    .setResources(
+      simData.resources.instructions + 1_000_000,
+      simData.resources.diskReadBytes,
+      simData.resources.writeBytes,
+    )
+    .setResourceFee(String(BigInt(simData.resourceFee) + 100_000n))
+    .build();
+  return TransactionBuilder.cloneFrom(tx)
+    .clearOperations()
+    .addOperation(Operation.invokeHostFunction({ source: invoke.source, func: invoke.func, auth }))
+    .setSorobanData(padded)
+    .build();
+}
+
+async function submit(ops, label, signer = operator, authSigners = []) {
   let tx = await buildTx(ops, signer);
   tx = await server.prepareTransaction(tx);
+  tx = await signAuthEntries(tx, authSigners);
   tx.sign(signer);
   const sent = await server.sendTransaction(tx);
   if (sent.status === 'ERROR') throw new Error(`${label} send error ${JSON.stringify(sent.errorResult)}`);
@@ -136,7 +173,7 @@ const init = await submit([pool.call(
   new Address(NATIVE_SAC).toScVal(),
   new Address(guardian.publicKey()).toScVal(),
   nativeToScVal(WATCHER_DELAY, { type: 'u32' }),
-)], 'init pool (guardian + watcher delay)');
+)], 'init pool (guardian + watcher delay)', operator, [guardian]);
 evidence.initTx = init.hash;
 check('fresh pool deployed and initialised', true, poolId);
 
@@ -168,13 +205,16 @@ evidence.rootHash = tree.rootHash;
 
 // 3. Guardian veto demo: operator proposes a false root inflating
 //    liabilities tenfold; guardian vetoes; activation is then impossible.
+const falseSnapshotLedger = (await server.getLatestLedger()).sequence;
 const falseAnchor = await submit([pool.call(
   'anchor_root',
   xdr.ScVal.scvBytes(Buffer.from('aa'.repeat(32), 'hex')),
   nativeToScVal(tree.totalLiabilities * 10n, { type: 'i128' }),
   nativeToScVal(CUSTOMERS, { type: 'u32' }),
+  nativeToScVal(falseSnapshotLedger, { type: 'u32' }),
 )], 'propose FALSE root (10x liabilities)');
 evidence.falseRootProposeTx = falseAnchor.hash;
+evidence.falseSnapshotLedger = falseSnapshotLedger;
 const pendingFalse = await view(pool.call('pending_root'));
 check('false root is pending, not active', pendingFalse !== null && pendingFalse[1] === tree.totalLiabilities * 10n,
   `activates at ledger ${pendingFalse?.[3]}`);
@@ -185,13 +225,16 @@ await refused(pool.call('activate_root'), 'activation after veto refused (no pen
 
 // 4. True root: pending during the delay, no withdrawal headroom, early
 //    activation refused, then anyone activates after the delay.
+const snapshotLedger = (await server.getLatestLedger()).sequence;
 const anchor = await submit([pool.call(
   'anchor_root',
   xdr.ScVal.scvBytes(Buffer.from(tree.rootHash, 'hex')),
   nativeToScVal(tree.totalLiabilities, { type: 'i128' }),
   nativeToScVal(CUSTOMERS, { type: 'u32' }),
+  nativeToScVal(snapshotLedger, { type: 'u32' }),
 )], 'propose true root');
 evidence.trueRootProposeTx = anchor.hash;
+evidence.snapshotLedger = snapshotLedger;
 const activatesAt = Number(scValToNative(anchor.got.returnValue));
 evidence.activatesAtLedger = activatesAt;
 check('true root pending with watcher delay', activatesAt === anchor.got.ledger + WATCHER_DELAY,

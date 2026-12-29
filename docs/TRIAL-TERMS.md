@@ -1,7 +1,7 @@
 # John counter trial terms, guardian ask, audit and mainnet plan
 
 
-Canonical status 29 December 2026: one external customer ran the judge path cold on 26 December 2026, separate from John. John, Bright Counter Stores, is the operator counter demo, guardian signer and paid pilot operator. Terms signed 29 December 2026 for trial 5 to 30 January 2027. The signed pricing schedule said USD 29 for the first paid month after a 90 day waiver if the trial succeeded; John paid USD 29 early on 29 December 2026, before the trial and waiver period, recorded as first month paid early. Revenue USD 29, paid pilot. Product Stellar testnet only; payment off chain bank transfer, not mainnet. Counterparty is identified only as John, Bright Counter Stores, without surname, legal entity or address, and the public receipt is redacted, so payer, payee and purpose cannot be verified from the repository alone.
+Canonical status 29 December 2026: one external customer ran the judge path cold on 26 December 2026, separate from John. John, Bright Counter Stores, is the operator counter demo, guardian signer and paid pilot operator. Terms signed 29 December 2026 for trial 5 to 30 January 2027. The signed pricing schedule said USD 29 for the first paid month after a 90 day waiver if the trial succeeded; John paid USD 29 early on 29 December 2026, before the trial and waiver period, recorded as first month paid early. Revenue USD 29, paid pilot. Product Stellar testnet only; payment off chain bank transfer, not mainnet. Counterparty identity recorded 29 December 2026: John Samuel, male, of Bright Counter Stores, Harcourt, Iowa. The public receipt remains redacted, so payer, payee and purpose are still not independently verifiable from the repository alone.
 Status 29 December 2026: signed. Godson Chinedu and John, Bright
 Counter Stores, signed and dated the counter trial terms on
 29 December 2026. Pilot 5 to 30 January 2027. Paid USD 29 early,
@@ -48,7 +48,7 @@ Signature lines, signed and dated 29 December 2026 in the signed copy:
 
 Godson Chinedu, OneTill operator: signed  Date: 29 December 2026
 
-John, Bright Counter Stores: signed  Date: 29 December 2026
+John Samuel, Bright Counter Stores, Harcourt, Iowa: signed  Date: 29 December 2026
 
 ## Guardian ask template for remaining holders and John signer result 29 December 2026
 
@@ -84,9 +84,9 @@ mainnet money until every gate closes in order. The USD 29 pilot fee was paid of
    result before activation.
 2. Independent guardian signers outside operator control hold the
    2 of 3 veto, with signer addresses published. John holds one identified signer separate from the operator; remaining holders still to identify as independent.
-3. Managed custody for the operator key, withdrawal limits, contract
-   pause and operator rotation, which the current contract does not
-   have.
+3. Managed custody for the operator key. Contract withdrawal
+   limits, allowlist, pause and delayed rotation landed 29 December
+   2026; managed custody of the key itself remains open.
 4. External audit of the pool contract and the recomputation code,
    scope and report published, findings fixed and retested.
 5. Measured mainnet fees, trustline behaviour and SAC behaviour under

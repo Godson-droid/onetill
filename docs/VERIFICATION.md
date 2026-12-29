@@ -15,7 +15,7 @@ GitHub Codespaces; the committed `.devcontainer/` provides Node 24,
 Rust with the wasm32v1-none target, and runs `npm ci` on create.
 A hosted read only snapshot listing all 89 verifier checks is at
 https://godson-droid.github.io/onetill/web/verify.html (static list
-captured 26 December 2026 and rerun locally at 89 of 89 on 29 December 2026 after newest evidence was added; it does not rerun in the browser).
+captured 26 December 2026 and rerun locally at 91 of 91 on 29 December 2026 after newest evidence was added; it does not rerun in the browser).
 
 ```bash
 npm ci
@@ -24,7 +24,7 @@ npm run verify  # independent evidence verifier, offline
 ```
 
 `npm test` runs 71 JavaScript tests. The contract suite adds 8 tests,
-for 79 tests in total. Beyond the original 10, the suite added
+for 86 tests in total. Beyond the original 10, the suite added
 25 December 2026 covers the payment inspector, hash chained receipts,
 the operator SDK, signed credit webhooks, SEP-7 payment URIs, malformed events, wrong asset and wrong pool
 refusals, duplicate customer ID spellings, proof tampering in every
@@ -53,7 +53,7 @@ the evidence pack through the payment proof inspector, checking pool,
 asset, amount, customer muxed ID, memo, expiry and duplication, with
 hash chained receipts and CSV export for reconciliation. Coverage across `src/` is 97.96 percent of lines and 89.19 percent
 of branches via `npm run coverage`, with the core till and receipt modules at 100 percent of lines and the inspector at 97.11 percent. The count is stated
-honestly: 71 JavaScript test functions plus 8 contract tests, 79 tests
+honestly: 71 JavaScript test functions plus 15 contract tests, 86 tests
 in total,
 executing over 11,000 seeded cases, not thousands of test
 functions.
@@ -78,7 +78,7 @@ stellar contract build
 STELLAR_CLI_VERSION=30.0.1 cargo build --release --target wasm32v1-none
 ```
 
-8 contract tests cover the watcher delay, guardian veto, authorisation
+15 contract tests cover the watcher delay, guardian veto, authorisation
 boundaries, initialisation refusals, root proposal refusals,
 reproposal restarting the delay, and the cumulative withdrawal cap
 across root versions. The release profile enables overflow checks.
@@ -155,7 +155,7 @@ addresses, zero external customer addresses in those campaigns; OneTill has one 
   cheat panel 15 of 15 refused, inspector demo verdict PAID,
   verifier 63 of 63, contract tests 8 of 8, `npm run judge` PASS on
   fresh pool CCIB23PKJZH5ODEBAYZGJVQZH6WWB5RRTABLKHKXRGP4EG4XIAO3UCJ5
-  (deploy transaction prefix 81f502). Dated counts: 51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before later closures raised the current suite to 71 JavaScript tests plus 8 contract tests, 79 tests in total, and the verifier to 89 of 89.
+  (deploy transaction prefix 81f502). Dated counts: 51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before later closures raised the current suite to 71 JavaScript tests plus 15 contract tests, 86 tests in total, and the verifier to 91 of 91.
 
 - `evidence/judge-2026-12-26.json`: final judge run, fresh pool
   CB7UDDM5HGZPJ7I57KWBUNUT3TU4IPAU4BMAPPDOP4AAXDETDELBUM5U, all 14

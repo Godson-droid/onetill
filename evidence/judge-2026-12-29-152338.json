@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-29T15:21:06.318Z",
+  "network": "testnet",
+  "watcherDelayLedgers": 12,
+  "operator": "GARVLWYQJP7DZW6JIK6U2FBMU2DO5ZEEVWC6TWMYR22GJMHPEDMIUF2K",
+  "guardian": "GA6OYCS6IN2K4W4OPEFVNTEMEPYSSLZVNEUQVLOPKBP5WMJN6DJVBUPC",
+  "poolContract": "CDSBXPXBQ5XNKX6EKUYYUWGYSTGBD6JFWOQTTFATMKGO4OXEW3M4NWL5",
+  "deployTx": "2c2cb65dd89b6134cdb584abd5ad731ece194eef1c503880951646879af6067b",
+  "initTx": "aca4e7537ce823e0e88a0b7a9259bd06b03d9d2c174a5d32ba577c6fba8570e9",
+  "customers": 10,
+  "totalLiabilities": "10006105",
+  "rootHash": "848e06eea715ee7485fae163c509a2ec1f0b2e0fbfbb56ddb5bd5810acea1eb3",
+  "falseRootProposeTx": "6e713ee4e517ae9454a959b99950279a2f650a0f7b2da3e7fff8d11edc37d835",
+  "falseSnapshotLedger": 6506814,
+  "guardianVetoTx": "b4c47e212b9f4c75b0520f3d365c8b7e3ce7ee356085d22e420b17a227dc5b60",
+  "trueRootProposeTx": "efae4d367a5eeb183768c5896d27006e12245829cfe7bef04f203ced021bb203",
+  "snapshotLedger": 6506816,
+  "activatesAtLedger": 6506829,
+  "activateTx": "9128d5571d03e65eca76737324a9dac4626a55726e4697f821ef25a73da085dd",
+  "inclusionProofsVerified": 10,
+  "withdrawalTx": "422a82784d339cb0d1e0df1d478c2d0cb562ed249945d08b15d231677b57a6b3",
+  "withdrawalAmount": "500000",
+  "usdc": {
+    "note": "test issued USDC, not Circle USDC",
+    "issuer": "GARVLWYQJP7DZW6JIK6U2FBMU2DO5ZEEVWC6TWMYR22GJMHPEDMIUF2K",
+    "sac": "CDTD6MNOKIAL64IJ6MMNQ4AHCWLHVGU6D3OA74IPG4JO2VFIVHM4KZIE",
+    "sacDeployTx": null,
+    "sacReused": true
+  },
+  "usdcError": "fetch failed",
+  "result": "FAIL"
+}

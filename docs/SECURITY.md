@@ -1,7 +1,7 @@
 # OneTill security model
 
 
-Canonical status 29 December 2026: one external customer ran the judge path cold on 26 December 2026, separate from John. John, Bright Counter Stores, is the operator counter demo, guardian signer and paid pilot operator. Terms signed 29 December 2026 for trial 5 to 30 January 2027. The signed pricing schedule said USD 29 for the first paid month after a 90 day waiver if the trial succeeded; John paid USD 29 early on 29 December 2026, before the trial and waiver period, recorded as first month paid early. Revenue USD 29, paid pilot. Product Stellar testnet only; payment off chain bank transfer, not mainnet. Counterparty is identified only as John, Bright Counter Stores, without surname, legal entity or address, and the public receipt is redacted, so payer, payee and purpose cannot be verified from the repository alone.
+Canonical status 29 December 2026: one external customer ran the judge path cold on 26 December 2026, separate from John. John, Bright Counter Stores, is the operator counter demo, guardian signer and paid pilot operator. Terms signed 29 December 2026 for trial 5 to 30 January 2027. The signed pricing schedule said USD 29 for the first paid month after a 90 day waiver if the trial succeeded; John paid USD 29 early on 29 December 2026, before the trial and waiver period, recorded as first month paid early. Revenue USD 29, paid pilot. Product Stellar testnet only; payment off chain bank transfer, not mainnet. Counterparty identity recorded 29 December 2026: John Samuel, male, of Bright Counter Stores, Harcourt, Iowa. The public receipt remains redacted, so payer, payee and purpose are still not independently verifiable from the repository alone.
 Written 25 December 2026. This page states what OneTill defends, what
 it does not defend, and where the remaining trust sits. The short
 version: accountability, not trustlessness.
@@ -102,8 +102,9 @@ till NOT PAID, exact payment paid.
 Refund presented as payment. A refund is a transfer out of the
 pool, and the inspector recognises it as REFUNDED with disposition
 REFUNDED, never as payment, however exact the amount looks; the
-till stays NOT PAID. The refund path itself is an operator
-withdrawal to the payer inside the active liability cap, receipted
+till stays NOT PAID. The refund path itself is now a governed refund to the payer,
+operator plus guardian authorised and capped at surplus above net
+liabilities, receipted
 in the hash chained log with its disposition. Proven live
 26 December 2026: the quarantined short payment was refunded to
 the payer, tx
@@ -111,16 +112,32 @@ c93180fc27e224c70f1eafb790bf7723f9e472133fc87322584ab6e5eb5d9eed,
 inspector verdict REFUNDED, till NOT PAID, receipt chain verified
 across the quarantine and refund entries.
 
-Withdrawal beyond liabilities. Cumulative withdrawals can never exceed
-the active root total liabilities, enforced on chain with checked
-arithmetic. The cap is cumulative across root versions, so a later
-root grants only the difference and a smaller root grants nothing
-back. Per customer caps are enforced against the recomputed subledger
-before the operator calls withdraw.
+Withdrawal beyond liabilities and operator drain. Withdrawals are
+bounded four ways on chain, hardened 29 December 2026: destination
+must be guardian allowlisted, at most one tenth of active liabilities
+per transaction, at most one quarter per rolling window of 17,280
+ledgers, and cumulative withdrawals never above the active root total
+liabilities, with checked arithmetic. The cumulative cap survives root
+versions, so a later root grants only the difference and a smaller
+root grants nothing back. Draining the pool takes many windows with an
+event trail each time, and the guardian can pause or deallowlist at
+any point. Per customer caps are enforced against the recomputed
+subledger before the operator calls withdraw.
 
-Pool initialisation front running. The named operator must authorise
-its own appointment, the guardian must differ from the operator, and
-the watcher delay must be positive. These checks landed in source
+Pool initialisation front running. Init requires operator AND
+guardian consent, the guardian must differ from the operator, the
+token must be a separate contract, and the watcher delay must be at
+least 12 ledgers. Config getters expose operator, guardian, token,
+delay and paused state, so a misconfigured or front run pool is
+detectable before deposit addresses are published. Roots are bound to
+a fresh advancing snapshot ledger, pending roots expire, and insolvent
+roots cannot activate against the pooled balance. Instance and code
+TTL are extended on every call and by a public extend_ttl. Pause
+blocks every outflow and only the guardian unpauses. Operator and
+guardian rotation are delayed propose and accept flows with cancel
+windows. Refunds, surplus recovery and other token sweeps are
+operator plus guardian authorised and surplus only where the pool
+token is concerned. These checks landed in source
 with unit tests on 25 December 2026 and were proven live the same
 day: a fresh judge run deployed the hardened contract to pool
 CBQATBRHWH5QY4DYBDZPXSCN7GQVTB7366VI7D5IWEZKIN3WHTBKFXG4 and passed
@@ -144,9 +161,12 @@ stated plainly rather than dressed up.
 Guardian abuse. The guardian can veto every proposed root and freeze
 liability updates. It cannot move funds or set liabilities itself.
 
-Key compromise. A compromised operator key can withdraw up to the
-active liabilities cap. A compromised guardian key can block roots.
-Neither key is protected by this code; production key custody is an
+Key compromise. A compromised operator key is bounded by the
+allowlist, per transaction and window caps, and the guardian can
+pause, deallowlist and rotate the operator out through the delayed
+rotation flow. A compromised guardian key can block roots and pause;
+the operator can propose a replacement guardian, cancellable by the
+old guardian inside the delay. Production key custody remains an
 operations decision outside this build.
 
 Asset and network risk. Proof is testnet only, in native XLM, a test
@@ -185,7 +205,7 @@ without a fresh live run would trade a warning for an unproven
 change, so it stays until the next deployment.
 
 One external customer has run the judge path cold on 26 December 2026
-(at the dated counts of 51 tests and verifier 63 of 63; 51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before later closures raised the current suite to 71 JavaScript tests plus 8 contract tests, 79 tests in total, and the verifier to 89 of 89),
+(at the dated counts of 51 tests and verifier 63 of 63; 51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before later closures raised the current suite to 71 JavaScript tests plus 15 contract tests, 86 tests in total, and the verifier to 91 of 91),
 testnet only. John paid pilot revenue USD 29 is recorded below; the external customer is separate from John. Every other count in the proof comes from our own testnet
 runs, labelled as such.
 
@@ -195,9 +215,9 @@ Written 26 December 2026. Owner here means the operator key, the
 only key that can propose roots and withdraw, and each guardian
 signer key. This is an operations runbook, not a claim that
 compromise is defended by the contract: a compromised operator key
-can withdraw up to the active liabilities cap until it is rotated,
-and the contract has no pause or operator rotation function today.
-That gap is stated plainly and closing it is a mainnet gate.
+is bounded by the allowlist and caps until the guardian pauses,
+deallowlists and rotates it out through the contract pause and
+delayed operator rotation functions added 29 December 2026.
 
 Detect. Watchers recompute every proposed root during the watcher
 delay and alarm on any root that does not match recomputation, any
@@ -215,7 +235,8 @@ false root is already active, the withdrawal cap is that root total
 and cannot be lowered by veto; the remaining defence is speed,
 moving the pooled balance by legitimate withdrawal to a fresh pool
 under a new operator key before the attacker drains to the cap,
-with the move receipted and announced. Four, deploy a fresh pool
+with the move receipted and announced; pause and rotation usually
+make this unnecessary. Four, deploy a fresh pool
 with a new operator key and the same 2 of 3 guardian, re-anchor the
 recomputed subledger there, and only then reopen the till.
 
@@ -244,9 +265,8 @@ recomputing every proposed root during the watcher delay; a guardian
 held outside the operator, with its 2 of 3 signers held by people
 or organisations the operator does not control, so veto power
 cannot be captured by the operator alone; the multisig mechanism
-itself is proven on testnet; John holds one identified signer separate from the operator as of 29 December 2026, remaining signer holders are not identified as independent; operator key in managed custody with
-withdrawal limits, plus a contract pause and operator rotation
-path, which the current contract does not have; external audit of the contract and
+itself is proven on testnet; John holds one identified signer separate from the operator as of 29 December 2026, remaining signer holders are not identified as independent; operator key in managed custody, with contract withdrawal limits,
+pause and rotation now in the contract; external audit of the contract and
 the recomputation code; measured mainnet fees, trustline behaviour
 and SAC behaviour under load; and Nigerian regulatory advice before
 holding customer balances. Until then OneTill is testnet proof with
@@ -259,7 +279,7 @@ removed.
 Gate status, 29 December 2026: guardian 2 of 3 multisig mechanism
 proven on testnet, John guardian signer PASS with one identified signer separate from the operator, remaining signer holders not identified as independent, full independent guardian open; watcher delay
 and veto proven, independent watchers open; managed operator key
-custody, contract pause and operator rotation, external audit,
+custody, external audit,
 measured mainnet fees and trustlines, Nigerian regulatory advice
 all open. No mainnet deployment; product testnet, off chain pilot payment received, pilot agreed with John, Bright Counter Stores, 5 to 30 January 2027, terms signed 29 December 2026, paid USD 29, revenue USD 29. Signed trial terms, guardian ask and the ordered audit and mainnet gates are in [TRIAL-TERMS.md](TRIAL-TERMS.md); signed copy [OneTill_John_Counter_Trial_Terms_Signed_and_Dated_29_Dec_2026.pdf](OneTill_John_Counter_Trial_Terms_Signed_and_Dated_29_Dec_2026.pdf), SHA256 e58b31ba24f596baaff1f88d748095c960f6d2ed91da86e48f1cea040fba65b9, supersedes draft status wording inside its body. A small own funds mainnet proof was deliberately not
 attempted before the deadline: unaudited, it would prove deployment

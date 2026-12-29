@@ -5,7 +5,7 @@
 // Every count below comes from chain responses in this run.
 import {
   Keypair, Contract, Address, TransactionBuilder, Networks, rpc, Operation,
-  nativeToScVal, scValToNative, xdr, hash,
+  nativeToScVal, scValToNative, xdr, hash, authorizeEntry, SorobanDataBuilder,
 } from '@stellar/stellar-sdk';
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
@@ -44,9 +44,45 @@ if (existsSync('.local/guardian-key.json')) {
   if (!r.ok) throw new Error('guardian friendbot failed');
 }
 console.log('guardian', guardian.publicKey());
-const WATCHER_DELAY = 2; // ledgers
+const WATCHER_DELAY = 12; // ledgers
 
-async function submit(ops, label, signer = kp) {
+
+// Init now needs guardian consent as well as operator authorisation.
+// prepareTransaction records the guardian as a non source auth entry;
+// that entry must be signed with authorizeEntry, because an extra
+// envelope signature does not sign the entry and would be rejected as
+// an unused signature. Resources are padded because simulation prices
+// auth with placeholder signatures and real verification costs more.
+async function signAuthEntries(tx, authSigners) {
+  if (!authSigners.length) return tx;
+  const latest = await server.getLatestLedger();
+  const invoke = tx.operations[0];
+  const auth = [];
+  for (const entry of invoke.auth ?? []) {
+    if (entry.credentials.type === 'sorobanCredentialsSourceAccount') {
+      auth.push(entry);
+    } else {
+      auth.push(await authorizeEntry(
+        entry, authSigners[0], latest.sequence + 100, Networks.TESTNET));
+    }
+  }
+  const simData = tx.toEnvelope().value.tx.ext.value;
+  const padded = new SorobanDataBuilder(simData)
+    .setResources(
+      simData.resources.instructions + 1_000_000,
+      simData.resources.diskReadBytes,
+      simData.resources.writeBytes,
+    )
+    .setResourceFee(String(BigInt(simData.resourceFee) + 100_000n))
+    .build();
+  return TransactionBuilder.cloneFrom(tx)
+    .clearOperations()
+    .addOperation(Operation.invokeHostFunction({ source: invoke.source, func: invoke.func, auth }))
+    .setSorobanData(padded)
+    .build();
+}
+
+async function submit(ops, label, signer = kp, authSigners = []) {
   let account;
   for (let i = 0; i < 15; i++) {
     try { account = await server.getAccount(signer.publicKey()); break; }
@@ -56,6 +92,7 @@ async function submit(ops, label, signer = kp) {
   for (const op of ops) tx.addOperation(op);
   tx = tx.setTimeout(180).build();
   tx = await server.prepareTransaction(tx);
+  tx = await signAuthEntries(tx, authSigners);
   tx.sign(signer);
   const sent = await server.sendTransaction(tx);
   if (sent.status === 'ERROR') throw new Error(`${label} send error`);
@@ -92,7 +129,7 @@ const pool = new Contract(poolId);
 await submit([pool.call(
   'init', new Address(kp.publicKey()).toScVal(), new Address(SAC).toScVal(),
   new Address(guardian.publicKey()).toScVal(), nativeToScVal(WATCHER_DELAY, { type: 'u32' }),
-)], 'init pool');
+)], 'init pool', kp, [guardian]);
 
 // 2. 100 W addresses, 200 deposits (2 per customer, varying amounts).
 const sac = new Contract(SAC);
@@ -149,11 +186,13 @@ console.log('replay duplicates refused', replayed.report.duplicates);
 
 // 5. Merkle sum root, anchor on chain, inclusion proofs, false root.
 const tree = merkleSumTree(first.credits);
+const snapshotLedger = (await server.getLatestLedger()).sequence;
 const anchor = await submit([pool.call(
   'anchor_root',
   xdr.ScVal.scvBytes(Buffer.from(tree.rootHash, 'hex')),
   nativeToScVal(tree.totalLiabilities, { type: 'i128' }),
   nativeToScVal(CUSTOMERS, { type: 'u32' }),
+  nativeToScVal(snapshotLedger, { type: 'u32' }),
 )], 'propose root');
 // Root is pending for the watcher delay; wait, then activate (anyone may).
 const activatesAt = Number(scValToNative(anchor.got.returnValue));
@@ -211,7 +250,8 @@ const evidence = {
   date: new Date().toISOString(), network: 'testnet', poolContract: poolId, sac: SAC,
   operator: kp.publicKey(), guardian: guardian.publicKey(), watcherDelayLedgers: WATCHER_DELAY,
   customers: CUSTOMERS, deposits: DEPOSITS,
-  depositTxs, plainDepositTx: plain.hash, anchorTx: anchor.hash, activateTx: activation.hash,
+  depositTxs, plainDepositTx: plain.hash, anchorTx: anchor.hash, snapshotLedger,
+  activateTx: activation.hash,
   withdrawalTx: withdrawal.hash,
   creditedReport: first.report, creditedTotal: creditedTotal.toString(),
   expectedTotal: expectedTotal.toString(), replayDuplicatesRefused: replayed.report.duplicates,

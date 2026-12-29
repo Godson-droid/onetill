@@ -38,7 +38,7 @@ import { ensureWasm, datedEvidencePath } from './run-helpers.mjs';
 const RPC = 'https://soroban-testnet.stellar.org';
 const HORIZON = 'https://horizon-testnet.stellar.org';
 const NATIVE_SAC = 'CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC';
-const WATCHER_DELAY = 3;
+const WATCHER_DELAY = 12;
 const INVOICE = 2_500_000n; // 0.2500000 XLM
 const server = new rpc.Server(RPC);
 const evidence = {
@@ -113,9 +113,62 @@ async function submitPrepared(tx, label, envelopeSigners) {
   console.log(`  tx ${label} ${sent.hash} ${got.status} ledger ${got.ledger ?? ''}`);
   return { hash: sent.hash, got };
 }
-async function submit(ops, label, signer = operator) {
+
+// Init now needs guardian consent as well as operator authorisation.
+// prepareTransaction records the guardian as a non source auth entry;
+// that entry must be signed with authorizeEntry, because an extra
+// envelope signature does not sign the entry and would be rejected as
+// an unused signature. The guardian account is 2 of 3, so the entry
+// carries two guardian signatures in one vec, as in vetoAttempt below.
+// Resources are padded because simulation prices auth with placeholder
+// signatures and real verification costs more.
+async function signAuthEntries(tx, authSigners) {
+  if (!authSigners.length) return tx;
+  const latest = await server.getLatestLedger();
+  const invoke = tx.operations[0];
+  const signAll = (preimage, payload) => ({
+    signatureScVal: xdr.ScVal.scvVec([...authSigners]
+      .sort((a, b) => Buffer.compare(
+        StrKey.decodeEd25519PublicKey(a.publicKey()),
+        StrKey.decodeEd25519PublicKey(b.publicKey()),
+      ))
+      .map(signer => nativeToScVal(
+        {
+          public_key: StrKey.decodeEd25519PublicKey(signer.publicKey()),
+          signature: signer.sign(payload),
+        },
+        { type: { public_key: ['symbol', null], signature: ['symbol', null] } },
+      ))),
+  });
+  const auth = [];
+  for (const entry of invoke.auth ?? []) {
+    if (entry.credentials.type === 'sorobanCredentialsSourceAccount') {
+      auth.push(entry);
+    } else {
+      auth.push(await authorizeEntry(
+        entry, signAll, latest.sequence + 100, Networks.TESTNET));
+    }
+  }
+  const simData = tx.toEnvelope().value.tx.ext.value;
+  const padded = new SorobanDataBuilder(simData)
+    .setResources(
+      simData.resources.instructions + 3_000_000,
+      simData.resources.diskReadBytes,
+      simData.resources.writeBytes,
+    )
+    .setResourceFee(String(BigInt(simData.resourceFee) + 300_000n))
+    .build();
+  return TransactionBuilder.cloneFrom(tx)
+    .clearOperations()
+    .addOperation(Operation.invokeHostFunction({ source: invoke.source, func: invoke.func, auth }))
+    .setSorobanData(padded)
+    .build();
+}
+
+async function submit(ops, label, signer = operator, authSigners = []) {
   let tx = await buildTx(ops, signer);
   tx = await server.prepareTransaction(tx);
+  tx = await signAuthEntries(tx, authSigners);
   const r = await submitPrepared(tx, label, [signer]);
   if (r.got.status !== 'SUCCESS') throw new Error(`${label} tx ${r.got.status} ${r.hash}`);
   return r;
@@ -232,7 +285,7 @@ const init = await submit([pool.call(
   new Address(NATIVE_SAC).toScVal(),
   new Address(guardianMaster.publicKey()).toScVal(),
   nativeToScVal(WATCHER_DELAY, { type: 'u32' }),
-)], 'init pool (multisig guardian)');
+)], 'init pool (multisig guardian)', operator, [guardianSigner2, guardianSigner3]);
 evidence.initTx = init.hash;
 check('fresh pool deployed with multisig guardian', true, poolId);
 
@@ -310,13 +363,16 @@ check('quarantined credits stay in the recomputable subledger',
   `${report.credited} deposits, liabilities ${tree.totalLiabilities}`);
 
 // 4. False root, then the veto threshold proof.
+const falseSnapshotLedger = (await server.getLatestLedger()).sequence;
 const falseAnchor = await submit([pool.call(
   'anchor_root',
   xdr.ScVal.scvBytes(Buffer.from('bb'.repeat(32), 'hex')),
   nativeToScVal(tree.totalLiabilities * 10n, { type: 'i128' }),
   nativeToScVal(plan.length, { type: 'u32' }),
+  nativeToScVal(falseSnapshotLedger, { type: 'u32' }),
 )], 'propose FALSE root (10x liabilities)');
 evidence.falseRootProposeTx = falseAnchor.hash;
+evidence.falseSnapshotLedger = falseSnapshotLedger;
 evidence.vetoAttempts = [];
 for (const [label, signers] of [
   ['operator alone', [operator]],
@@ -340,13 +396,16 @@ check('two guardian signers veto the false root',
   evidence.vetoAttempts[2].status === 'SUCCESS' && evidence.vetoAttempts[2].pendingRootAfter === false);
 
 // 5. True root, watcher delay, activation from the guardian account.
+const snapshotLedger = (await server.getLatestLedger()).sequence;
 const anchor = await submit([pool.call(
   'anchor_root',
   xdr.ScVal.scvBytes(Buffer.from(tree.rootHash, 'hex')),
   nativeToScVal(tree.totalLiabilities, { type: 'i128' }),
   nativeToScVal(plan.length, { type: 'u32' }),
+  nativeToScVal(snapshotLedger, { type: 'u32' }),
 )], 'propose true root');
 evidence.trueRootProposeTx = anchor.hash;
+evidence.snapshotLedger = snapshotLedger;
 const activatesAt = Number(scValToNative(anchor.got.returnValue));
 evidence.activatesAtLedger = activatesAt;
 check('true root pending with watcher delay', activatesAt === anchor.got.ledger + WATCHER_DELAY,
@@ -389,15 +448,19 @@ evidence.inclusionProofsVerified = proofsOk;
 check('inclusion proofs verify', proofsOk === plan.length, `${proofsOk}/${plan.length}`);
 
 // 6. Refund path: the quarantined short payment goes back to the
-// payer by operator withdrawal inside the active cap. The refund
-// transaction must be recognised as REFUNDED and must not pay any
-// invoice at the till.
+// payer through the pool refund call, capped to surplus only, which
+// fits the quarantined short payment. Refund needs operator and
+// guardian authorisation: the operator is the tx source and the
+// guardian auth entry carries two guardian signatures, as at init.
+// The refund transaction must be recognised as REFUNDED and must not
+// pay any invoice at the till.
 const refundAmount = INVOICE - 1n;
 const refund = await submit([pool.call(
-  'withdraw',
+  'refund',
   new Address(payer.publicKey()).toScVal(),
   nativeToScVal(refundAmount, { type: 'i128' }),
-)], 'refund quarantined short payment to payer');
+)], 'refund quarantined short payment to payer', operator,
+[guardianSigner2, guardianSigner3]);
 const refundEvents = transferEvents(refund.got, refund.hash);
 const refundInspected = inspectPayment(
   { txHash: refund.hash, ledger: refund.got.ledger, events: refundEvents },
@@ -413,7 +476,7 @@ receipts = appendReceipt(receipts, {
   action: refundInspected.action,
 });
 evidence.refund = {
-  amountStroops: refundAmount.toString(), to: payer.publicKey(),
+  method: 'refund', amountStroops: refundAmount.toString(), to: payer.publicKey(),
   txHash: refund.hash, ledger: refund.got.ledger,
   verdict: refundInspected.verdict, paid: refundInspected.paid,
   disposition: refundInspected.disposition, action: refundInspected.action,

@@ -19,8 +19,8 @@ Node 24, Rust and `npm ci` on create, then run the same commands.
 
 ```bash
 npm ci
-npm test        # 71 JavaScript tests pass; contract suite adds 8, 79 in total
-npm run verify  # 89 of 89 checks passed, VERIFY PASS
+npm test        # 71 JavaScript tests pass; contract suite adds 15, 86 in total
+npm run verify  # 91 of 91 checks passed, VERIFY PASS
 npm run judge
 ```
 
@@ -43,10 +43,10 @@ PASS  false root is pending, not active  activates at ledger <n>
 PASS  guardian vetoed the false root
 PASS  activation after veto refused (no pending root)  (simulation panic)
   tx propose true root <hash> ledger <n>
-PASS  true root pending with watcher delay  proposed ledger <n>, activates at <n+3>
+PASS  true root pending with watcher delay  proposed ledger <n>, activates at <n+12>
 PASS  activation before watcher delay refused  (simulation panic)
 PASS  withdrawal against pending root refused (no active root)  (simulation panic)
-  waiting for ledger <n+3> ...
+  waiting for ledger <n+12> ...
   tx activate root (by guardian) <hash> ledger <n>
 PASS  active root matches recomputed Merkle sum root  version 1, liabilities 10006105
 PASS  inclusion proofs verify off chain  10/10
@@ -91,4 +91,4 @@ run the same day by one external customer, cold clone, judge PASS on fresh pool
 `CCIB23PKJZH5ODEBAYZGJVQZH6WWB5RRTABLKHKXRGP4EG4XIAO3UCJ5`, at the
 dated counts of 51 tests and verifier 63 of 63 at the time of that
 run, before later closures that day raised the current suite to
-71 JavaScript tests plus 8 contract tests, 79 tests in total, and the verifier to 89 of 89. One external customer, separate from John paid pilot operator, testnet only.
+71 JavaScript tests plus 15 contract tests, 86 tests in total, and the verifier to 91 of 91. One external customer, separate from John paid pilot operator, testnet only.
