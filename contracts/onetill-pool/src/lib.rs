@@ -786,14 +786,11 @@ mod test {
         }
         assert_eq!(client.total_withdrawn(), 100_000);
         assert!(client.try_withdraw(&operator, &1).is_err());
-        // A smaller later root below cumulative withdrawals cannot
-        // activate; a larger root grants only the difference.
+        // A smaller later root below cumulative withdrawals is refused
+        // at proposal; a larger root grants only the difference.
         let now = env.ledger().sequence();
         let small = BytesN::from_array(&env, &[2u8; 32]);
-        client.anchor_root(&small, &50_000, &9, &now);
-        env.ledger().set_sequence_number(now + DELAY);
-        assert!(client.try_activate_root().is_err());
-        client.veto_root();
+        assert!(client.try_anchor_root(&small, &50_000, &9, &now).is_err());
         let now = env.ledger().sequence();
         let big = BytesN::from_array(&env, &[3u8; 32]);
         client.anchor_root(&big, &200_000, &11, &now);

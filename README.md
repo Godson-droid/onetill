@@ -9,7 +9,7 @@ address per customer, a subledger anyone can recompute.
 
 **Live demo: https://godson-droid.github.io/onetill/web/**
 (pay the till live on testnet, exact flips PAID, one stroop short
-stays NOT PAID). Hosted read only verifier snapshot, all 91 checks
+stays NOT PAID). Hosted read only verifier snapshot, all 99 checks
 listed: https://godson-droid.github.io/onetill/web/verify.html
 Build: https://dorahacks.io/build/56522
 
@@ -187,7 +187,7 @@ npm run mcp              # MCP server over stdio: issue, expect, inspect, proof,
 npm run x402-demo        # x402 style paywall demo, unpaid returns 402, testnet
 npm run cheat            # one click cheat panel, 15 cheats refused
 npm run inspect -- --demo  # payment proof inspector on evidence tx
-npm run verify           # offline evidence verifier, 91 checks, no network
+npm run verify           # offline evidence verifier, 99 checks, no network
 npm run security-proof   # guardian multisig, quarantine and refund proof, testnet
 npm run judge            # one command judge run, testnet, fresh pool, needs Rust, creates own testnet keys, about 2 minutes
 npm run usdc-epoch       # fresh test issued USDC pool epoch, testnet
@@ -411,7 +411,7 @@ inclusion proofs (100 campaign, 10 judge, 10 final judge, 12 test
 issued USDC epoch, 12 Circle USDC epoch and 3 security proof; the
 parts sum to 147), checks the
 evidence hashes in `evidence/SHA256SUMS`, and cross checks the
-contract IDs and counts on this page against the evidence. A hosted read only snapshot listing all 91 verifier checks is at
+contract IDs and counts on this page against the evidence. A hosted read only snapshot listing all 99 verifier checks is at
 https://godson-droid.github.io/onetill/web/verify.html (static list
 captured 26 December 2026 and rerun locally at 99 of 99 on 29 December 2026 after newest evidence was added; it does not rerun in the browser, rerun
 `npm run verify` from a clone for the live result). What a successful

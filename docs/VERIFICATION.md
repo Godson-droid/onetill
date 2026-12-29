@@ -13,7 +13,7 @@ committed lockfile. Use `npm install` only when changing dependencies.
 No local setup: open https://codespaces.new/Godson-droid/onetill in
 GitHub Codespaces; the committed `.devcontainer/` provides Node 24,
 Rust with the wasm32v1-none target, and runs `npm ci` on create.
-A hosted read only snapshot listing all 91 verifier checks is at
+A hosted read only snapshot listing all 99 verifier checks is at
 https://godson-droid.github.io/onetill/web/verify.html (static list
 captured 26 December 2026 and rerun locally at 99 of 99 on 29 December 2026 after newest evidence was added; it does not rerun in the browser).
 
@@ -34,7 +34,7 @@ against a naive model under 300 shuffled hostile event streams, and
 2,000 random till events that pay only on an exact match. Seeds are
 fixed, so any failure reproduces exactly.
 
-`npm run verify` runs 91 checks with no network. It confirms the
+`npm run verify` runs 99 checks with no network. It confirms the
 evidence files match their recorded SHA256 hashes, recomputes the
 campaign, judge, test issued USDC epoch, Circle USDC epoch and
 security proof Merkle sum roots and matches them against the anchored roots, verifies the selected
