@@ -359,9 +359,9 @@ for (const [label, needle] of [
 check('README canonical status separates external customer and John paid pilot',
   readme.includes('Canonical status 29 December 2026')
   && readme.includes('paid USD 29 early')
-  && readme.includes('Verifier 103 of 103, 159 selected proofs, 1633 JavaScript tests plus 18 contract tests, 1651 tests in total')
-  && readme.includes('coverage 95.68 percent')
-  && readme.includes('81.92 percent of branches')
+  && readme.includes('Verifier 105 of 105, 159 selected proofs, 2241 JavaScript tests plus 18 contract tests, 2259 tests in total')
+  && readme.includes('coverage 95.75 percent')
+  && readme.includes('81.60 percent of branches')
   && !/zero revenue|no paid pilot/.test(readme));
 check('fresh audit report published with John Samuel statement and verification email', (() => {
   try { const a = readFileSync('docs/AUDIT-2026-12-29.md', 'utf8');
@@ -376,6 +376,15 @@ check('reserve threshold seal and outage outbox proof 29 Dec 2026', (() => {
       && r.outbox.secondRecoveryApplied === 0
       && existsSync('docs/RESERVE-UPGRADE.md') && existsSync('src/reserve.mjs')
       && existsSync('src/outbox.mjs'); } catch { return false; }
+})());
+check('pq vault and merchant volume proof 29 Dec 2026', (() => {
+  try { const r = load('evidence/pq-volume-2026-12-29.json');
+    return r.pqVault.algorithm.includes('ML-DSA-65') && r.pqVault.singleHolderRefused === true
+      && r.volume.invoices === 100000 && r.volume.booksBalance === true
+      && r.liveTestnetVolume.operations === 100
+      && r.liveTestnetVolume.distinctMuxedCustomers === 100
+      && existsSync('docs/PQ-VAULT-VOLUME.md') && existsSync('src/pq-vault.mjs')
+      && existsSync('src/volume.mjs'); } catch { return false; }
 })());
 console.log(`\n${checks - failures}/${checks} checks passed`);
 console.log(failures === 0 ? 'VERIFY PASS' : `VERIFY FAIL (${failures} checks failed)`);

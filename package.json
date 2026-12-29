@@ -22,7 +22,8 @@
     "security-proof": "NODE_USE_ENV_PROXY=1 node scripts/security-proof.mjs",
     "watcher": "node scripts/watcher.mjs",
     "readiness-proof": "node scripts/readiness-proof.mjs",
-    "reserve-proof": "node scripts/reserve-proof.mjs"
+    "reserve-proof": "node scripts/reserve-proof.mjs",
+    "pq-volume-proof": "NODE_USE_ENV_PROXY=1 node scripts/pq-volume-proof.mjs"
   },
   "dependencies": {
     "@stellar/stellar-sdk": "^17.5.0"
@@ -51,7 +52,9 @@
     "./custody": "./src/custody.mjs",
     "./privacy": "./src/privacy.mjs",
     "./reserve": "./src/reserve.mjs",
-    "./outbox": "./src/outbox.mjs"
+    "./outbox": "./src/outbox.mjs",
+    "./pq-vault": "./src/pq-vault.mjs",
+    "./volume": "./src/volume.mjs"
   },
   "homepage": "https://godson-droid.github.io/onetill/web/"
 }

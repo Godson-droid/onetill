@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-29",
+  "network": "Stellar testnet only, no mainnet",
+  "pqVault": {
+    "algorithm": "ML-DSA-65 (FIPS 204)",
+    "threshold": "2 of 3",
+    "holders": [
+      {
+        "holder": "John Samuel",
+        "fingerprint": "a02328f8fe01bfa75aea8ca600965e892d59dba9ac033cbaf2196044927de8aa"
+      },
+      {
+        "holder": "Paul",
+        "fingerprint": "9f3fd39ed502bb998a780a94eb10c05a903edc931d809127c2f56a086aa30d1e"
+      },
+      {
+        "holder": "Operator",
+        "fingerprint": "6d8a89491bab2988916b6c2554c722a95b344459392640346974f3ce144cf8db"
+      }
+    ],
+    "keys": "ephemeral proof keys generated for this run, private keys not stored",
+    "quorumHolders": [
+      "John Samuel",
+      "Paul"
+    ],
+    "payloadHash": "f454629ba8d06da402dc92614a204896b9b9d8db92b3441a4a1bb7eca090fd8b",
+    "singleHolderRefused": true
+  },
+  "volume": {
+    "invoices": 100000,
+    "paid": 80000,
+    "quarantined": 10000,
+    "fakeRefused": 10000,
+    "replayRefused": 10000,
+    "booksBalance": true,
+    "creditedStroops": "132646044434",
+    "reconcileMs": 283,
+    "label": "deterministic merchant day book, self-created"
+  },
+  "liveTestnetVolume": {
+    "txHash": "a11be26fe94082ada5c3ae538e8a301606ec7b3ccd03db9de66f1e69ce840861",
+    "ledger": 6509771,
+    "operations": 100,
+    "distinctMuxedCustomers": 100,
+    "totalStroops": "10678150",
+    "merchantAccount": "GCYQXDCFRMO5E7KYLHNYEUEHIFXHVXEJ7WHIPCE2TEJ6DPUKRAK5LU4H",
+    "label": "self-created live testnet volume, not external merchant volume"
+  }
+}
