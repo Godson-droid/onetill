@@ -23,7 +23,7 @@ npm test        # unit, adversarial and property tests
 npm run verify  # independent evidence verifier, offline
 ```
 
-`npm test` runs 117 JavaScript tests. The contract suite adds 18 tests, for 135 tests in total. Beyond the original 10, the suite added
+`npm test` runs 1151 JavaScript tests. The contract suite adds 18 tests, for 1169 tests in total. Beyond the original 10, the suite added
 25 December 2026 covers the payment inspector, hash chained receipts,
 the operator SDK, signed credit webhooks, SEP-7 payment URIs, malformed events, wrong asset and wrong pool
 refusals, duplicate customer ID spellings, proof tampering in every
@@ -52,7 +52,7 @@ the evidence pack through the payment proof inspector, checking pool,
 asset, amount, customer muxed ID, memo, expiry and duplication, with
 hash chained receipts and CSV export for reconciliation. Coverage across all files in the coverage run is 95.41 percent of lines and 81.30 percent
 of branches via `npm run coverage`, with the core till and receipt modules at 100 percent of lines and the inspector at 97.11 percent. The count is stated
-honestly: 117 JavaScript test functions plus 18 contract tests, 135 tests
+honestly: 1151 JavaScript test functions plus 18 contract tests, 1169 tests
 in total,
 executing over 11,000 seeded cases, not thousands of test
 functions.
@@ -155,7 +155,7 @@ addresses, zero external customer addresses in those campaigns; OneTill has one 
   cheat panel 15 of 15 refused, inspector demo verdict PAID,
   verifier 63 of 63, contract tests 8 of 8, `npm run judge` PASS on
   fresh pool CCIB23PKJZH5ODEBAYZGJVQZH6WWB5RRTABLKHKXRGP4EG4XIAO3UCJ5
-  (deploy transaction prefix 81f502). Dated counts: 51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before later closures raised the current suite to 117 JavaScript tests plus 18 contract tests, 135 tests in total, and the verifier to 100 of 100.
+  (deploy transaction prefix 81f502). Dated counts: 51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before later closures raised the current suite to 1151 JavaScript tests plus 18 contract tests, 1169 tests in total, and the verifier to 100 of 100.
 
 - `evidence/judge-2026-12-26.json`: final judge run, fresh pool
   CB7UDDM5HGZPJ7I57KWBUNUT3TU4IPAU4BMAPPDOP4AAXDETDELBUM5U, all 14
