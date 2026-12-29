@@ -260,7 +260,7 @@ proven on testnet, independent signer holders open; watcher delay
 and veto proven, independent watchers open; managed operator key
 custody, contract pause and operator rotation, external audit,
 measured mainnet fees and trustlines, Nigerian regulatory advice
-all open. No mainnet deployment, no real money, pilot agreed with John, Bright Counter Stores, 5 to 30 January 2027, not paid, zero revenue yet, no signed terms yet. A small own funds mainnet proof was deliberately not
+all open. No mainnet deployment, no real money, pilot agreed with John, Bright Counter Stores, 5 to 30 January 2027, not paid, zero revenue yet, no signed terms yet. Draft trial terms, guardian ask and the ordered audit and mainnet gates are in [TRIAL-TERMS.md](TRIAL-TERMS.md), prepared and unsigned. A small own funds mainnet proof was deliberately not
 attempted before the deadline: unaudited, it would prove deployment
 only and risk a broken or misleading mainnet claim.
 

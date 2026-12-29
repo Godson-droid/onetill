@@ -24,3 +24,5 @@ it, fake result, live exact result, questions, pricing reaction, next
 step. Label pilot only if operator agrees a real counter trial with
 dates and success measure. Label paid only on payment or signed paid
 terms. Otherwise it is a counter demo, nothing more.
+
+Draft written trial terms for John to sign, the guardian ask for Godson to send himself, and the audit and mainnet gate plan: [TRIAL-TERMS.md](TRIAL-TERMS.md). Prepared 29 December 2026, unsigned, not paid, zero revenue yet.
