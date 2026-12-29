@@ -1,12 +1,15 @@
 # John counter trial terms, guardian ask, audit and mainnet plan
 
-Status 29 December 2026: prepared draft only. Pilot agreed with John,
-Bright Counter Stores, 5 to 30 January 2027. Not signed, not paid,
-zero revenue yet. Nothing in this document is a signed agreement, a
-paid pilot, an audit, an independent guardian, or a mainnet
-deployment.
+Status 29 December 2026: signed. Godson Chinedu and John, Bright
+Counter Stores, signed and dated the counter trial terms on
+29 December 2026. Pilot 5 to 30 January 2027. Not paid, zero
+revenue yet. Signed copy:
+[OneTill_John_Counter_Trial_Terms_Signed_and_Dated_29_Dec_2026.pdf](OneTill_John_Counter_Trial_Terms_Signed_and_Dated_29_Dec_2026.pdf),
+SHA256 e58b31ba24f596baaff1f88d748095c960f6d2ed91da86e48f1cea040fba65b9. The signed copy supersedes the draft status wording
+inside its body. Nothing here is a paid pilot, an audit, an
+independent guardian, or a mainnet deployment.
 
-## Draft written trial terms for John to sign
+## Written trial terms, signed 29 December 2026
 
 Parties: Godson Chinedu, operator of OneTill, and John, Bright
 Counter Stores. Trial period 5 to 30 January 2027 at the Bright
@@ -40,11 +43,11 @@ minimum volume, no real money handling until the audit and mainnet
 gates below close and separate written terms cover custody,
 withdrawals, refunds and regulatory responsibility.
 
-Signature lines, unsigned at 29 December 2026:
+Signature lines, signed and dated 29 December 2026 in the signed copy:
 
-Godson Chinedu, OneTill operator: ____________________  Date: ______
+Godson Chinedu, OneTill operator: signed  Date: 29 December 2026
 
-John, Bright Counter Stores: ____________________  Date: ______
+John, Bright Counter Stores: signed  Date: 29 December 2026
 
 ## Guardian ask, draft for Godson to send himself
 
