@@ -359,7 +359,7 @@ for (const [label, needle] of [
 check('README canonical status separates external customer and John paid pilot',
   readme.includes('Canonical status 29 December 2026')
   && readme.includes('paid USD 29 early')
-  && readme.includes('Verifier 99 of 99, 147 selected proofs, 117 JavaScript tests plus 18 contract tests, 135 tests in total')
+  && readme.includes('Verifier 100 of 100, 147 selected proofs, 117 JavaScript tests plus 18 contract tests, 135 tests in total')
   && readme.includes('coverage 95.41 percent')
   && readme.includes('81.30 percent of branches')
   && !/zero revenue|no paid pilot/.test(readme));

@@ -155,7 +155,7 @@ Unwatched false root. The autonomous watcher in src/watcher.mjs
 recomputes during the watcher delay, signs attestations, and a quorum
 of distinct authorised keys with zero veto votes is required by policy.
 If no watcher holder runs it, or guardian holders do not act, a false
-root can still activate. Distinct watcher holders are not claimed.
+root can still activate. Named guardian watcher Paul signed a veto attestation anchored on testnet 29 December 2026, docs/GUARDIAN-WATCHER.md; a full independent guardian organisation is not claimed.
 
 Guardian abuse. The guardian can veto every proposed root and freeze
 liability updates. It cannot move funds or set liabilities itself.
@@ -206,7 +206,7 @@ without a fresh live run would trade a warning for an unproven
 change, so it stays until the next deployment.
 
 One external customer has run the judge path cold on 26 December 2026
-(at the dated counts of 51 tests and verifier 63 of 63; 51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before later closures raised the current suite to 117 JavaScript tests plus 18 contract tests, 135 tests in total, and the verifier to 99 of 99),
+(at the dated counts of 51 tests and verifier 63 of 63; 51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before later closures raised the current suite to 117 JavaScript tests plus 18 contract tests, 135 tests in total, and the verifier to 100 of 100),
 testnet only. John paid pilot revenue USD 29 is recorded below; the external customer is separate from John. Every other count in the proof comes from our own testnet
 runs, labelled as such.
 

@@ -13,9 +13,9 @@ committed lockfile. Use `npm install` only when changing dependencies.
 No local setup: open https://codespaces.new/Godson-droid/onetill in
 GitHub Codespaces; the committed `.devcontainer/` provides Node 24,
 Rust with the wasm32v1-none target, and runs `npm ci` on create.
-A hosted read only snapshot listing all 99 verifier checks is at
+A hosted read only snapshot listing all 100 verifier checks is at
 https://godson-droid.github.io/onetill/web/verify.html (static list
-captured 26 December 2026 and rerun locally at 99 of 99 on 29 December 2026 after newest evidence was added; it does not rerun in the browser).
+captured 26 December 2026 and rerun locally at 100 of 100 on 29 December 2026 after newest evidence was added; it does not rerun in the browser).
 
 ```bash
 npm ci
@@ -34,7 +34,7 @@ against a naive model under 300 shuffled hostile event streams, and
 2,000 random till events that pay only on an exact match. Seeds are
 fixed, so any failure reproduces exactly.
 
-`npm run verify` runs 99 checks with no network. It confirms the
+`npm run verify` runs 100 checks with no network. It confirms the
 evidence files match their recorded SHA256 hashes, recomputes the
 campaign, judge, test issued USDC epoch, Circle USDC epoch and
 security proof Merkle sum roots and matches them against the anchored roots, verifies the selected
@@ -155,7 +155,7 @@ addresses, zero external customer addresses in those campaigns; OneTill has one 
   cheat panel 15 of 15 refused, inspector demo verdict PAID,
   verifier 63 of 63, contract tests 8 of 8, `npm run judge` PASS on
   fresh pool CCIB23PKJZH5ODEBAYZGJVQZH6WWB5RRTABLKHKXRGP4EG4XIAO3UCJ5
-  (deploy transaction prefix 81f502). Dated counts: 51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before later closures raised the current suite to 117 JavaScript tests plus 18 contract tests, 135 tests in total, and the verifier to 99 of 99.
+  (deploy transaction prefix 81f502). Dated counts: 51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before later closures raised the current suite to 117 JavaScript tests plus 18 contract tests, 135 tests in total, and the verifier to 100 of 100.
 
 - `evidence/judge-2026-12-26.json`: final judge run, fresh pool
   CB7UDDM5HGZPJ7I57KWBUNUT3TU4IPAU4BMAPPDOP4AAXDETDELBUM5U, all 14

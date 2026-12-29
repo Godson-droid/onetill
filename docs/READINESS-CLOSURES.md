@@ -68,5 +68,5 @@ phone numbers, identity numbers and free text memos must stay off chain.
 ## Counts
 
 117 JavaScript tests plus 18 contract tests, 135 tests in total.
-Verifier 99 of 99. Coverage 95.41 percent lines and 81.30 percent
+Verifier 100 of 100. Coverage 95.41 percent lines and 81.30 percent
 branches across all files in the coverage run, including the watcher CLI.
