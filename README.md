@@ -414,12 +414,12 @@ Three levels of proof, cheapest first, are documented in
 `docs/VERIFICATION.md`: offline tests and the evidence verifier,
 contract tests, then the live testnet judge run on a fresh pool.
 `npm run verify` recomputes the campaign, judge, test issued USDC epoch,
-Circle USDC epoch, final judge and security proof anchored Merkle sum roots, verifies the selected 147
+Circle USDC epoch, final judge and security proof anchored Merkle sum roots, verifies the selected 159
 inclusion proofs (100 campaign, 10 judge, 10 final judge, 12 test
-issued USDC epoch, 12 Circle USDC epoch and 3 security proof; the
-parts sum to 147), checks the
+issued USDC epoch, 12 Circle USDC epoch, 12 test issued USDT epoch
+and 3 security proof; the parts sum to 159), checks the
 evidence hashes in `evidence/SHA256SUMS`, and cross checks the
-contract IDs and counts on this page against the evidence. A hosted read only snapshot listing all 100 verifier checks is at
+contract IDs and counts on this page against the evidence. A hosted read only snapshot listing all 108 verifier checks is at
 https://godson-droid.github.io/onetill/web/verify.html (static list
 captured 26 December 2026 and rerun locally at 108 of 108 on 29 December 2026 after newest evidence was added; it does not rerun in the browser, rerun
 `npm run verify` from a clone for the live result). What a successful

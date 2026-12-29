@@ -1,6 +1,7 @@
 import { writeFileSync } from 'node:fs';
 import { quoteExactLanding, settleExactLanding, createDeviceKey, deviceChallenge, answerChallenge, verifyDevice, relayerSponsor, heartbeat, verifyHeartbeatChain, issueCheque, cashChequeEarly, settleCheque, issueOfflineSlip, verifyOfflineSlip, applyArrivalRules } from '../src/frontier.mjs';
-const now = Date.now(), DAY = 86400000, key = createDeviceKey();
+// Fixed proof clock: rerunning reproduces evidence/frontier-2026-12-29.json byte for byte, so its SHA256SUMS hash stays valid.
+const now = Date.parse('2026-12-29T19:47:18.961Z'), DAY = 86400000, key = createDeviceKey();
 let exact = 0, refused = 0;
 for (let i = 0; i < 100; i++) {
   const inv = 1000000 + i * 7919;
