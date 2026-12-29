@@ -173,5 +173,5 @@ was not altered or replayed. It does not prove solvency; the
 recomputable subledger and anchored root do that. Delivery is at
 least once, so receivers must dedupe, which the deterministic event
 ID makes one line. One external customer has run the judge path cold on
-26 December 2026, testnet only, revenue USD 29, paid pilot; this surface
+26 December 2026, testnet only, separate from John paid pilot revenue USD 29; this surface
 is proven by the test suite and that run, not by production traffic.

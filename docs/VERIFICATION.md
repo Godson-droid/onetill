@@ -15,8 +15,7 @@ GitHub Codespaces; the committed `.devcontainer/` provides Node 24,
 Rust with the wasm32v1-none target, and runs `npm ci` on create.
 A hosted read only snapshot listing all 78 verifier checks is at
 https://godson-droid.github.io/onetill/web/verify.html (static list
-captured 26 December 2026 and rerun locally with the same 78 of 78
-result on 29 December 2026; it does not rerun in the browser).
+captured 26 December 2026 and rerun locally at 89 of 89 on 29 December 2026 after newest evidence was added; it does not rerun in the browser).
 
 ```bash
 npm ci
@@ -24,8 +23,8 @@ npm test        # unit, adversarial and property tests
 npm run verify  # independent evidence verifier, offline
 ```
 
-`npm test` runs 63 JavaScript tests. The contract suite adds 8 tests,
-for 71 tests in total. Beyond the original 10, the suite added
+`npm test` runs 70 JavaScript tests. The contract suite adds 8 tests,
+for 78 tests in total. Beyond the original 10, the suite added
 25 December 2026 covers the payment inspector, hash chained receipts,
 the operator SDK, signed credit webhooks, SEP-7 payment URIs, malformed events, wrong asset and wrong pool
 refusals, duplicate customer ID spellings, proof tampering in every
@@ -36,7 +35,7 @@ against a naive model under 300 shuffled hostile event streams, and
 2,000 random till events that pay only on an exact match. Seeds are
 fixed, so any failure reproduces exactly.
 
-`npm run verify` runs 78 checks with no network. It confirms the
+`npm run verify` runs 89 checks with no network. It confirms the
 evidence files match their recorded SHA256 hashes, recomputes the
 campaign, judge, test issued USDC epoch, Circle USDC epoch and
 security proof Merkle sum roots and matches them against the anchored roots, verifies all
@@ -55,7 +54,7 @@ asset, amount, customer muxed ID, memo, expiry and duplication, with
 hash chained receipts and CSV export for reconciliation. Coverage across `src/` is 98.37 percent of lines and 89.02 percent
 of branches via `npm run coverage`, with the core till, inspector
 and receipt modules at 100 percent of lines. The count is stated
-honestly: 63 JavaScript test functions plus 8 contract tests, 71 tests
+honestly: 70 JavaScript test functions plus 8 contract tests, 78 tests
 in total,
 executing over 11,000 seeded cases, not thousands of test
 functions.
@@ -134,7 +133,7 @@ node scripts/kill-test.mjs
 ## Evidence index
 
 Freshest first. Every count below is self created testnet customer
-addresses, zero external customer addresses in those campaigns; OneTill has one external customer, from the external customer run below, revenue USD 29, paid pilot.
+addresses, zero external customer addresses in those campaigns; OneTill has one external customer, from the external customer run below, separate from John paid pilot revenue USD 29.
 
 26 December 2026:
 
@@ -146,11 +145,11 @@ addresses, zero external customer addresses in those campaigns; OneTill has one 
   proofs 3 of 3, PASS. Four earlier attempts the same day are
   preserved and labelled FAIL.
 - External customer run, cold clone by one external customer,
-  paid pilot, revenue USD 29, testnet only: clone, `npm ci`, 51 tests pass,
+  separate from John paid pilot, testnet only: clone, `npm ci`, 51 tests pass,
   cheat panel 15 of 15 refused, inspector demo verdict PAID,
   verifier 63 of 63, contract tests 8 of 8, `npm run judge` PASS on
   fresh pool CCIB23PKJZH5ODEBAYZGJVQZH6WWB5RRTABLKHKXRGP4EG4XIAO3UCJ5
-  (deploy transaction prefix 81f502). Dated counts: 51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before the multisig, MCP and x402 style closures later that day raised the current suite to 63 JavaScript tests plus 8 contract tests, 71 tests in total, and the verifier to 78 of 78.
+  (deploy transaction prefix 81f502). Dated counts: 51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before later closures raised the current suite to 70 JavaScript tests plus 8 contract tests, 78 tests in total, and the verifier to 89 of 89.
 
 - `evidence/judge-2026-12-26.json`: final judge run, fresh pool
   CB7UDDM5HGZPJ7I57KWBUNUT3TU4IPAU4BMAPPDOP4AAXDETDELBUM5U, all 14
@@ -232,3 +231,16 @@ trust the old one.
 
 ## John guardian signer proof, 29 December 2026
 John guardian signer demo PASS 29 December 2026 on Stellar testnet: John, Bright Counter Stores, held one guardian signer `GAVDTQS55QQWPWBZZGAXFXVS3YPORS6RJSCBIL2ESWHQDSNWPROPQA4Y`, separate from operator `GD7ZWWDUIK3OMZBWW7TXNUSWLC6DEIXHUEEORJSSND3XAGMHJFN6F5H3`, on guardian account `GCN7FDKAYZJEIE2AMOSLJURZ3LEWPOTKSPHOJLAXL3VEVDLRVOCVL5XH` set 2 of 3, every threshold 2, each signer weight 1, set tx `ff174d028c0dd7327a1972bd4a69e0c1d23c1427ff17389880703de09a2be501` ledger 6505056. Fresh pool `CD47R5CAD6U7VADRO4LVI7SKTEQFQB252Y23FEKGG6HK5AVSIQXD2OLF`, deploy tx `b14f47dd21397d0102f2b7bd44c67d9ae1aa2438dbcc0678cae499f622fafd34` ledger 6505058, init tx `5598952341375eb38e839aa70bed36dd49aafda952fed3f373fc12c8dbf242dd` ledger 6505059, watcher delay 3 ledgers. False root proposed tx `71458d6cb3d9e9238d7fdb27374dce8371f285b7143a71e089430fabae310bdc` ledger 6505060. Veto by operator alone FAILED tx `a30374e7cf222d56b6579b406dcd05374c8569a5bc9ca3588fba184d2b560165` ledger 6505061. Veto by John signer alone FAILED tx `210050cf148959ab6edd315976f030e18c7665338d88791eb9d3bd8cae1c033a` ledger 6505062. Veto by John signer plus a second guardian signer SUCCESS tx `d9cd4b1a5ae1ae8e59b533e7a67dfd650f6555aad696f69f7eb676f41a5649d6` ledger 6505063, pending root killed, activation after veto refused with no pending root. Exact independence: John signer is identified separate from the operator; the second signer in the successful veto and the remaining signer holders are not identified in the report, so a full independent guardian organisation is not claimed. Evidence `evidence/john-guardian-2026-12-29.json`. Stablecoin demand, John answer 29 December 2026: customers ask both, roughly USDT 7 of 10 and USDC 3 of 10, operator reported demand, daily trial record to measure it.
+
+Hardening 29 December 2026: invoice matching now enforces an issued at
+ledger lower bound and invoice ID or memo binding, and a paid
+transaction is consumed in the caller supplied seen registry.
+Recomputation refuses unknown customer IDs by default, can require the
+expected token contract, consumes dedupe keys only after validation so
+a wrong pool or wrong asset entry cannot suppress a genuine deposit,
+and nets withdrawals, refunds and fees passed as debits against credits
+with gross and net totals reported. The inspector returns INVALID for
+all malformed events instead of throwing, and a refund candidate cannot
+mask a genuine payment later in the same transaction. Newest evidence
+is in the SHA256SUMS manifest and checked by the verifier, which remains
+a consistency checker that does not re read the chain.

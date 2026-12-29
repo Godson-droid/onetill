@@ -70,7 +70,11 @@ export function inspectPayment(observation, expectation, seenTxHashes = new Set(
   if (expectedAmount === null || expectedAmount <= 0n) {
     return finish({ verdict: 'INVALID', paid: false, checks, reasons: ['invalid_expectation'] });
   }
-  const tolerance = asBigInt(expectation.toleranceStroops ?? 0n) ?? 0n;
+  const tolerance = asBigInt(expectation.toleranceStroops ?? 0n);
+  if (tolerance === null || tolerance < 0n) {
+    return finish({ verdict: 'INVALID', paid: false, checks, reasons: ['invalid_tolerance'] }, expectedAmount);
+  }
+  if (tolerance > 0n) reasons.push('nonzero_tolerance_configured');
   const rawEvents = Array.isArray(observation.events) ? observation.events : [];
   const events = rawEvents
     .map((e, i) => (e && Array.isArray(e.topics)
@@ -85,25 +89,36 @@ export function inspectPayment(observation, expectation, seenTxHashes = new Set(
       && String(observation.memo) === String(expectation.memo);
     if (!checks.memo) reasons.push('memo_mismatch');
   }
-  if (expectation.expiresAtLedger) {
+  if (expectation.expiresAtLedger || expectation.issuedAtLedger !== undefined) {
     checks.expiry = Number.isSafeInteger(observation.ledger)
-      && observation.ledger <= expectation.expiresAtLedger;
-    if (!checks.expiry) reasons.push('expired_or_missing_ledger');
+      && (expectation.issuedAtLedger === undefined || observation.ledger >= expectation.issuedAtLedger)
+      && (!expectation.expiresAtLedger || observation.ledger <= expectation.expiresAtLedger);
+    if (!checks.expiry) reasons.push('outside_invoice_ledger_window');
+  }
+  const boundId = expectation.invoiceId ?? expectation.memo;
+  if (boundId !== undefined && expectation.memo === undefined) {
+    checks.memo = String(observation.invoiceId ?? observation.memo ?? '') === String(boundId);
+    if (!checks.memo) reasons.push('invoice_binding_mismatch');
   }
 
   let bestFailure = null;
+  let refundCandidate = null;
   for (const e of events) {
     const amount = asBigInt(e.amount);
-    if (amount === null) continue;
-    // Refund: funds leaving the pool back out, matching the amount.
-    // A refund is never a payment, however exact the amount looks.
+    if (amount === null || amount <= 0n) continue;
+    // Refund candidate (hardening): funds leaving the pool, exact amount
+    // and asset, recipient and customer checked when known. It never
+    // returns early, so it cannot mask a genuine payment later in the
+    // same transaction.
     const isRefund = expectation.poolContractId
-      && e.from === expectation.poolContractId && e.to !== expectation.poolContractId;
-    if (isRefund && amount === expectedAmount) {
-      return finish({
-        verdict: 'REFUNDED', paid: false, checks,
-        reasons: ['transfer_out_of_pool_matches_amount'], matchedEvent: e,
-      }, expectedAmount, amount);
+      && e.from === expectation.poolContractId && e.to !== expectation.poolContractId
+      && e.asset === expectation.asset
+      && (expectation.refundRecipient === undefined || e.to === expectation.refundRecipient)
+      && (e.muxedId === null || e.muxedId === undefined
+        || String(e.muxedId) === String(expectation.customerId));
+    if (isRefund && amount === expectedAmount && !refundCandidate) {
+      refundCandidate = { e, amount };
+      continue;
     }
     const poolOk = !expectation.poolContractId || e.to === expectation.poolContractId;
     const customerOk = e.muxedId !== null && e.muxedId !== undefined
@@ -123,6 +138,20 @@ export function inspectPayment(observation, expectation, seenTxHashes = new Set(
     if (!bestFailure || score > bestFailure.score) {
       bestFailure = { e, poolOk, customerOk, assetOk, amountOk, amount, score };
     }
+  }
+  if (!bestFailure && refundCandidate) {
+    return finish({
+      verdict: 'REFUNDED', paid: false, checks,
+      reasons: ['transfer_out_of_pool_matches_amount_and_asset'],
+      matchedEvent: refundCandidate.e,
+    }, expectedAmount, refundCandidate.amount);
+  }
+  if (!bestFailure) {
+    // Hardening: every event malformed is an INVALID verdict, not a crash.
+    return finish({
+      verdict: 'INVALID', paid: false, checks,
+      reasons: [...reasons, 'all_events_malformed'],
+    }, expectedAmount);
   }
   const f = bestFailure;
   checks.pool = f.poolOk; checks.customer = f.customerOk;

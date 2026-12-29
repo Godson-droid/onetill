@@ -40,7 +40,7 @@ test('sdk expect payment then inspect pays exact and refuses partial', () => {
 
 test('sdk subledger, proof and inclusion verification round trip', () => {
   const till = new OneTill({ poolContractId: POOL });
-  const { credits, report } = till.subledger([EVENT, EVENT]);
+  const { credits, report } = till.subledger([EVENT, EVENT], { knownIds: new Set(['7']) });
   assert.equal(report.credited, 1);
   assert.equal(report.duplicates, 1);
   credits.set('8', 3000000n);

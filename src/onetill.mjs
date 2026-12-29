@@ -56,6 +56,8 @@ export function isWAddress(a) {
 export function parseTransferEvent(event) {
   if (!event || typeof event !== 'object') return null;
   const { topics, data, txHash, eventIndex } = event;
+  const contractId = event.contractId ?? event.contract_id ?? null;
+  const ledger = Number.isSafeInteger(event.ledger) ? event.ledger : null;
   if (!Array.isArray(topics) || topics.length < 4 || topics[0] !== 'transfer') return null;
   if (typeof txHash !== 'string' || txHash.length === 0) return null;
   if (!Number.isSafeInteger(eventIndex) || eventIndex < 0) return null;
@@ -64,13 +66,13 @@ export function parseTransferEvent(event) {
   try {
     if (data && typeof data === 'object' && 'to_muxed_id' in data) {
       return {
-        txHash, eventIndex, from, to, asset,
+        txHash, eventIndex, contractId, ledger, from, to, asset,
         amount: positiveAmount(data.amount),
         muxedId: customerId(data.to_muxed_id),
       };
     }
     // Plain C/G destination: no customer ID, classified unallocated.
-    return { txHash, eventIndex, from, to, asset, amount: positiveAmount(data), muxedId: null };
+    return { txHash, eventIndex, contractId, ledger, from, to, asset, amount: positiveAmount(data), muxedId: null };
   } catch {
     return null;
   }
@@ -81,14 +83,21 @@ export function parseTransferEvent(event) {
 // deposits of any other asset are refused and counted, so a second asset
 // sent to the same W addresses can never inflate liabilities in the
 // anchored asset. Malformed entries are refused and counted as invalid.
-export function recomputeSubledger(events, { poolContractId, knownIds, asset } = {}) {
+export function recomputeSubledger(events, {
+  poolContractId, knownIds, asset, tokenContractId,
+  allowUnknownIds = false, debits = [],
+} = {}) {
   if (!Array.isArray(events)) throw new TypeError('events must be an array');
+  if (!Array.isArray(debits)) throw new TypeError('debits must be an array');
+  const known = knownIds ? new Set([...knownIds].map(id => customerId(id).toString())) : null;
   const seen = new Set();
-  const credits = new Map(); // muxedId string -> BigInt stroops
+  const credits = new Map();
   const report = {
     credited: 0, duplicates: 0, unallocated: 0, unknownId: 0,
-    wrongPool: 0, wrongAsset: 0, invalid: 0,
+    wrongPool: 0, wrongAsset: 0, wrongTokenContract: 0, invalid: 0,
+    debited: 0, debitInvalid: 0, grossCreditedStroops: '0', netCreditedStroops: '0',
   };
+  let gross = 0n;
   for (const e of events) {
     let amount; let id = null;
     try {
@@ -96,22 +105,45 @@ export function recomputeSubledger(events, { poolContractId, knownIds, asset } =
       if (!Number.isSafeInteger(e.eventIndex) || e.eventIndex < 0) throw new TypeError('eventIndex');
       amount = positiveAmount(e.amount);
       if (e.muxedId !== null && e.muxedId !== undefined) id = customerId(e.muxedId);
-    } catch {
-      report.invalid++; continue;
-    }
+    } catch { report.invalid++; continue; }
     const key = `${e.txHash}:${e.eventIndex}`;
     if (seen.has(key)) { report.duplicates++; continue; }
-    seen.add(key);
+    // Validate before consuming the dedupe key (hardening): a wrong pool,
+    // wrong asset, wrong token contract or unknown ID entry must not
+    // poison the key and suppress a later genuine entry.
     if (e.to !== poolContractId) { report.wrongPool++; continue; }
     if (asset !== undefined && e.asset !== asset) { report.wrongAsset++; continue; }
-    if (id === null) { report.unallocated++; continue; }
+    if (tokenContractId !== undefined
+      && (e.contractId ?? e.contract_id ?? null) !== tokenContractId) {
+      report.wrongTokenContract++; continue;
+    }
+    if (id === null) { seen.add(key); report.unallocated++; continue; }
     const idKey = id.toString();
-    if (knownIds && !knownIds.has(idKey)) { report.unknownId++; continue; }
+    // Hardening: unknown IDs are refused by default. Open attribution
+    // requires the explicit allowUnknownIds opt in.
+    if (!allowUnknownIds && (!known || !known.has(idKey))) { report.unknownId++; continue; }
     const next = (credits.get(idKey) ?? 0n) + amount;
     if (next > I128_MAX) { report.invalid++; continue; }
+    seen.add(key);
     credits.set(idKey, next);
+    gross += amount;
     report.credited++;
   }
+  // Audit H5: liabilities are net. Withdrawals, refunds and fees passed
+  // as debits reduce credits; a debit above the credit is refused.
+  for (const d of debits) {
+    try {
+      const idKey = customerId(d.customerId ?? d.muxedId).toString();
+      const amount = positiveAmount(d.amount, 'debit amount');
+      const current = credits.get(idKey) ?? 0n;
+      if (amount > current) { report.debitInvalid++; continue; }
+      const next = current - amount;
+      if (next === 0n) credits.delete(idKey); else credits.set(idKey, next);
+      report.debited++;
+    } catch { report.debitInvalid++; }
+  }
+  report.grossCreditedStroops = gross.toString();
+  report.netCreditedStroops = [...credits.values()].reduce((a, b) => a + b, 0n).toString();
   return { credits, report };
 }
 
@@ -262,11 +294,23 @@ export function matchInvoice(invoice, events, seenTxHashes) {
     }
     if (eventCustomer !== invoiceCustomer) { reasons.push('wrong_customer'); continue; }
     if (e.asset !== invoice.asset) { reasons.push('wrong_asset'); continue; }
+    // Hardening: issued at lower bound and invoice binding, so an old
+    // exact deposit cannot pay a later invoice.
+    if (invoice.issuedAtLedger !== undefined) {
+      if (!Number.isSafeInteger(e.ledger)) { reasons.push('missing_ledger'); continue; }
+      if (e.ledger < invoice.issuedAtLedger) { reasons.push('before_invoice_issued'); continue; }
+    }
+    const boundId = invoice.invoiceId ?? invoice.memo;
+    if (boundId !== undefined && String(e.invoiceId ?? e.memo ?? '') !== String(boundId)) {
+      reasons.push('invoice_binding_mismatch'); continue;
+    }
     if (eventAmount !== invoiceAmount) {
       const reason = eventAmount < invoiceAmount ? 'partial_payment' : 'overpayment';
       reasons.push(reason);
-      const expiryOk = !invoice.expiresAtLedger
-        || (Number.isSafeInteger(e.ledger) && e.ledger <= invoice.expiresAtLedger);
+      const expiryOk = (!invoice.expiresAtLedger
+        || (Number.isSafeInteger(e.ledger) && e.ledger <= invoice.expiresAtLedger))
+        && (invoice.issuedAtLedger === undefined
+          || (Number.isSafeInteger(e.ledger) && e.ledger >= invoice.issuedAtLedger));
       if (expiryOk) {
         const delta = eventAmount - invoiceAmount;
         quarantined.push({
@@ -287,7 +331,14 @@ export function matchInvoice(invoice, events, seenTxHashes) {
       if (!Number.isSafeInteger(e.ledger)) { reasons.push('missing_ledger'); continue; }
       if (e.ledger > invoice.expiresAtLedger) { reasons.push('expired_invoice'); continue; }
     }
-    return { paid: true, disposition: 'PAID', action: 'RELEASE_GOODS', txHash: e.txHash, reasons, quarantined };
+    // Consume the transaction in the caller supplied registry so the
+    // same deposit cannot pay a second invoice (hardening).
+    if (seenTxHashes instanceof Set) seenTxHashes.add(e.txHash);
+    return {
+      paid: true, disposition: 'PAID', action: 'RELEASE_GOODS', txHash: e.txHash,
+      consumedTxHash: e.txHash, invoiceId: invoice.invoiceId ?? invoice.memo ?? null,
+      reasons, quarantined,
+    };
   }
   return {
     paid: false,

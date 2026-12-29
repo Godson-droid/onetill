@@ -260,6 +260,44 @@ check('security first attempts preserved and labelled FAIL',
   && load('evidence/security-2026-12-26-072430.json').result === 'FAIL'
   && load('evidence/security-2026-12-26-072914.json').result === 'FAIL');
 
+// 6e. Newest 29 December 2026 evidence is in the manifest above and
+//     checked for internal consistency here. This verifier still does
+//     not re read the chain and imports the same recomputation code, so
+//     it is a consistency checker, not an independent implementation.
+const judge29 = load('evidence/judge-2026-12-29.json');
+check('judge 29 Dec 2026 PASS fresh pool proofs 10 of 10',
+  judge29.date.startsWith('2026-12-29') && judge29.result === 'PASS'
+  && judge29.poolContract === 'CBODTFJFCDTNKETC4DUQ5DEA55TGVXUIPB7RIW3JQJ3JMZPZOCRGKNB4'
+  && judge29.inclusionProofsVerified === 10
+  && [judge29.deployTx, judge29.guardianVetoTx, judge29.activateTx].every(hex64));
+const johnGuardian = load('evidence/john-guardian-2026-12-29.json');
+check('john guardian 2 of 3 threshold pattern and independence limit stated',
+  johnGuardian.result === 'PASS' && johnGuardian.thresholds.low === 2
+  && johnGuardian.transactions[4].successful === false
+  && johnGuardian.transactions[5].successful === false
+  && johnGuardian.transactions[6].successful === true
+  && /not claimed/.test(johnGuardian.independence_exact));
+const johnLive = load('evidence/john-live-pilot-2026-12-29.json');
+check('john live pilot fake short exact and reconciliation arithmetic',
+  johnLive.claims[0].result.startsWith('NOT PAID')
+  && johnLive.claims[1].result.startsWith('QUARANTINED')
+  && johnLive.claims[2].result === 'PAID'
+  && johnLive.reconciliation.credited_stroops + johnLive.reconciliation.quarantined_stroops
+    === johnLive.reconciliation.received_stroops);
+const johnPaid = load('evidence/john-paid-pilot-2026-12-29.json');
+check('john paid pilot USD 29 completed off chain testnet product',
+  johnPaid.paid_pilot === true && johnPaid.revenue_usd === 29
+  && johnPaid.status === 'Completed' && /not mainnet/.test(johnPaid.payment_rail)
+  && hex64(johnPaid.redacted_receipt_sha256));
+check('every evidence file is listed in SHA256SUMS manifest', (() => {
+  const listed = new Set(manifest.map(line => line.trim().split(/\s+/)[1]));
+  return [
+    'evidence/judge-2026-12-29.json', 'evidence/john-guardian-2026-12-29.json',
+    'evidence/john-live-pilot-2026-12-29.json', 'evidence/john-paid-pilot-2026-12-29.json',
+    'evidence/john-paid-pilot-receipt-redacted-2026-12-29.jpg',
+  ].every(f => listed.has(f));
+})());
+
 // 7. README carries the same identifiers and counts as the evidence, so
 //    a stale surface fails here instead of reaching a judge.
 const readme = readFileSync('README.md', 'utf8');
@@ -280,6 +318,10 @@ for (const [label, needle] of [
   check(`README carries ${label}`, readme.includes(needle));
 }
 
+check('README canonical status separates external customer and John paid pilot',
+  readme.includes('Canonical status 29 December 2026')
+  && readme.includes('paid USD 29 early')
+  && !/zero revenue|no paid pilot/.test(readme));
 console.log(`\n${checks - failures}/${checks} checks passed`);
 console.log(failures === 0 ? 'VERIFY PASS' : `VERIFY FAIL (${failures} checks failed)`);
 process.exit(failures === 0 ? 0 : 1);

@@ -1,9 +1,11 @@
 # John counter trial terms, guardian ask, audit and mainnet plan
 
+
+Canonical status 29 December 2026: one external customer ran the judge path cold on 26 December 2026, separate from John. John, Bright Counter Stores, is the operator counter demo, guardian signer and paid pilot operator. Terms signed 29 December 2026 for trial 5 to 30 January 2027. The signed pricing schedule said USD 29 for the first paid month after a 90 day waiver if the trial succeeded; John paid USD 29 early on 29 December 2026, before the trial and waiver period, recorded as first month paid early. Revenue USD 29, paid pilot. Product Stellar testnet only; payment off chain bank transfer, not mainnet. Counterparty is identified only as John, Bright Counter Stores, without surname, legal entity or address, and the public receipt is redacted, so payer, payee and purpose cannot be verified from the repository alone.
 Status 29 December 2026: signed. Godson Chinedu and John, Bright
 Counter Stores, signed and dated the counter trial terms on
-29 December 2026. Pilot 5 to 30 January 2027. Not paid, zero
-revenue yet. Signed copy:
+29 December 2026. Pilot 5 to 30 January 2027. Paid USD 29 early,
+revenue USD 29. Signed copy:
 [OneTill_John_Counter_Trial_Terms_Signed_and_Dated_29_Dec_2026.pdf](OneTill_John_Counter_Trial_Terms_Signed_and_Dated_29_Dec_2026.pdf),
 SHA256 e58b31ba24f596baaff1f88d748095c960f6d2ed91da86e48f1cea040fba65b9. The signed copy supersedes the draft status wording
 inside its body. Paid pilot revenue USD 29 is recorded below; nothing here is an audit, an
@@ -35,8 +37,8 @@ actually asked to use, including USDT demand if any. John answered 29 December 2
 Pricing if the trial succeeds: platform fee waived for the first 90
 days for early operators, volume fee 0.25 percent of credited
 deposits capped at 20 cents per deposit, then USD 29 for the first
-paid month after the waiver. Payment is due only if these terms are
-signed and the trial meets the success measures. Either side may end
+paid month after the waiver. Payment was scheduled only if these terms are
+signed and the trial meets the success measures; John paid USD 29 early on 29 December 2026, before the trial and waiver period, recorded as first month paid early. Either side may end
 the trial at any time with notice to the other. No exclusivity, no
 minimum volume, no real money handling until the audit and mainnet
 gates below close and separate written terms cover custody,

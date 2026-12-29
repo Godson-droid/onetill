@@ -1,5 +1,7 @@
 # OneTill security model
 
+
+Canonical status 29 December 2026: one external customer ran the judge path cold on 26 December 2026, separate from John. John, Bright Counter Stores, is the operator counter demo, guardian signer and paid pilot operator. Terms signed 29 December 2026 for trial 5 to 30 January 2027. The signed pricing schedule said USD 29 for the first paid month after a 90 day waiver if the trial succeeded; John paid USD 29 early on 29 December 2026, before the trial and waiver period, recorded as first month paid early. Revenue USD 29, paid pilot. Product Stellar testnet only; payment off chain bank transfer, not mainnet. Counterparty is identified only as John, Bright Counter Stores, without surname, legal entity or address, and the public receipt is redacted, so payer, payee and purpose cannot be verified from the repository alone.
 Written 25 December 2026. This page states what OneTill defends, what
 it does not defend, and where the remaining trust sits. The short
 version: accountability, not trustlessness.
@@ -183,9 +185,8 @@ without a fresh live run would trade a warning for an unproven
 change, so it stays until the next deployment.
 
 One external customer has run the judge path cold on 26 December 2026
-(at the dated counts of 51 tests and verifier 63 of 63; 51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before the multisig, MCP and x402 style closures later that day raised the current suite to 63 JavaScript tests plus 8 contract tests, 71 tests in total, and the verifier to 78 of 78),
-testnet only. There is a paid pilot and no
-revenue. Every other count in the proof comes from our own testnet
+(at the dated counts of 51 tests and verifier 63 of 63; 51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before later closures raised the current suite to 70 JavaScript tests plus 8 contract tests, 78 tests in total, and the verifier to 89 of 89),
+testnet only. John paid pilot revenue USD 29 is recorded below; the external customer is separate from John. Every other count in the proof comes from our own testnet
 runs, labelled as such.
 
 ## Owner key compromise runbook
@@ -249,7 +250,7 @@ path, which the current contract does not have; external audit of the contract a
 the recomputation code; measured mainnet fees, trustline behaviour
 and SAC behaviour under load; and Nigerian regulatory advice before
 holding customer balances. Until then OneTill is testnet proof with
-one external customer, revenue USD 29, paid pilot, and operator custody
+one external customer separate from John, John paid pilot revenue USD 29, and operator custody
 remains the central trust assumption, made visible rather than
 removed.
 
@@ -275,3 +276,16 @@ breadth over the actual trust gap.
 ## Paid pilot revenue, 29 December 2026
 
 Paid pilot update 29 December 2026: John, Bright Counter Stores, paid USD 29 first month, completed 29 December 2026 14:30 WAT, NGN 39,137.99 received via Kuda, amount sent USD 29.00, status Completed. Revenue USD 29. Redacted receipt evidence/john-paid-pilot-receipt-redacted-2026-12-29.jpg SHA256 783fc122c16fb34dab2d97409e77c09849b2f433e37f463d5b3f677383d7a9ca; original receipt SHA256 26d1d42e983e368aaa0fec2144f12411f3dd8d730130dd9a3d5acc5088034310, account details redacted in public copy. Product remains Stellar testnet; payment was off chain bank transfer, not mainnet.
+
+Hardening 29 December 2026: invoice matching now enforces an issued at
+ledger lower bound and invoice ID or memo binding, and a paid
+transaction is consumed in the caller supplied seen registry.
+Recomputation refuses unknown customer IDs by default, can require the
+expected token contract, consumes dedupe keys only after validation so
+a wrong pool or wrong asset entry cannot suppress a genuine deposit,
+and nets withdrawals, refunds and fees passed as debits against credits
+with gross and net totals reported. The inspector returns INVALID for
+all malformed events instead of throwing, and a refund candidate cannot
+mask a genuine payment later in the same transaction. Newest evidence
+is in the SHA256SUMS manifest and checked by the verifier, which remains
+a consistency checker that does not re read the chain.

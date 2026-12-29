@@ -32,7 +32,7 @@ export class OneTill {
 
   // State what a payment must look like before it arrives. Returns the
   // address to show the customer and the expectation to inspect with.
-  expectPayment({ customerId, amountStroops, asset, memo, expiresAtLedger, toleranceStroops } = {}) {
+  expectPayment({ customerId, amountStroops, asset, memo, invoiceId, issuedAtLedger, expiresAtLedger, toleranceStroops } = {}) {
     const amount = BigInt(amountStroops);
     if (amount <= 0n) throw new RangeError('amountStroops must be positive');
     return {
@@ -43,6 +43,8 @@ export class OneTill {
         amount: amount.toString(),
         asset: asset ?? this.asset,
         ...(memo !== undefined ? { memo } : {}),
+        ...(invoiceId !== undefined ? { invoiceId } : {}),
+        ...(issuedAtLedger !== undefined ? { issuedAtLedger } : {}),
         ...(expiresAtLedger !== undefined ? { expiresAtLedger } : {}),
         ...(toleranceStroops !== undefined ? { toleranceStroops: String(toleranceStroops) } : {}),
       },
@@ -61,6 +63,9 @@ export class OneTill {
       poolContractId: this.poolContractId,
       asset: options.asset ?? this.asset,
       knownIds: options.knownIds,
+      tokenContractId: options.tokenContractId,
+      allowUnknownIds: options.allowUnknownIds ?? false,
+      debits: options.debits ?? [],
     });
   }
 

@@ -43,7 +43,7 @@ const INVOICE = 2_500_000n; // 0.2500000 XLM
 const server = new rpc.Server(RPC);
 const evidence = {
   date: new Date().toISOString(), network: 'testnet',
-  note: 'guardian 2 of 3 multisig, wrong amount quarantine and refund proof; all keys ours, testnet only, one external customer, zero revenue, no paid pilot',
+  note: 'guardian 2 of 3 multisig, wrong amount quarantine and refund proof; all keys ours, testnet only, one external customer separate from John paid pilot revenue USD 29',
   watcherDelayLedgers: WATCHER_DELAY,
 };
 let failures = 0;

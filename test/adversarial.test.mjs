@@ -122,8 +122,8 @@ test('property: recompute matches a naive model under shuffled hostile streams',
       events.push(e);
       const key = `${e.txHash}:${e.eventIndex}`;
       if (seenKeys.has(key)) continue;
-      seenKeys.add(key);
       if (e.to !== POOL || e.asset !== 'native' || !known.has(String(id))) continue;
+      seenKeys.add(key); // hardening: dedupe key consumed only after validation
       expected.set(String(id), (expected.get(String(id)) ?? 0n) + amount);
     }
     const { credits } = recomputeSubledger(events, {
