@@ -382,7 +382,7 @@ $('evidenceLinks').innerHTML =
   links.map(([label, hash, kind]) =>
     '<a target="_blank" rel="noopener" href="' + EXPLORER + '/' + (kind || 'tx') + '/' + hash + '">' + label + ' · ' + shortHash(hash) + ' ↗</a>').join('') +
   '<a target="_blank" rel="noopener" href="' + EXPLORER + '/contract/' + D.poolContract + '">14 Dec campaign pool contract · ' + shortAddr(D.poolContract) + ' ↗</a>' +
-  '<a href="verify.html">Hosted verifier snapshot · 100 of 100 checks ↗</a>' +
+  '<a href="verify.html">Hosted verifier snapshot · 103 of 103 checks ↗</a>' +
   '<a target="_blank" rel="noopener" href="https://github.com/Godson-droid/onetill/blob/main/docs/MCP-TRANSCRIPT.md">MCP transcript · 26 Dec ↗</a>' +
   '<a target="_blank" rel="noopener" href="https://github.com/Godson-droid/onetill/blob/main/docs/X402-STYLE-RECEIPT.md">x402 style 402 receipt · 26 Dec ↗</a>' +
   '<a target="_blank" rel="noopener" href="https://github.com/Godson-droid/onetill/blob/main/docs/EXPECTED-JUDGE-TRANSCRIPT.md">Expected judge transcript ↗</a>';

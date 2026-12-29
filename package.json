@@ -21,7 +21,8 @@
     "x402-demo": "NODE_USE_ENV_PROXY=1 node scripts/x402-demo.mjs",
     "security-proof": "NODE_USE_ENV_PROXY=1 node scripts/security-proof.mjs",
     "watcher": "node scripts/watcher.mjs",
-    "readiness-proof": "node scripts/readiness-proof.mjs"
+    "readiness-proof": "node scripts/readiness-proof.mjs",
+    "reserve-proof": "node scripts/reserve-proof.mjs"
   },
   "dependencies": {
     "@stellar/stellar-sdk": "^17.5.0"
@@ -48,7 +49,9 @@
     "./x402": "./src/x402.mjs",
     "./watcher": "./src/watcher.mjs",
     "./custody": "./src/custody.mjs",
-    "./privacy": "./src/privacy.mjs"
+    "./privacy": "./src/privacy.mjs",
+    "./reserve": "./src/reserve.mjs",
+    "./outbox": "./src/outbox.mjs"
   },
   "homepage": "https://godson-droid.github.io/onetill/web/"
 }

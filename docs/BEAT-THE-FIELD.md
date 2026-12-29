@@ -107,7 +107,7 @@ pools passed on 14, 25, 26 and 29 December 2026. The epoch proof ran
 in native XLM, in official Circle testnet USDC, and now in test
 issued USDT, labelled below. The suite is 117 JavaScript tests plus
 18 contract tests, 135 in total, and the offline evidence verifier
-passes 100 of 100 with no network. Root anchoring is guarded: a
+passes 103 of 103 with no network on the 29 December 2026 run. Root anchoring is guarded: a
 proposed root sits pending for a watcher delay of at least 12
 ledgers, a guardian can veto it, insolvent roots cannot activate,
 and withdrawals need a guardian allowlisted destination inside per
@@ -137,8 +137,17 @@ trust problem.
 John reported customer demand of roughly USDT 7 of 10 against USDC
 3 of 10. That is operator reported demand, to be measured in the
 trial, and it is why the epoch proof now also runs in a USDT coded
-asset: `scripts/usdt-epoch.mjs`, evidence in `evidence/` dated
-29 December 2026. The asset is test issued USDT from a fresh
+asset: `scripts/usdt-epoch.mjs` (`npm run usdt-epoch`), evidence
+`evidence/usdt-epoch-2026-12-29.json`, result PASS. Fresh pool
+`CDS5RATBYX3MBMZEBNFMPWTX6SKP7PFIFPKZEKRKMRHDE5K2QJE3P5LU`, 12
+customers, 18 deposits, liabilities 104109000 stroops against a
+pooled balance of exactly 104109000, Merkle sum root
+`fda1479bac438e715893bb58812787e1c54bc8d388915365741ab22d086d6b8d`
+anchored after the 12 ledger watcher delay with early activation
+refused, inclusion proofs verified 12 of 12, one native XLM deposit
+refused as wrong asset, 18 replayed deposits refused as duplicates,
+a guardian allowlisted withdrawal of 1000000 stroops settled and an
+over cap withdrawal was refused. The asset is test issued USDT from a fresh
 ephemeral issuer on Stellar testnet. It is not Tether USDT, carries
 no Tether backing, redemption or freeze terms, and must not be read
 as Tether support. It proves the pool, per customer credits,

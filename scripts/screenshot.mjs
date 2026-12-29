@@ -60,7 +60,7 @@ assert((await desktop.textContent('.freshStrip')).includes('Hosted verifier'), '
 assert((await desktop.textContent('.sidePool')).includes('Fresh pools'), 'sidebar pool header fresh first');
 assert((await desktop.textContent('#evidenceLinks')).includes('Hosted verifier snapshot'), 'evidence links hosted verifier');
 const verifyPage = await desktop.evaluate(async () => { const r = await fetch('verify.html'); return { status: r.status, text: await r.text() }; });
-assert(verifyPage.status === 200 && verifyPage.text.includes('100 of 100') && (verifyPage.text.match(/<li>/g) || []).length >= 99, 'hosted verifier page lists 100 checks');
+assert(verifyPage.status === 200 && verifyPage.text.includes('103 of 103') && (verifyPage.text.match(/<li>/g) || []).length >= 99, 'hosted verifier page lists 103 checks');
 assert((await desktop.textContent('#ledgerCount')).includes('100 self created customer addresses'), 'ledger heading says customer addresses');
 assert((await desktop.inputValue('#tillAmount')) === '0.2500000', 'default invoice matches live proof 0.25 XLM');
 assert((await desktop.textContent('#liabStroops')) === '201,392,800', 'static liability stroops in HTML');

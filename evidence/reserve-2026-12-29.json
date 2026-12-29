@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-29",
+  "network": "Stellar testnet only, no mainnet",
+  "reserve": {
+    "recordsSealed": 100,
+    "threshold": "2 of 3",
+    "holders": [
+      "John Samuel",
+      "Paul",
+      "Operator"
+    ],
+    "pairsOpened": 3,
+    "singleShareRefused": true,
+    "commitment": "97325de62e2106a1b06b9281176ee6cc7f4ff7fd9c816611fa8639a3c346e486"
+  },
+  "outbox": {
+    "events": 100,
+    "appliedOnce": 100,
+    "secondRecoveryApplied": 0,
+    "head": "5e2261e6dd969b6c9946da678cf2ac40dfbfcd69f29fccb223ecacab9e8c7c7d",
+    "booksSample": "25000510"
+  }
+}
