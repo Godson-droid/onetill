@@ -19,8 +19,8 @@ Node 24, Rust and `npm ci` on create, then run the same commands.
 
 ```bash
 npm ci
-npm test        # 2241 JavaScript tests pass; contract suite adds 18, 2259 in total
-npm run verify  # 105 of 105 checks passed, VERIFY PASS
+npm test        # 2962 JavaScript tests pass; contract suite adds 18, 2980 in total
+npm run verify  # 108 of 108 checks passed, VERIFY PASS
 npm run judge
 ```
 
@@ -91,4 +91,4 @@ run the same day by one external customer, cold clone, judge PASS on fresh pool
 `CCIB23PKJZH5ODEBAYZGJVQZH6WWB5RRTABLKHKXRGP4EG4XIAO3UCJ5`, at the
 dated counts of 51 tests and verifier 63 of 63 at the time of that
 run, before later closures that day raised the current suite to
-2241 JavaScript tests plus 18 contract tests, 2259 tests in total, and the verifier to 105 of 105. One external customer, separate from John paid pilot operator, testnet only.
+2962 JavaScript tests plus 18 contract tests, 2980 tests in total, and the verifier to 108 of 108. One external customer, separate from John paid pilot operator, testnet only.

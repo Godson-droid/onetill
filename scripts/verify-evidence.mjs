@@ -359,9 +359,9 @@ for (const [label, needle] of [
 check('README canonical status separates external customer and John paid pilot',
   readme.includes('Canonical status 29 December 2026')
   && readme.includes('paid USD 29 early')
-  && readme.includes('Verifier 105 of 105, 159 selected proofs, 2241 JavaScript tests plus 18 contract tests, 2259 tests in total')
-  && readme.includes('coverage 95.75 percent')
-  && readme.includes('81.60 percent of branches')
+  && readme.includes('Verifier 108 of 108, 159 selected proofs, 2962 JavaScript tests plus 18 contract tests, 2980 tests in total')
+  && readme.includes('coverage 95.89 percent')
+  && readme.includes('81.23 percent of branches')
   && !/zero revenue|no paid pilot/.test(readme));
 check('fresh audit report published with John Samuel statement and verification email', (() => {
   try { const a = readFileSync('docs/AUDIT-2026-12-29.md', 'utf8');
@@ -386,6 +386,18 @@ check('pq vault and merchant volume proof 29 Dec 2026', (() => {
       && existsSync('docs/PQ-VAULT-VOLUME.md') && existsSync('src/pq-vault.mjs')
       && existsSync('src/volume.mjs'); } catch { return false; }
 })());
+check('frontier exact landing device relayer heartbeat cheque slip arrival proof 29 Dec 2026', (() => {
+  try { const r = load('evidence/frontier-2026-12-29.json');
+    return r.result === 'PASS' && r.exactLanding.exactPaid === 100
+      && r.exactLanding.shortAndOverRefused === 100
+      && r.deviceRelayer.deviceChallengeVerified === true
+      && r.heartbeat.alive === true && r.heartbeat.staleRefused === true
+      && r.cheque.bounceRefused === true
+      && r.offlineSlip.verifiedZeroNetwork === true
+      && r.arrivalRules.reconciles === true
+      && existsSync('docs/FRONTIER-UPGRADE.md') && existsSync('src/frontier.mjs'); } catch { return false; }
+})());
+check('README carries frontier upgrade and John verification email', readme.includes('docs/FRONTIER-UPGRADE.md') && readme.includes('paulican98@gmail.com'));
 console.log(`\n${checks - failures}/${checks} checks passed`);
 console.log(failures === 0 ? 'VERIFY PASS' : `VERIFY FAIL (${failures} checks failed)`);
 process.exit(failures === 0 ? 0 : 1);

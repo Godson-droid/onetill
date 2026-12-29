@@ -107,7 +107,7 @@ pools passed on 14, 25, 26 and 29 December 2026. The epoch proof ran
 in native XLM, in official Circle testnet USDC, and now in test
 issued USDT, labelled below. The suite is 117 JavaScript tests plus
 18 contract tests, 135 in total, and the offline evidence verifier
-passes 105 of 105 with no network on the 29 December 2026 run. Root anchoring is guarded: a
+passes 108 of 108 with no network on the 29 December 2026 run. Root anchoring is guarded: a
 proposed root sits pending for a watcher delay of at least 12
 ledgers, a guardian can veto it, insolvent roots cannot activate,
 and withdrawals need a guardian allowlisted destination inside per

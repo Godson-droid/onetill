@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-29T19:47:18.961Z",
+  "network": "local proof, product Stellar testnet only, no mainnet, no anchor or bank payout claimed",
+  "exactLanding": {
+    "quotes": 100,
+    "exactPaid": 100,
+    "shortAndOverRefused": 100
+  },
+  "deviceRelayer": {
+    "deviceChallengeVerified": true,
+    "sponsored": true,
+    "replayRefused": true
+  },
+  "heartbeat": {
+    "beats": 10,
+    "alive": true,
+    "staleRefused": true
+  },
+  "cheque": {
+    "bounceRefused": true,
+    "earlyPayoutStroops": "4850000",
+    "discountStroops": "150000",
+    "settlesAtFace": true
+  },
+  "offlineSlip": {
+    "verifiedZeroNetwork": true,
+    "replayRefused": true
+  },
+  "arrivalRules": {
+    "verdict": "CREDITED",
+    "reconciles": true,
+    "actions": [
+      "SPLIT",
+      "SPLIT",
+      "SWEEP",
+      "CREDIT",
+      "NOTIFY"
+    ]
+  },
+  "result": "PASS"
+}
