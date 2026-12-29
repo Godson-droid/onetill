@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OneTill hosted verifier snapshot · 78 of 78 checks</title>
-<meta name="description" content="Read only snapshot listing all 78 OneTill offline verifier checks, captured 26 December 2026.">
+<meta name="description" content="Read only snapshot listing all 78 OneTill offline verifier checks, captured 26 December 2026 and rerun 29 December 2026.">
 <style>
 body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:0;background:#f4f7f4;color:#14231a}
 main{max-width:880px;margin:0 auto;padding:40px 22px 60px}
@@ -21,17 +21,16 @@ code{background:#eef4ef;padding:2px 6px;border-radius:6px}
 </head>
 <body>
 <main>
-  <p class="eyebrow">OneTill · Hosted verifier snapshot · 26 Dec 2026</p>
+  <p class="eyebrow">OneTill · Hosted verifier snapshot · captured 26 Dec 2026 · rerun 29 Dec 2026</p>
   <h1>Offline evidence verifier: 78 of 78 checks passed</h1>
   <p class="note">Read only snapshot. This page lists every check from a real
-  <code>npm run verify</code> run captured on 26 December 2026. It does not rerun
+  <code>npm run verify</code> run captured on 26 December 2026 and rerun locally with the same 78 of 78 result on 29 December 2026. It does not rerun
   anything in your browser and holds no keys. To rerun it yourself, clone
   <a href="https://github.com/Godson-droid/onetill">github.com/Godson-droid/onetill</a>,
   run <code>npm ci</code> then <code>npm run verify</code> (offline, no network), or open the
   repo in <a href="https://codespaces.new/Godson-droid/onetill">GitHub Codespaces</a>.
   The verifier recomputes the campaign, judge, test issued USDC epoch, Circle USDC
-  epoch, final judge and security proof Merkle sum roots, verifies all 147 inclusion
-  proofs, checks evidence hashes, and cross checks README identifiers and counts.
+  epoch, final judge and security proof Merkle sum roots, verifies all 147 inclusion proofs (100 campaign, 10 judge, 10 final judge, 12 test issued USDC epoch, 12 Circle USDC epoch and 3 security proof; the parts sum to 147), checks evidence hashes, and cross checks README identifiers and counts.
   Honest scope: it proves the evidence pack agrees with itself and with an
   independent recomputation; it does not re-read the chain. The live chain proof is
   <code>npm run judge</code> on a fresh pool, see the

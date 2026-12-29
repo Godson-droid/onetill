@@ -52,12 +52,15 @@ only by the active root.
 ![OneTill architecture](web/shots/architecture.jpg)
 
 Fair reading of the closest public builds, from their own DoraHacks
-pages as read on 26 December 2026 (access date for every competitor
-claim in the table). Competitor claims below are as stated on those
-pages at that reading, not independently rerun here:
+pages as read on 28 and 29 December 2026 (access date for every
+competitor claim in this section). Competitor claims below are as
+stated on those pages at that reading, not independently rerun here:
 [Counterfoil](https://dorahacks.io/build/54535),
-[ClearMux](https://dorahacks.io/build/55706) and
-[MuxPay](https://dorahacks.io/build/56256).  Additional closest public builds, as read on 28 December 2026 (access date for the MuxLedger and BellGate claims in this paragraph): MuxLedger (https://dorahacks.io/build/56510), as described on its page, offers an easy judge demo to try live with no wallet or signup, and describes the whole flow running on testnet in XLM and Circle's USDC, including paid, partial, overpaid, refunded and settled, with the books matching; no test count, pricing or users are stated on its page. BellGate (https://dorahacks.io/build/55657), as described on its page, states 47/47 server tests passing, and its on-chain proof uses TESTUSD, a demo asset, not Circle USDC. These competitor claims are as described on those pages, not independently rerun here, and no ranking is claimed.
+[ClearMux](https://dorahacks.io/build/55706),
+[MuxPay](https://dorahacks.io/build/56256),
+[MuxLedger](https://dorahacks.io/build/56510),
+[BellGate](https://dorahacks.io/build/55657) and
+[MUXSTREAM](https://github.com/AshThunder/muxstream).
 
 |  | OneTill | Counterfoil | ClearMux | MuxPay |
 |---|---|---|---|---|
@@ -65,8 +68,23 @@ pages at that reading, not independently rerun here:
 | Live judge path | One command fresh pool, live till in browser | One click try it, as described | Reviewer sandbox, as described | Merchant checkout demo, as described |
 | Asset proof | XLM plus official Circle testnet USDC epoch | XLM and USDC checkout, as described | USDC vaults, as described | Pay in any asset with swap to USDC, as described |
 | Operator surface | SDK, signed webhook, MCP server, x402 style paywall, inspector, cheat panel | Checkout and verifier | Console with WebAuthn and post quantum signing, as described | Checkout script, webhooks, x402 and MCP, as described |
-| Verification | Verifier 78 of 78, 147 proofs, 63 tests | 77 tests stated on its page | 42 tests stated on its page | Broader surface, more for a judge to verify |
+| Verification | Verifier 78 of 78, 147 proofs, 63 JavaScript tests plus 8 contract tests, 71 tests in total | 77 tests stated on its page | 42 tests stated on its page | Broader surface, more for a judge to verify |
 | Honest drag | Operator custody, one external customer, zero revenue | Narrower operator surface, as read | Complexity of the wider crypto surface | Breadth over depth in any one proof |
+
+Also read fairly, as described on their pages: MuxLedger, read
+28 December 2026, offers an easy judge demo to try live with no wallet
+or signup and describes the whole flow on testnet in XLM and Circle
+USDC, including paid, partial, overpaid, refunded and settled, with
+the books matching; no test count, pricing or users were stated at
+that reading. BellGate, read 28 December 2026, states 47 of 47 server
+tests passing, with TESTUSD, a demo asset, rather than Circle USDC.
+MUXSTREAM, read 29 December 2026, presents a live dashboard, visual
+split studio and shareable checkout for cascading revenue splits from
+one W address. That is a stronger split checkout surface. OneTill
+answers a different operator job: a deposit address per customer, a
+recomputable subledger, Merkle sum liability proof, exact till flip,
+quarantine and refund, and an offline evidence verifier. No ranking
+is claimed from that contrast, and no MUXSTREAM claim was rerun here.
 
 No ranking is claimed from this table. OneTill's own verifiable edge
 is fresh clone verification, the Circle USDC epoch, and the till plus
@@ -97,7 +115,7 @@ dependencies.
 
 ```bash
 npm ci
-npm test                 # 63 unit, adversarial, property, operator, SEP-7, MCP and x402 style tests
+npm test                 # 63 JavaScript tests; contract suite adds 8, for 71 tests in total
 npm run mcp              # MCP server over stdio: issue, expect, inspect, proof, solvency
 npm run x402-demo        # x402 style paywall demo, unpaid returns 402, testnet
 npm run cheat            # one click cheat panel, 15 cheats refused
@@ -220,7 +238,7 @@ false root vetoed, watcher delay held, inclusion proofs 10 of 10,
 withdrawal settled, over cap refused, test issued USDC attributed by
 muxed ID 42. Evidence `evidence/judge-2026-12-26.json`.
 
-External customer run, 26 December 2026, cold clone by one external customer, no paid pilot, testnet only: clone, `npm ci`, 51 tests pass, cheat panel 15 of 15 refused, inspector demo verdict PAID, verifier 63 of 63, contract tests 8 of 8, and `npm run judge` PASS on fresh pool `CCIB23PKJZH5ODEBAYZGJVQZH6WWB5RRTABLKHKXRGP4EG4XIAO3UCJ5` (deploy transaction prefix `81f502`). One external customer, zero revenue, no paid pilot; this is that customer's independent run of the judge path, nothing more claimed. Dated counts: 51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before the multisig, MCP and x402 style closures later that day raised the current suite to 63 tests and the verifier to 78 of 78.
+External customer run, 26 December 2026, cold clone by one external customer, no paid pilot, testnet only: clone, `npm ci`, 51 tests pass, cheat panel 15 of 15 refused, inspector demo verdict PAID, verifier 63 of 63, contract tests 8 of 8, and `npm run judge` PASS on fresh pool `CCIB23PKJZH5ODEBAYZGJVQZH6WWB5RRTABLKHKXRGP4EG4XIAO3UCJ5` (deploy transaction prefix `81f502`). One external customer, zero revenue, no paid pilot; this is that customer's independent run of the judge path, nothing more claimed. Dated counts: 51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before the multisig, MCP and x402 style closures later that day raised the current suite to 63 JavaScript tests plus 8 contract tests, 71 tests in total, and the verifier to 78 of 78.
 
 Fresh USDC epoch, 25 December 2026, `npm run usdc-epoch`: a fresh test
 issued USDC asset (not Circle USDC, SAC
@@ -263,6 +281,28 @@ USDC and an over cap withdrawal was refused. Evidence in
 Circle testnet USDC, test funds with no real world value, not mainnet
 USDC and not real money.
 
+The test issued and Circle epochs deliberately used the identical
+deposit schedule: the same 12 customer IDs, the same 18 amounts and
+the same credited total. A Merkle sum root commits to customer IDs and
+balances, not to the asset or pool contract, so both epochs therefore
+produce the identical root
+`fda1479bac438e715893bb58812787e1c54bc8d388915365741ab22d086d6b8d`.
+That equality is expected from the shared schedule. It does not mean
+the assets, pools or deposits were the same, and each epoch evidence
+file records its own pool, asset contract and transaction hashes.
+
+Multi asset operation is one pool contract per asset, not one pool
+holding every asset. The XLM pool and Circle USDC pool are separate
+contracts, each initialised with one SAC token, and each customer W
+address is derived from the relevant pool. The operator therefore
+runs one subledger, one liability root, one watcher delay and one
+guardian decision per asset. A payer needs the relevant asset and,
+for a classic issued asset such as USDC, the required trustline
+before paying. The operator also needs that trustline to receive a
+withdrawal, as the preserved first attempt failure showed. Mainnet
+fees, reserve effects and trustline operations across several assets
+remain unmeasured and are not claimed solved.
+
 ## Guardian multisig, quarantine and refund proof
 
 Security proof, 26 December 2026, `npm run security-proof`: fresh
@@ -300,11 +340,14 @@ Three levels of proof, cheapest first, are documented in
 contract tests, then the live testnet judge run on a fresh pool.
 `npm run verify` recomputes the campaign, judge, test issued USDC epoch,
 Circle USDC epoch, final judge and security proof anchored Merkle sum roots, verifies all 147
-inclusion proofs, checks the
+inclusion proofs (100 campaign, 10 judge, 10 final judge, 12 test
+issued USDC epoch, 12 Circle USDC epoch and 3 security proof; the
+parts sum to 147), checks the
 evidence hashes in `evidence/SHA256SUMS`, and cross checks the
 contract IDs and counts on this page against the evidence. A hosted read only snapshot listing all 78 verifier checks is at
 https://godson-droid.github.io/onetill/web/verify.html (static list
-captured 26 December 2026; it does not rerun in the browser, rerun
+captured 26 December 2026 and rerun locally with the same 78 of 78
+result on 29 December 2026; it does not rerun in the browser, rerun
 `npm run verify` from a clone for the live result). What a successful
 judge run prints, line by line, is in
 `docs/EXPECTED-JUDGE-TRANSCRIPT.md`. The
@@ -316,7 +359,7 @@ never overwrite earlier proof. The failed first judge attempt and
 the 13 December pre period runs stay preserved and labelled in
 `evidence/`. One external customer has run the judge path cold on
 26 December 2026, no paid pilot, testnet only, at the dated
-counts of 51 tests and verifier 63 of 63 (51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before the multisig, MCP and x402 style closures later that day raised the current suite to 63 tests and the verifier to 78 of 78). There is no
+counts of 51 tests and verifier 63 of 63 (51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before the multisig, MCP and x402 style closures later that day raised the current suite to 63 JavaScript tests plus 8 contract tests, 71 tests in total, and the verifier to 78 of 78). There is no
 paid pilot and no revenue; every other count comes from our own
 testnet runs, labelled as such.
 
@@ -409,9 +452,13 @@ customer. OneTill gives that operator one pool, a W deposit address
 per customer, books any customer can recompute, and a till that flips
 to PAID only on an exact on chain match.
 
-Scale context: NIBSS figures reported in 2025 put active POS
-terminals in Nigeria at 5.90 million, and Chainalysis 2025 reports
-Nigeria as the largest on chain market in Sub Saharan Africa.
+Scale context: NIBSS figures reported for March 2025 put active POS
+terminals in Nigeria at 5.90 million
+([report](https://techcabal.com/2025/08/07/nigerians-use-pos-more-than-atms-2025/)),
+and Chainalysis 2025 reports Nigeria received over 92.1 billion
+dollars in on chain value from July 2024 to June 2025, leading Sub
+Saharan Africa by a wide margin
+([Chainalysis](https://www.chainalysis.com/blog/subsaharan-africa-crypto-adoption-2025/)).
 Nigerian stablecoin flow is mostly USDT while Stellar strength is
 USDC and XLM, so the first segment is operators already on Stellar
 rails or settling in USDC.
