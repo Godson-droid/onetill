@@ -106,8 +106,8 @@ John counter demo on 29 December. Pre period evidence is preserved
 and labelled pre period in `evidence/`; dated reruns never overwrite
 it. Judge only the in period work above. Test count, reframed
 honestly: 71 JavaScript test functions plus 8 contract tests, 79 in
-total, executing over 11,000 seeded cases, coverage 98.08 percent of
-lines and 89.21 percent of branches across `src/`. The count is
+total, executing over 11,000 seeded cases, coverage 97.96 percent of
+lines and 89.19 percent of branches across `src/`. The count is
 functions, not cases; the case volume is the seeded execution inside
 them, stated separately so neither number inflates the other.
 
@@ -448,7 +448,7 @@ customer, wrong pool, expired, plain wallet, fake screenshot, split
 payment, memo mismatch, refund presented as payment, empty
 transaction, double pay and edited receipt log, with a genuine exact
 payment as control. All 15 are refused and the control pays.
-Coverage across `src/` is 98.08 percent of lines and 89.21 percent
+Coverage across `src/` is 97.96 percent of lines and 89.19 percent
 of branches, measured by `npm run coverage`, with the core till and receipt modules at 100 percent of lines and the inspector at 97.11 percent. Test count is
 stated honestly: 71 JavaScript test functions and 8 contract tests, 79 tests in total,
 executing over 11,000 seeded cases including 8,515 inclusion proofs,

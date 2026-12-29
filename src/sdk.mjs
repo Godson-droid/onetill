@@ -13,12 +13,15 @@ import { inspectPayment } from './inspector.mjs';
 import { creditWebhookPayload, signWebhook, verifyWebhook, deliverWebhook } from './webhook.mjs';
 
 export class OneTill {
-  constructor({ poolContractId, asset = 'native' } = {}) {
+  constructor({ poolContractId, asset = 'native', tokenContractId } = {}) {
     // wAddress validates the pool contract address on first use; check
     // eagerly so a misconfigured operator fails at startup, not at sale.
     wAddress(poolContractId, 0);
     this.poolContractId = poolContractId;
     this.asset = asset;
+    // Configure once, enforced on every expectation and subledger by
+    // default, so callers cannot forget token authentication.
+    this.tokenContractId = tokenContractId;
   }
 
   // Issue the W deposit address for one customer number.
@@ -32,7 +35,11 @@ export class OneTill {
 
   // State what a payment must look like before it arrives. Returns the
   // address to show the customer and the expectation to inspect with.
-  expectPayment({ customerId, amountStroops, asset, memo, invoiceId, issuedAtLedger, expiresAtLedger, toleranceStroops } = {}) {
+  expectPayment({ customerId, amountStroops, asset, memo, invoiceId, issuedAtLedger, expiresAtLedger, toleranceStroops, tokenContractId, allowUnboundInvoice } = {}) {
+    if (issuedAtLedger === undefined && memo === undefined && invoiceId === undefined
+      && allowUnboundInvoice !== true) {
+      throw new TypeError('expectPayment requires issuedAtLedger (current ledger) or memo/invoiceId binding, or explicit allowUnboundInvoice');
+    }
     const amount = BigInt(amountStroops);
     if (amount <= 0n) throw new RangeError('amountStroops must be positive');
     return {
@@ -47,6 +54,9 @@ export class OneTill {
         ...(issuedAtLedger !== undefined ? { issuedAtLedger } : {}),
         ...(expiresAtLedger !== undefined ? { expiresAtLedger } : {}),
         ...(toleranceStroops !== undefined ? { toleranceStroops: String(toleranceStroops) } : {}),
+        ...((tokenContractId ?? this.tokenContractId) !== undefined
+          ? { tokenContractId: tokenContractId ?? this.tokenContractId } : {}),
+        ...(allowUnboundInvoice === true ? { allowUnboundInvoice: true } : {}),
       },
     };
   }
@@ -63,7 +73,7 @@ export class OneTill {
       poolContractId: this.poolContractId,
       asset: options.asset ?? this.asset,
       knownIds: options.knownIds,
-      tokenContractId: options.tokenContractId,
+      tokenContractId: options.tokenContractId ?? this.tokenContractId,
       allowUnknownIds: options.allowUnknownIds ?? false,
       debits: options.debits ?? [],
     });

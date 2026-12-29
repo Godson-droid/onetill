@@ -19,16 +19,16 @@ test('mcp initialize and tools list', () => {
 test('mcp issue address and expect payment', () => {
   const a = callTool('issue_address', { poolContractId: POOL, customerId: 7 });
   assert.ok(a.address.startsWith('W'));
-  const e = callTool('expect_payment', { poolContractId: POOL, customerId: 7, amountStroops: '2500000' });
+  const e = callTool('expect_payment', { poolContractId: POOL, customerId: 7, amountStroops: '2500000', issuedAtLedger: 0 });
   assert.equal(e.address, a.address);
   assert.equal(e.expectation.amount, '2500000');
 });
 
 test('mcp inspect pays exact and refuses partial and replay', () => {
-  const { expectation } = callTool('expect_payment', { poolContractId: POOL, customerId: 7, amountStroops: '2500000' });
+  const { expectation } = callTool('expect_payment', { poolContractId: POOL, customerId: 7, amountStroops: '2500000', issuedAtLedger: 0 });
   const paid = callTool('inspect_payment', { poolContractId: POOL, observation: { txHash: 'abc123', ledger: 10, events: [EVENT] }, expectation });
   assert.equal(paid.verdict, 'PAID');
-  const partial = callTool('inspect_payment', { poolContractId: POOL, observation: { txHash: 'x', events: [{ ...EVENT, txHash: 'x', amount: '2499999' }] }, expectation });
+  const partial = callTool('inspect_payment', { poolContractId: POOL, observation: { txHash: 'x', ledger: 10, events: [{ ...EVENT, txHash: 'x', amount: '2499999' }] }, expectation });
   assert.equal(partial.paid, false);
   const replay = callTool('inspect_payment', { poolContractId: POOL, observation: { txHash: 'abc123', events: [EVENT] }, expectation, seenTxHashes: ['abc123'] });
   assert.equal(replay.verdict, 'DUPLICATE');
@@ -52,7 +52,7 @@ test('mcp hostile input never throws', () => {
 });
 
 test('x402 unpaid request gets 402 with W address and SEP-7', () => {
-  const requirements = paymentRequirements({ poolContractId: POOL, customerId: 7, amountStroops: '2500000' });
+  const requirements = paymentRequirements({ poolContractId: POOL, customerId: 7, amountStroops: '2500000', issuedAtLedger: 0 });
   const out = handlePaywall({ requirements });
   assert.equal(out.status, 402);
   assert.ok(out.body.accepts[0].payTo.startsWith('W'));
@@ -61,13 +61,13 @@ test('x402 unpaid request gets 402 with W address and SEP-7', () => {
 });
 
 test('x402 exact payment serves once, replay and partial refused', () => {
-  const requirements = paymentRequirements({ poolContractId: POOL, customerId: 7, amountStroops: '2500000' });
+  const requirements = paymentRequirements({ poolContractId: POOL, customerId: 7, amountStroops: '2500000', issuedAtLedger: 0 });
   const seen = new Set();
   const ok = handlePaywall({ requirements, headers: { 'x-payment': 'abc123' }, observation: { txHash: 'abc123', ledger: 10, events: [EVENT] }, seenTxHashes: seen });
   assert.equal(ok.status, 200);
   const replay = handlePaywall({ requirements, headers: { 'x-payment': 'abc123' }, observation: { txHash: 'abc123', ledger: 10, events: [EVENT] }, seenTxHashes: seen });
   assert.equal(replay.status, 402);
-  const partial = handlePaywall({ requirements, headers: { 'x-payment': 'y' }, observation: { txHash: 'y', events: [{ ...EVENT, txHash: 'y', amount: '1' }] }, seenTxHashes: new Set() });
+  const partial = handlePaywall({ requirements, headers: { 'x-payment': 'y' }, observation: { txHash: 'y', ledger: 10, events: [{ ...EVENT, txHash: 'y', amount: '1' }] }, seenTxHashes: new Set() });
   assert.equal(partial.status, 402);
   assert.equal(partial.body.error, 'PARTIAL_PAYMENT');
 });

@@ -33,7 +33,10 @@ export const MCP_TOOLS = [
         amountStroops: { type: 'string' },
         asset: { type: 'string' },
         memo: { type: 'string' },
+        invoiceId: { type: 'string' },
+        issuedAtLedger: { type: 'number', description: 'Current ledger when the invoice is issued; required unless memo or invoiceId binding is given.' },
         expiresAtLedger: { type: 'number' },
+        tokenContractId: { type: 'string' },
       },
       required: ['poolContractId', 'customerId', 'amountStroops'],
     },
@@ -86,7 +89,7 @@ function jsonSafe(value) {
 }
 
 export function callTool(name, args = {}) {
-  const till = () => new OneTill({ poolContractId: args.poolContractId, asset: args.asset });
+  const till = () => new OneTill({ poolContractId: args.poolContractId, asset: args.asset, tokenContractId: args.tokenContractId });
   switch (name) {
     case 'issue_address':
       return { address: till().issueAddress(args.customerId), customerId: String(args.customerId) };

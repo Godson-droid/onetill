@@ -71,7 +71,7 @@ test('hardening old deposit cannot pay later invoice and paid tx is consumed', (
 test('hardening inspector malformed amounts return INVALID, never throw', () => {
   const r = inspectPayment(
     { txHash: 'bad', ledger: 100, events: [ev({ amount: 'lots' }), ev({ amount: -5n })] },
-    { poolContractId: POOL, customerId: 7, amount: 500n, asset: 'native' },
+    { poolContractId: POOL, customerId: 7, amount: 500n, asset: 'native', issuedAtLedger: 100 },
   );
   assert.equal(r.verdict, 'INVALID');
   assert.equal(r.paid, false);
@@ -82,12 +82,12 @@ test('hardening refund event cannot mask a genuine payment in same tx', () => {
   const genuine = ev({ eventIndex: 1 });
   const r = inspectPayment(
     { txHash: 'both', ledger: 100, events: [refund, genuine] },
-    { poolContractId: POOL, customerId: 7, amount: 500n, asset: 'native' },
+    { poolContractId: POOL, customerId: 7, amount: 500n, asset: 'native', issuedAtLedger: 100 },
   );
   assert.equal(r.verdict, 'PAID');
   const wrongAssetRefund = inspectPayment(
     { txHash: 'ref', ledger: 100, events: [ev({ from: POOL, to: 'Gcustomer', muxedId: null, asset: 'USDC' })] },
-    { poolContractId: POOL, customerId: 7, amount: 500n, asset: 'native' },
+    { poolContractId: POOL, customerId: 7, amount: 500n, asset: 'native', issuedAtLedger: 100 },
   );
   assert.notEqual(wrongAssetRefund.verdict, 'REFUNDED');
 });
@@ -100,4 +100,47 @@ test('hardening parse preserves contract id and ledger for authentication', () =
   });
   assert.equal(parsed.contractId, SAC);
   assert.equal(parsed.ledger, 123);
+});
+
+test('hardening inspector consumes paid tx and authenticates token contract', () => {
+  const seen = new Set();
+  const exp = { poolContractId: POOL, customerId: '7', amount: '500', asset: 'native', tokenContractId: 'CTOKEN', issuedAtLedger: 10 };
+  const good = { txHash: 'pay1', ledger: 10, events: [ev({ contractId: 'CTOKEN' })] };
+  assert.equal(inspectPayment(good, exp, seen).paid, true);
+  assert.equal(inspectPayment(good, exp, seen).verdict, 'DUPLICATE');
+  const spoof = { txHash: 'pay2', ledger: 10, events: [ev({ contractId: 'CEVIL' })] };
+  assert.equal(inspectPayment(spoof, exp, new Set()).verdict, 'WRONG_TOKEN_CONTRACT');
+
+  // Seen registry as a plain array must not crash and must consume.
+  const arrSeen = [];
+  assert.equal(inspectPayment(good, exp, arrSeen).paid, true);
+  assert.deepEqual(arrSeen, ['pay1']);
+  assert.equal(inspectPayment(good, exp, arrSeen).verdict, 'DUPLICATE');
+  assert.equal(matchInvoice(
+    { customerId: 7, amount: 500n, asset: 'native', poolContractId: POOL },
+    [ev()], new Set()).paid, false); // unbound invoice refused by default
+  assert.equal(inspectPayment(good,
+    { poolContractId: POOL, customerId: '7', amount: '500', asset: 'native' },
+    new Set()).verdict, 'UNBOUND_INVOICE');
+  // Token pinning: a second contract cannot mix into the stream.
+  const pinned = recomputeSubledger([ev(), ev({ txHash: 'tx2', contractId: OTHER })], {
+    poolContractId: POOL, knownIds: new Set(['7']), asset: 'native',
+  });
+  assert.equal(pinned.credits.get('7'), 500n);
+  assert.equal(pinned.report.wrongTokenContract, 1);
+  // Netting by default: attributed pool outflow debits, duplicate
+  // supplied debit nets once.
+  const netted = recomputeSubledger([
+    ev(),
+    ev({ txHash: 'out1', from: POOL, to: 'Gcustomer', amount: 200n }),
+  ], {
+    poolContractId: POOL, knownIds: new Set(['7']), asset: 'native',
+    debits: [
+      { customerId: 7, amount: 100n, txHash: 'wd1', eventIndex: 0 },
+      { customerId: 7, amount: 100n, txHash: 'wd1', eventIndex: 0 },
+    ],
+  });
+  assert.equal(netted.credits.get('7'), 200n);
+  assert.equal(netted.report.poolOutflow, 1);
+  assert.equal(netted.report.debitDuplicates, 1);
 });

@@ -79,7 +79,7 @@ test('withdrawal capped by recomputed credits minus prior withdrawals', () => {
 });
 
 test('till: exact match pays, attacks do not', () => {
-  const invoice = { customerId: 7, asset: 'native', amount: 500n, expiresAtLedger: 100 };
+  const invoice = { customerId: 7, asset: 'native', amount: 500n, issuedAtLedger: 80, expiresAtLedger: 100 };
   const good = { txHash: 'g1', muxedId: 7n, asset: 'native', amount: 500n, ledger: 90 };
   assert.equal(matchInvoice(invoice, [good], new Set()).paid, true);
   assert.equal(matchInvoice(invoice, [good], new Set(['g1'])).paid, false); // replay

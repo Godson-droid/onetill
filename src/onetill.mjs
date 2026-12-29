@@ -38,6 +38,19 @@ function balanceAmount(value, name = 'balance') {
   return amount;
 }
 
+// Seen transaction registry: a Set or a plain array both work, so a
+// caller passing JSON shaped state cannot crash the till or silently
+// lose replay protection. Paid hashes are consumed into whichever
+// registry was supplied.
+export function seenRegistry(seenTxHashes) {
+  const arr = Array.isArray(seenTxHashes) ? seenTxHashes : null;
+  const set = seenTxHashes instanceof Set ? seenTxHashes : new Set(arr ?? []);
+  return {
+    has: h => set.has(h),
+    add: h => { if (!set.has(h)) { set.add(h); if (arr) arr.push(h); } },
+  };
+}
+
 export function wAddress(poolContractId, id) {
   if (!StrKey.isValidContract(poolContractId)) {
     throw new TypeError('poolContractId must be a valid contract address');
@@ -92,10 +105,13 @@ export function recomputeSubledger(events, {
   const known = knownIds ? new Set([...knownIds].map(id => customerId(id).toString())) : null;
   const seen = new Set();
   const credits = new Map();
+  const autoDebits = [];
+  let pinnedTokenContract;
   const report = {
     credited: 0, duplicates: 0, unallocated: 0, unknownId: 0,
     wrongPool: 0, wrongAsset: 0, wrongTokenContract: 0, invalid: 0,
-    debited: 0, debitInvalid: 0, grossCreditedStroops: '0', netCreditedStroops: '0',
+    debited: 0, debitInvalid: 0, debitDuplicates: 0, poolOutflow: 0,
+    grossCreditedStroops: '0', netCreditedStroops: '0',
   };
   let gross = 0n;
   for (const e of events) {
@@ -111,12 +127,34 @@ export function recomputeSubledger(events, {
     // Validate before consuming the dedupe key (hardening): a wrong pool,
     // wrong asset, wrong token contract or unknown ID entry must not
     // poison the key and suppress a later genuine entry.
-    if (e.to !== poolContractId) { report.wrongPool++; continue; }
+    const eventContract = e.contractId ?? e.contract_id ?? null;
     if (asset !== undefined && e.asset !== asset) { report.wrongAsset++; continue; }
-    if (tokenContractId !== undefined
-      && (e.contractId ?? e.contract_id ?? null) !== tokenContractId) {
+    // Token authentication by default where possible: an explicit
+    // tokenContractId is enforced; without one, the first contract ID
+    // seen pins the stream and any different contract is refused, so a
+    // spoofed contract cannot mix credits into a genuine stream.
+    const expectedContract = tokenContractId ?? pinnedTokenContract;
+    if (expectedContract !== undefined && eventContract !== expectedContract) {
       report.wrongTokenContract++; continue;
     }
+    if (e.to !== poolContractId) {
+      // Netting by default: an attributed transfer out of the pool
+      // (refund or withdrawal carrying a customer ID) debits that
+      // customer, so liabilities are net even when the caller passes
+      // the full event stream without a separate debits list.
+      const attributedOutflow = e.from === poolContractId && id !== null
+        && (allowUnknownIds || (known && known.has(id.toString())));
+      if (attributedOutflow) {
+        if (pinnedTokenContract === undefined && tokenContractId === undefined) pinnedTokenContract = eventContract;
+        if (!seen.has(key)) {
+          seen.add(key);
+          autoDebits.push({ customerId: id.toString(), amount, txHash: e.txHash, eventIndex: e.eventIndex });
+          report.poolOutflow++;
+        } else report.duplicates++;
+      } else report.wrongPool++;
+      continue;
+    }
+    if (pinnedTokenContract === undefined && tokenContractId === undefined) pinnedTokenContract = eventContract;
     if (id === null) { seen.add(key); report.unallocated++; continue; }
     const idKey = id.toString();
     // Hardening: unknown IDs are refused by default. Open attribution
@@ -131,8 +169,18 @@ export function recomputeSubledger(events, {
   }
   // Audit H5: liabilities are net. Withdrawals, refunds and fees passed
   // as debits reduce credits; a debit above the credit is refused.
-  for (const d of debits) {
+  const debitKeys = new Set();
+  for (const d of [...autoDebits, ...debits]) {
     try {
+      // Idempotent debits: the same withdrawal or refund listed twice
+      // (or derived from events and also supplied) nets once.
+      const dKey = d.txHash !== undefined
+        ? `${d.txHash}:${d.eventIndex ?? ''}`
+        : (d.idempotencyKey ?? d.id);
+      if (dKey !== undefined && dKey !== null) {
+        if (debitKeys.has(String(dKey))) { report.debitDuplicates++; continue; }
+        debitKeys.add(String(dKey));
+      }
       const idKey = customerId(d.customerId ?? d.muxedId).toString();
       const amount = positiveAmount(d.amount, 'debit amount');
       const current = credits.get(idKey) ?? 0n;
@@ -280,7 +328,16 @@ export function matchInvoice(invoice, events, seenTxHashes) {
     return { paid: false, disposition: 'REJECTED', action: 'DO_NOT_RELEASE', reasons: ['invalid_invoice'], quarantined };
   }
   if (!Array.isArray(events)) return { paid: false, disposition: 'REJECTED', action: 'DO_NOT_RELEASE', reasons: ['no_matching_deposit'], quarantined };
-  const seen = seenTxHashes instanceof Set ? seenTxHashes : new Set();
+  const seen = seenRegistry(seenTxHashes);
+  // Invoice binding by default: without an issued at ledger lower
+  // bound or an invoice ID or memo binding, an old exact deposit could
+  // pay a later invoice, so the invoice is refused unless the caller
+  // explicitly opts out with allowUnboundInvoice.
+  if (invoice.issuedAtLedger === undefined
+    && invoice.invoiceId === undefined && invoice.memo === undefined
+    && invoice.allowUnboundInvoice !== true) {
+    return { paid: false, disposition: 'REJECTED', action: 'DO_NOT_RELEASE', reasons: ['unbound_invoice'], quarantined };
+  }
   for (const e of events) {
     if (!e || typeof e.txHash !== 'string') { reasons.push('invalid_event'); continue; }
     if (seen.has(e.txHash)) { reasons.push('replayed_tx'); continue; }
@@ -333,7 +390,7 @@ export function matchInvoice(invoice, events, seenTxHashes) {
     }
     // Consume the transaction in the caller supplied registry so the
     // same deposit cannot pay a second invoice (hardening).
-    if (seenTxHashes instanceof Set) seenTxHashes.add(e.txHash);
+    seen.add(e.txHash);
     return {
       paid: true, disposition: 'PAID', action: 'RELEASE_GOODS', txHash: e.txHash,
       consumedTxHash: e.txHash, invoiceId: invoice.invoiceId ?? invoice.memo ?? null,

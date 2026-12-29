@@ -33,7 +33,7 @@ if (args.demo) {
   observation = { txHash: kill.txHash, ledger: kill.ledger, events: kill.events };
   expectation = {
     poolContractId: kill.sac, customerId: kill.muxedId,
-    amount: kill.amountStroops, asset: 'native',
+    amount: kill.amountStroops, asset: 'native', allowUnboundInvoice: true,
   };
   console.log('demo: kill test transaction from evidence/kill-test.json (14 Dec 2026)');
 } else if (args.tx) {
@@ -57,6 +57,8 @@ if (args.demo) {
   expectation = {
     poolContractId: args.pool, customerId: args.customer,
     amount: args.amount, asset: args.asset ?? 'native', memo: args.memo,
+    issuedAtLedger: args.issued ? Number(args.issued) : undefined,
+    tokenContractId: args.token,
     expiresAtLedger: args.expires ? Number(args.expires) : undefined,
     toleranceStroops: args.tolerance,
   };

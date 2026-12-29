@@ -9,7 +9,7 @@ import { appendReceipt, verifyReceiptLog } from '../src/receipt-log.mjs';
 
 const POOL = 'CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC';
 const expectation = {
-  poolContractId: POOL, customerId: 7, amount: 2_500_000n, asset: 'native',
+  poolContractId: POOL, customerId: 7, amount: 2_500_000n, asset: 'native', issuedAtLedger: 80,
 };
 const deposit = (amount, over = {}) => ({
   txHash: 'tx-short', eventIndex: 0, from: 'GCUSTOMER', to: POOL,
@@ -53,7 +53,7 @@ test('wrong pool or wrong customer is rejected, not quarantined', () => {
 test('till stays NOT PAID and lists the quarantined deposit', () => {
   const invoice = {
     poolContractId: POOL, customerId: 7, amount: 2_500_000n,
-    asset: 'native', expiresAtLedger: 100,
+    asset: 'native', issuedAtLedger: 80, expiresAtLedger: 100,
   };
   const short = matchInvoice(invoice, [deposit(2_499_999n)], new Set());
   assert.equal(short.paid, false);

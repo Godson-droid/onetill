@@ -239,7 +239,7 @@ test('withdrawal refuses non positive amounts and malformed ledgers', () => {
 });
 
 test('till refuses payment to a different pool with the same customer id', () => {
-  const invoice = { customerId: 7, asset: 'native', amount: 500n, expiresAtLedger: 100, poolContractId: POOL };
+  const invoice = { customerId: 7, asset: 'native', amount: 500n, issuedAtLedger: 80, expiresAtLedger: 100, poolContractId: POOL };
   const good = ev({ amount: 500n });
   assert.equal(matchInvoice(invoice, [good], new Set()).paid, true);
   const foreign = matchInvoice(invoice, [{ ...good, to: OTHER_POOL }], new Set());
@@ -248,7 +248,7 @@ test('till refuses payment to a different pool with the same customer id', () =>
 });
 
 test('till refuses missing ledger on expiring invoice and invalid invoices', () => {
-  const invoice = { customerId: 7, asset: 'native', amount: 500n, expiresAtLedger: 100 };
+  const invoice = { customerId: 7, asset: 'native', amount: 500n, issuedAtLedger: 80, expiresAtLedger: 100 };
   const noLedger = ev({ amount: 500n }); delete noLedger.ledger;
   const r = matchInvoice(invoice, [noLedger], new Set());
   assert.equal(r.paid, false);
@@ -260,7 +260,7 @@ test('till refuses missing ledger on expiring invoice and invalid invoices', () 
 });
 
 test('till attack matrix: 12 attack kinds times 20 variants, zero false paid', () => {
-  const invoice = { customerId: 7, asset: 'native', amount: 500n, expiresAtLedger: 100, poolContractId: POOL };
+  const invoice = { customerId: 7, asset: 'native', amount: 500n, issuedAtLedger: 80, expiresAtLedger: 100, poolContractId: POOL };
   const kinds = {
     replay: i => ({ events: [ev({ txHash: `a${i}`, amount: 500n })], seen: new Set([`a${i}`]) }),
     partial: i => ({ events: [ev({ txHash: `a${i}`, amount: BigInt(500 - 1 - i) })], seen: new Set() }),
@@ -292,7 +292,7 @@ test('till attack matrix: 12 attack kinds times 20 variants, zero false paid', (
 
 test('property: random till events pay only on exact match', () => {
   const rand = rng(777);
-  const invoice = { customerId: 7, asset: 'native', amount: 500n, expiresAtLedger: 100, poolContractId: POOL };
+  const invoice = { customerId: 7, asset: 'native', amount: 500n, issuedAtLedger: 80, expiresAtLedger: 100, poolContractId: POOL };
   let paidCount = 0;
   for (let round = 0; round < 2000; round++) {
     const e = ev({

@@ -26,7 +26,7 @@ test('sdk issues a distinct W address per customer and refuses a bad pool', () =
 
 test('sdk expect payment then inspect pays exact and refuses partial', () => {
   const till = new OneTill({ poolContractId: POOL });
-  const { address, expectation } = till.expectPayment({ customerId: 7, amountStroops: 5000000n });
+  const { address, expectation } = till.expectPayment({ customerId: 7, amountStroops: 5000000n, issuedAtLedger: 0 });
   assert.ok(address.startsWith('W'));
   const paid = till.inspect(
     { txHash: 't1', ledger: 10, events: [{ ...EVENT, txHash: 't1' }] }, expectation);

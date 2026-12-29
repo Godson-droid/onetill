@@ -277,15 +277,20 @@ breadth over the actual trust gap.
 
 Paid pilot update 29 December 2026: John, Bright Counter Stores, paid USD 29 first month, completed 29 December 2026 14:30 WAT, NGN 39,137.99 received via Kuda, amount sent USD 29.00, status Completed. Revenue USD 29. Redacted receipt evidence/john-paid-pilot-receipt-redacted-2026-12-29.jpg SHA256 783fc122c16fb34dab2d97409e77c09849b2f433e37f463d5b3f677383d7a9ca; original receipt SHA256 26d1d42e983e368aaa0fec2144f12411f3dd8d730130dd9a3d5acc5088034310, account details redacted in public copy. Product remains Stellar testnet; payment was off chain bank transfer, not mainnet.
 
-Hardening 29 December 2026: invoice matching now enforces an issued at
-ledger lower bound and invoice ID or memo binding, and a paid
-transaction is consumed in the caller supplied seen registry.
-Recomputation refuses unknown customer IDs by default, can require the
-expected token contract, consumes dedupe keys only after validation so
-a wrong pool or wrong asset entry cannot suppress a genuine deposit,
-and nets withdrawals, refunds and fees passed as debits against credits
-with gross and net totals reported. The inspector returns INVALID for
-all malformed events instead of throwing, and a refund candidate cannot
+Hardening 29 December 2026: invoice binding is the default. An invoice
+or expectation with no issued at ledger lower bound and no invoice ID
+or memo binding is refused as unbound unless the caller explicitly
+opts out, and a paid transaction is consumed in the caller supplied
+seen registry, which may be a Set or a plain array. Recomputation
+refuses unknown customer IDs by default, enforces the expected token
+contract when configured and otherwise pins the first contract ID in
+the stream so a spoofed contract cannot mix credits in, consumes
+dedupe keys only after validation so a wrong pool or wrong asset
+entry cannot suppress a genuine deposit, and nets liabilities by
+default: attributed transfers out of the pool debit the customer, and
+withdrawals, refunds and fees passed as debits net idempotently, with
+gross and net totals reported. The inspector returns INVALID for all
+malformed events instead of throwing, and a refund candidate cannot
 mask a genuine payment later in the same transaction. Newest evidence
 is in the SHA256SUMS manifest and checked by the verifier, which remains
 a consistency checker that does not re read the chain.

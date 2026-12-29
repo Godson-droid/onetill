@@ -260,7 +260,7 @@ for (const step of plan) {
   events.push(...depEvents);
   const expectation = {
     poolContractId: poolId, customerId: step.customerId,
-    amount: INVOICE, asset: 'native',
+    amount: INVOICE, asset: 'native', issuedAtLedger: dep.got.ledger,
   };
   const inspected = inspectPayment(
     { txHash: dep.hash, ledger: dep.got.ledger, events: depEvents }, expectation,
@@ -401,10 +401,10 @@ const refund = await submit([pool.call(
 const refundEvents = transferEvents(refund.got, refund.hash);
 const refundInspected = inspectPayment(
   { txHash: refund.hash, ledger: refund.got.ledger, events: refundEvents },
-  { poolContractId: poolId, customerId: 7, amount: refundAmount, asset: 'native' },
+  { poolContractId: poolId, customerId: 7, amount: refundAmount, asset: 'native', issuedAtLedger: refund.got.ledger },
 );
 const refundTill = matchInvoice(
-  { poolContractId: poolId, customerId: 7, amount: refundAmount, asset: 'native' },
+  { poolContractId: poolId, customerId: 7, amount: refundAmount, asset: 'native', issuedAtLedger: refund.got.ledger },
   refundEvents, new Set(),
 );
 receipts = appendReceipt(receipts, {

@@ -193,7 +193,7 @@ let falsePaid = 0, attacks = 0;
 const kinds = ['replay', 'partial', 'wrong_asset', 'expired', 'plain', 'screenshot'];
 for (let i = 0; i < 60; i++) {
   const kind = kinds[i % kinds.length];
-  const invoice = { customerId: 7, asset: 'native', amount: 500n, expiresAtLedger: 100, poolContractId: poolId };
+  const invoice = { customerId: 7, asset: 'native', amount: 500n, issuedAtLedger: 80, expiresAtLedger: 100, poolContractId: poolId };
   const base = { txHash: `atk${i}`, muxedId: 7n, asset: 'native', amount: 500n, ledger: 90, to: poolId };
   let events = [base], seen = new Set();
   if (kind === 'replay') seen = new Set([`atk${i}`]);

@@ -11,9 +11,9 @@
 import { OneTill } from './sdk.mjs';
 import { sep7PayUri } from './sep7.mjs';
 
-export function paymentRequirements({ poolContractId, customerId, amountStroops, asset = 'native', assetCode = 'XLM', assetIssuer = null, resource = '/paid' } = {}) {
-  const till = new OneTill({ poolContractId, asset });
-  const { address, expectation } = till.expectPayment({ customerId, amountStroops, asset });
+export function paymentRequirements({ poolContractId, customerId, amountStroops, asset = 'native', assetCode = 'XLM', assetIssuer = null, resource = '/paid', issuedAtLedger, memo, invoiceId, tokenContractId, allowUnboundInvoice } = {}) {
+  const till = new OneTill({ poolContractId, asset, tokenContractId });
+  const { address, expectation } = till.expectPayment({ customerId, amountStroops, asset, issuedAtLedger, memo, invoiceId, tokenContractId, allowUnboundInvoice });
   return {
     x402Version: 1,
     style: 'x402-style, OneTill testnet, not an official facilitator',
@@ -50,6 +50,7 @@ export function handlePaywall({ requirements, headers = {}, observation = null, 
   if (!verdict.paid) {
     return { status: 402, body: { ...requirements, error: verdict.verdict, reasons: verdict.reasons } };
   }
-  seenTxHashes.add(txHash);
+  if (seenTxHashes instanceof Set) seenTxHashes.add(txHash);
+  else if (Array.isArray(seenTxHashes) && !seenTxHashes.includes(txHash)) seenTxHashes.push(txHash);
   return { status: 200, body: { paid: true, verdict: verdict.verdict, txHash, customerId: req.customerId } };
 }

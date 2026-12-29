@@ -13,7 +13,7 @@ const OTHER_POOL = 'CA7CDRXC2TAP7YNRAZS6UYMTD3MDU5TUJCENDB7NIGMHGMCJUJEFIDJY';
 export function runCheatPanel() {
   const invoice = {
     customerId: 7, asset: 'native', amount: 500n,
-    expiresAtLedger: 100, poolContractId: CHEAT_POOL,
+    issuedAtLedger: 80, expiresAtLedger: 100, poolContractId: CHEAT_POOL,
   };
   const expectation = { ...invoice, memo: 'INV-7' };
   const good = {
