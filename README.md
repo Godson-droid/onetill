@@ -13,7 +13,7 @@ stays NOT PAID). Hosted read only verifier snapshot, all 78 checks
 listed: https://godson-droid.github.io/onetill/web/verify.html
 Build: https://dorahacks.io/build/56522
 
-No local setup: open the repo in
+Fresh judge proof 29 December 2026 PASS, fresh pool CBODTFJFCDTNKETC4DUQ5DEA55TGVXUIPB7RIW3JQJ3JMZPZOCRGKNB4, evidence evidence/judge-2026-12-29.json. Judge in 60 seconds, no Rust or install: open the live demo and press **Run judge demo now**. Fake screenshot stays NOT PAID, then a real exact testnet payment flips PAID from the public event. Pricing is untested, no operator quote or paid pilot claimed. No local setup for full judge: open the repo in
 [GitHub Codespaces](https://codespaces.new/Godson-droid/onetill);
 the committed `.devcontainer/` installs Node 24, Rust with the
 wasm32v1-none target, and runs `npm ci` on create.

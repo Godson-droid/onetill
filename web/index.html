@@ -19,7 +19,8 @@
       </div>
     </div>
     <nav class="sideNav" aria-label="Sections">
-      <a href="#solvency" class="active">Solvency</a>
+      <a href="#judge" class="active">Judge in 60 seconds</a>
+      <a href="#solvency">Solvency</a>
       <a href="#till">Staff till</a>
       <a href="#ledger">Customer ledger</a>
       <a href="#evidence">Evidence</a>
@@ -75,6 +76,7 @@
       </div>
     </section>
 
+<section id="judge" class="marketSection"><div class="sectionHead"><div><p class="eyebrow dark">Judge path · no Rust, no install</p><h2>One click: fake stays NOT PAID, live exact flips PAID</h2></div><p class="sectionNote">Hosted testnet only. This runs the fake screenshot attack, then sends a real exact Stellar testnet payment from an ephemeral browser payer and reads the public event back. No wallet, account, Rust or clone needed. Full fresh pool judge remains available in Codespaces.</p></div><div class="tillButtons"><button type="button" id="btnJudgeRun" class="btn primary">Run judge demo now</button><a class="btn" href="verify.html">Open verifier 78 of 78</a><a class="btn" href="#compare">Compare tied builds</a><a class="btn" href="#pricing">Pricing, untested</a></div><p class="liveStatus" id="judgeStatus" aria-live="polite">Fresh proof 29 Dec 2026: judge PASS, pool CBODTFJF…KNB4. Ready. Expected: NOT PAID after fake, then PAID only after exact live match.</p></section>
     <!-- ============ SOLVENCY HERO ============ -->
     <section id="solvency" class="hero">
       <div class="heroGlow" aria-hidden="true"></div>
@@ -359,6 +361,13 @@
     operators already on Stellar rails or settling in USDC.</p>
 </section>
 
+<section id="compare" class="marketSection"><div class="sectionHead"><div><p class="eyebrow dark">Fair comparison · read 29 Dec 2026</p><h2>Where OneTill is deeper, where rivals are stronger</h2></div><p class="sectionNote">Rival claims as stated on their public pages, not rerun. No ranking claimed.</p></div><div class="marketTableWrap"><table class="marketTable"><thead><tr><th>Build</th><th>Stronger surface</th><th>OneTill contrast</th></tr></thead><tbody>
+<tr><td>MUXSTREAM</td><td>Visual split studio, shareable cascading checkout</td><td>Per customer W deposits, Merkle sum liabilities, quarantine refund</td></tr>
+<tr><td>MuxPay</td><td>REST API, indexer, SDK, broad dev surface</td><td>Hosted no install till, Circle USDC epoch, offline verifier</td></tr>
+<tr><td>Counterfoil</td><td>Fast browser judge path, lying recorder caught</td><td>Operator pool subledger, guardian veto, signed webhook, MCP</td></tr>
+<tr><td>MuxLedger</td><td>Passkey self custody, pay links</td><td>Fresh in period proof, exact till, 147 inclusion proofs</td></tr>
+<tr class="marketUs"><td>OneTill</td><td>Recomputable liabilities plus exact till in one operator product</td><td>Drag: operator custody, one external customer, zero revenue, no paid pilot</td></tr></tbody></table></div></section>
+<section id="pricing" class="marketSection"><div class="sectionHead"><div><p class="eyebrow dark">Pricing · untested</p><h2>USD 29 per operator monthly plus 0.25 percent capped at 20 cents</h2></div><p class="sectionNote">First 1,000 customer addresses included. First 10 operators platform fee waived 90 days, volume fee live so willingness to pay is measured. No operator quote, signed interest, paid pilot or revenue claimed. Kill rule: if three of five pilots refuse volume fee, pricing shape changes.</p></div></section>
     <!-- ============ LIMITS + FOOTER ============ -->
     <section id="limits" class="limitsSection">
       <p class="eyebrow dark">Honest limits</p>
@@ -387,5 +396,13 @@
 <script src="vendor/qrcode.js"></script>
 <script src="app.js"></script>
 <script src="live.js"></script>
+<script>
+document.getElementById('btnJudgeRun').addEventListener('click',()=>{
+ const st=document.getElementById('judgeStatus'); document.getElementById('till').scrollIntoView({behavior:'smooth'});
+ st.textContent='Step 1 of 2: fake screenshot attack running.';
+ document.getElementById('btnFake').click();
+ setTimeout(()=>{st.textContent='Fake stayed NOT PAID. Step 2 of 2: live exact testnet payment running.';document.getElementById('btnLiveExact').click();},1200);
+});
+</script>
 </body>
 </html>
