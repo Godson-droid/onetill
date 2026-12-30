@@ -16,7 +16,7 @@ evidence `evidence/frontier-2026-12-29.json`, PASS. Counts: 2980 tests
 
 What this does not claim: mainnet, an anchor or bank payout, a custody
 provider, a licence, or distinct guardian holders beyond John Samuel
-and Paul as already named. Product remains Stellar testnet only. John
+and Paul as already named (guardian watcher supplied as Paul, signed attestation text Pax, both names unedited, docs/GUARDIAN-WATCHER.md), a separate record from John Samuel and his verification email. Product remains Stellar testnet only. John
 Samuel paid USD 29 early for the pilot, verification
 paulican98@gmail.com, evidence docs/PAID-PILOT-EVIDENCE.md. The 100
 address campaign stays self created testnet customer addresses with

@@ -9,7 +9,7 @@ verification paulican98@gmail.com.
 signatures) as the cold owner authorisation gate in front of vault
 actions: withdrawal release, root activation, guardian rotation,
 pause and unpause execute only with 2 of 3 ML-DSA-65 signatures from
-distinct named holders (John Samuel, Paul, Operator) over a
+distinct named holders (John Samuel, Paul, Operator; Paul is the guardian watcher supplied as Paul whose signed attestation text reads Pax, both names unedited, see GUARDIAN-WATCHER.md) over a
 canonical payload binding kind, network, pool, amount, destination,
 nonce and expiry. Single holder, duplicate holder, forged signature,
 expired action and replayed nonce are all refused; mainnet is refused

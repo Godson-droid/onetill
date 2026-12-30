@@ -18,6 +18,8 @@ only; the pilot fee was an off chain bank transfer, not mainnet.
 
 Verification email: paulican98@gmail.com
 
+That email is John Samuel's verification contact for this paid pilot record. It is a separate record from the guardian watcher supplied as Paul, whose signed attestation text reads Pax, in [GUARDIAN-WATCHER.md](GUARDIAN-WATCHER.md); the two identities should not be merged.
+
 ## Evidence chain
 
 | Step | Record | What it proves |
@@ -26,7 +28,7 @@ Verification email: paulican98@gmail.com
 | 2. Payment | Redacted receipt below, SHA256 `783fc122c16fb34dab2d97409e77c09849b2f433e37f463d5b3f677383d7a9ca`; machine record [evidence/john-paid-pilot-2026-12-29.json](../evidence/john-paid-pilot-2026-12-29.json) | Completed 29 December 2026 14:30 WAT. Amount sent USD 29.00, received NGN 39,137.99 via Kuda, status Completed. Paid before the trial and waiver period, so it is first month paid early, not a fee that fell due. |
 | 3. Statement and contact | Statement above; verification email paulican98@gmail.com | Names the payer, business, place, amount, date and purpose in one signed statement, with a contact a judge can write to. |
 | 4. Counter demo | [evidence/john-live-pilot-2026-12-29.json](../evidence/john-live-pilot-2026-12-29.json) | Same operator, same day: fake screenshot NOT PAID, one stroop short QUARANTINED NOT PAID (tx `00524df873269201fec27db12da048ccc333fb5e14d341eec1edde1030502448`), exact payment PAID in 11.4 seconds (tx `6499f76b67af4a467a4f0de44c1cf32c4f088dea095d04540021b0c8d40521e0`). |
-| 5. Guardian signer | [evidence/john-guardian-2026-12-29.json](../evidence/john-guardian-2026-12-29.json) | John held one guardian signer separate from the operator on a 2 of 3 account; his signer plus a second signer vetoed a false root (tx `d9cd4b1a5ae1ae8e59b533e7a67dfd650f6555aad696f69f7eb676f41a5649d6`). |
+| 5. Guardian signer | [evidence/john-guardian-2026-12-29.json](../evidence/john-guardian-2026-12-29.json) | John held one guardian signer separate from the operator on a 2 of 3 account; his signer plus a second signer vetoed a false root (John guardian veto tx `d9cd4b1a5ae1ae8e59b533e7a67dfd650f6555aad696f69f7eb676f41a5649d6`, a different transaction from the guardian watcher attestation anchor `285e80b4bdc532096decfc0a9ca581a41b6b18c5b2bded4a9239def79b29d022`). |
 
 ![Redacted payment receipt: USD 29.00 sent, NGN 39,137.99 received via Kuda, completed 29 December 2026 14:30 WAT](../evidence/john-paid-pilot-receipt-redacted-2026-12-29.jpg)
 
