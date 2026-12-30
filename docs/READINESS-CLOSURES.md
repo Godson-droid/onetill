@@ -70,3 +70,6 @@ phone numbers, identity numbers and free text memos must stay off chain.
 1633 JavaScript tests plus 18 contract tests, 1651 tests in total.
 Verifier 103 of 103. Coverage 95.68 percent lines and 81.92 percent
 branches across all files in the coverage run, including the watcher CLI.
+Counts at that point on 29 December 2026; later upgrades the same day
+raised the current suite to 2980 tests (2962 JavaScript plus 18
+contract) and the verifier to 108 of 108.

@@ -195,7 +195,7 @@ npm run mcp              # MCP server over stdio: issue, expect, inspect, proof,
 npm run x402-demo        # x402 style paywall demo, unpaid returns 402, testnet
 npm run cheat            # one click cheat panel, 15 cheats refused
 npm run inspect -- --demo  # payment proof inspector on evidence tx
-npm run verify           # offline evidence verifier, 100 checks, no network
+npm run verify           # offline evidence verifier, 108 checks, no network
 npm run security-proof   # guardian multisig, quarantine and refund proof, testnet
 npm run judge            # one command judge run, testnet, fresh pool, needs Rust, creates own testnet keys, about 2 minutes
 npm run usdc-epoch       # fresh test issued USDC pool epoch, testnet
@@ -299,7 +299,7 @@ result PASS. The first in period judge attempt failed when redeploying
 that existing SAC and is preserved in
 `evidence/judge-2026-12-14-firstattempt.json`; the script now reuses
 the deterministic SAC address on rerun. Contract unit tests:
-`cargo test` in `contracts/onetill-pool`, 8 passing. Rerun live on
+`cargo test` in `contracts/onetill-pool`, 18 passing. Rerun live on
 25 December 2026 against the hardened contract source: fresh pool
 `CBQATBRHWH5QY4DYBDZPXSCN7GQVTB7366VI7D5IWEZKIN3WHTBKFXG4`, all 14
 judge checks PASS in about two minutes, evidence in
