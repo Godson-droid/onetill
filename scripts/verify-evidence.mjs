@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Independent offline verifier for the OneTill evidence pack.
-// Added 25 December 2026. Run: npm run verify
+// Added 25 December 2026. Run: npm run verify. Hosted snapshot in
+// web/verify.html regenerated 30 December 2026 from this output.
 //
 // No network, no keys, no trust in the original run. It checks that the
 // evidence files are internally consistent, that their hashes match
@@ -359,7 +360,7 @@ for (const [label, needle] of [
 check('README canonical status separates external customer and John paid pilot',
   readme.includes('Canonical status 29 December 2026')
   && readme.includes('paid USD 29 early')
-  && readme.includes('Verifier 108 of 108, 159 selected proofs, 2962 JavaScript tests plus 18 contract tests, 2980 tests in total')
+  && readme.includes('Verifier 108 of 108, 159 selected proofs, 2973 JavaScript tests plus 18 contract tests, 2991 tests in total')
   && readme.includes('coverage 95.89 percent')
   && readme.includes('81.23 percent of branches')
   && !/zero revenue|no paid pilot/.test(readme));

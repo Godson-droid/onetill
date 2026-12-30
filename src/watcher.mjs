@@ -1066,3 +1066,130 @@ export async function runWatcherOnce({
   }
   return { decision, attestation, quorum: quorumResult };
 }
+
+// Root activation gate, 30 December 2026. This closes the unwatched
+// solvent false root at the operator and watcher script layer: the
+// activation call may only be submitted when a watcher quorum of
+// distinct authorised keys has attested NO_VETO for this exact
+// proposal, the watcher delay has elapsed, and the proposal has not
+// expired. No attestation, a below quorum set, any veto vote, an
+// operator key vote, a stale allow, or a missing ledger all refuse.
+// Fail closed is the whole design: silence is a refusal, not consent.
+//
+// Honest layer statement: the deployed Soroban contract enforces the
+// watcher delay, guardian veto, expiry and solvency on chain, but it
+// does not itself verify watcher attestations. This gate is enforced
+// in the operator activation path (scripts and SDK callers must route
+// activation through it), so an operator who bypasses their own
+// tooling and calls activate_root directly after the delay is still
+// bounded only by the guardian veto. That residual is stated in
+// docs/SECURITY.md and README honest limits, not hidden.
+export function authorizeRootActivation({
+  attestations = null,
+  quorum = null,
+  decision = null,
+  expected = null,
+  currentLedger = null,
+  activatesAtLedger = null,
+  expiresAtLedger = null,
+} = {}) {
+  const reasons = [];
+  const now = ledgerOrNull(currentLedger);
+  const activatesAt = ledgerOrNull(
+    activatesAtLedger ?? decision?.proposed?.activatesAtLedger);
+  const expiresAt = ledgerOrNull(expiresAtLedger);
+  if (now === null) reasons.push('missing_current_ledger');
+  if (activatesAt === null) reasons.push('missing_activation_ledger');
+  if (now !== null && activatesAt !== null && now < activatesAt) {
+    reasons.push('watcher_delay_not_elapsed');
+  }
+  if (now !== null && expiresAt !== null && now > expiresAt) {
+    reasons.push('proposal_expired');
+  }
+  if (!Array.isArray(attestations) || attestations.length === 0) {
+    reasons.push('no_watcher_attestations');
+  }
+  if (!quorum || typeof quorum !== 'object') {
+    reasons.push('missing_quorum_policy');
+  }
+  let quorumResult = null;
+  if (Array.isArray(attestations) && attestations.length > 0
+    && quorum && typeof quorum === 'object') {
+    quorumResult = evaluateWatcherQuorum(attestations, {
+      ...quorum,
+      decision: decision ?? quorum.decision ?? null,
+      expected: expected ?? quorum.expected ?? null,
+      currentLedger: now ?? quorum.currentLedger ?? null,
+    });
+    if (quorumResult.decision !== 'NO_VETO') {
+      reasons.push('watcher_quorum_not_met');
+      for (const r of quorumResult.reasons) reasons.push(r);
+    }
+  }
+  const finalReasons = uniq(reasons);
+  const ok = finalReasons.length === 0;
+  return {
+    ok,
+    decision: ok ? 'ACTIVATE' : 'REFUSE_ACTIVATION',
+    action: ok ? 'SUBMIT_ACTIVATE_ROOT' : 'DO_NOT_SUBMIT_ACTIVATE_ROOT',
+    layer: 'operator_watcher_script_gate',
+    contractEnforcesAttestations: false,
+    reasons: finalReasons,
+    currentLedger: now,
+    activatesAtLedger: activatesAt,
+    expiresAtLedger: expiresAt,
+    quorum: quorumResult,
+  };
+}
+
+// Withdrawal timelock with guardian cancel window, same layer and
+// same honesty rule. A withdrawal above the instant cap may only be
+// submitted after its announced release ledger, and any guardian
+// cancel recorded inside the window refuses it permanently for that
+// announcement. At or below the instant cap it may proceed at once,
+// still subject to the contract allowlist and caps on chain.
+export function authorizeWithdrawal({
+  amountStroops = null,
+  instantCapStroops = null,
+  announcedAtLedger = null,
+  timelockLedgers = null,
+  currentLedger = null,
+  guardianCancelled = false,
+  destinationAllowlisted = false,
+} = {}) {
+  const reasons = [];
+  const amount = stroopsOrNull(amountStroops);
+  const cap = stroopsOrNull(instantCapStroops);
+  const now = ledgerOrNull(currentLedger);
+  const announcedAt = ledgerOrNull(announcedAtLedger);
+  const timelock = nonNegIntOrNull(timelockLedgers);
+  if (amount === null || amount === '0') reasons.push('invalid_amount');
+  if (cap === null) reasons.push('missing_instant_cap');
+  if (now === null) reasons.push('missing_current_ledger');
+  if (destinationAllowlisted !== true) reasons.push('destination_not_allowlisted');
+  if (guardianCancelled === true) reasons.push('guardian_cancelled_in_window');
+  let releaseAtLedger = null;
+  const aboveInstantCap = amount !== null && cap !== null
+    && BigInt(amount) > BigInt(cap);
+  if (aboveInstantCap) {
+    if (announcedAt === null) reasons.push('withdrawal_not_announced');
+    if (timelock === null || timelock === 0) reasons.push('missing_timelock');
+    if (announcedAt !== null && timelock !== null && timelock > 0) {
+      releaseAtLedger = announcedAt + timelock;
+      if (now !== null && now < releaseAtLedger) {
+        reasons.push('timelock_not_elapsed');
+      }
+    }
+  }
+  const finalReasons = uniq(reasons);
+  const ok = finalReasons.length === 0;
+  return {
+    ok,
+    decision: ok ? 'WITHDRAW' : 'REFUSE_WITHDRAWAL',
+    action: ok ? 'SUBMIT_WITHDRAWAL' : 'DO_NOT_SUBMIT_WITHDRAWAL',
+    layer: 'operator_watcher_script_gate',
+    aboveInstantCap,
+    releaseAtLedger,
+    reasons: finalReasons,
+  };
+}

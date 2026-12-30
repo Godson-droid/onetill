@@ -1,5 +1,8 @@
 # OneTill security model
 
+Updated 30 December 2026: watcher quorum activation gate and
+withdrawal timelock, with the contract layer limit stated plainly.
+
 
 Canonical status 29 December 2026: one external customer ran the judge path cold on 26 December 2026, separate from John Samuel. John Samuel, male, of Bright Counter Stores, Harcourt, Iowa, is the operator counter demo, guardian signer and paid pilot operator. Terms signed 29 December 2026 for trial 5 to 30 January 2027. The signed pricing schedule said USD 29 for the first paid month after a 90 day waiver if the trial succeeded; John paid USD 29 early on 29 December 2026, before the trial and waiver period, recorded as first month paid early. Revenue USD 29, paid pilot. Product Stellar testnet only; payment off chain bank transfer, not mainnet. Counterparty identity recorded 29 December 2026: John Samuel, male, of Bright Counter Stores, Harcourt, Iowa. The public receipt remains redacted, so John Samuel statement: I, John Samuel, Bright Counter Stores, Harcourt, Iowa, paid USD 29 on 29 December 2026 for the OneTill pilot. Signed John Samuel. Verification email paulican98@gmail.com. Fresh audit report docs/AUDIT-2026-12-29.md.
 Written 25 December 2026. This page states what OneTill defends, what
@@ -151,11 +154,22 @@ Operator custody. Balances are pooled, not segregated on chain. The
 operator controls withdrawals and can censor or delay them. OneTill
 makes that visible against recomputed credits; it does not remove it.
 
-Unwatched false root. The autonomous watcher in src/watcher.mjs
-recomputes during the watcher delay, signs attestations, and a quorum
-of distinct authorised keys with zero veto votes is required by policy.
-If no watcher holder runs it, or guardian holders do not act, a false
-root can still activate. Named guardian watcher Paul signed a veto attestation anchored on testnet 29 December 2026, docs/GUARDIAN-WATCHER.md; a full independent guardian organisation is not claimed.
+Unwatched false root, closed at the operator tooling layer
+30 December 2026. The autonomous watcher in src/watcher.mjs
+recomputes during the watcher delay and signs attestations, and
+authorizeRootActivation refuses to submit activation without a quorum
+of distinct authorised keys attesting NO_VETO for that exact
+proposal, after the delay and before expiry. No attestation, below
+quorum, any veto vote, an operator key vote, or a stale allow all
+refuse; silence is a refusal, not consent. Withdrawals above the
+instant cap likewise announce, wait out a timelock, and refuse on a
+guardian cancel inside the window. Honest layer limit: the deployed
+contract enforces delay, guardian veto, expiry and solvency on chain
+but does not verify watcher attestations, so an operator who bypasses
+their own gated tooling and calls activate_root directly after the
+delay is bounded by the guardian veto alone. Independent watcher and
+guardian holders remain the external input that makes the quorum
+independent in fact, not only in keys. Named guardian watcher Paul signed a veto attestation anchored on testnet 29 December 2026, docs/GUARDIAN-WATCHER.md; a full independent guardian organisation is not claimed.
 
 Guardian abuse. The guardian can veto every proposed root and freeze
 liability updates. It cannot move funds or set liabilities itself.
@@ -206,7 +220,7 @@ without a fresh live run would trade a warning for an unproven
 change, so it stays until the next deployment.
 
 One external customer has run the judge path cold on 26 December 2026
-(at the dated counts of 51 tests and verifier 63 of 63; 51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before later closures raised the current suite to 2962 JavaScript tests plus 18 contract tests, 2980 tests in total, and the verifier to 108 of 108),
+(at the dated counts of 51 tests and verifier 63 of 63; 51 tests and verifier 63 of 63 were the counts at the time of that run on 26 December 2026, before later closures raised the current suite to 2973 JavaScript tests plus 18 contract tests, 2991 tests in total, and the verifier to 108 of 108),
 testnet only. John paid pilot revenue USD 29 is recorded below; the external customer is separate from John. Every other count in the proof comes from our own testnet
 runs, labelled as such.
 

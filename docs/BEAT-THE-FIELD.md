@@ -1,5 +1,7 @@
 # Beat the field: Warrant, Qustody, OrbitGuard, STEQ and OneTill
 
+Differentiation and architecture: [ARCHITECTURE.md](ARCHITECTURE.md).
+
 Read 29 December 2026 from each project's own public pages and
 repositories, linked below. Competitor claims are as stated there at
 that reading and were not rerun here. No ranking is claimed from this
@@ -105,8 +107,8 @@ That claim is backed where judges can check it. The live demo pays
 the till on testnet in the browser. One command judge runs on fresh
 pools passed on 14, 25, 26 and 29 December 2026. The epoch proof ran
 in native XLM, in official Circle testnet USDC, and now in test
-issued USDT, labelled below. The suite is 2962 JavaScript tests plus
-18 contract tests, 2980 in total, and the offline evidence verifier
+issued USDT, labelled below. The suite is 2973 JavaScript tests plus
+18 contract tests, 2991 in total, and the offline evidence verifier
 passes 108 of 108 with no network on the 29 December 2026 run. Root anchoring is guarded: a
 proposed root sits pending for a watcher delay of at least 12
 ledgers, a guardian can veto it, insolvent roots cannot activate,

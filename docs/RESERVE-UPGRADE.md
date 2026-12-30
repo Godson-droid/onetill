@@ -1,5 +1,7 @@
 # OneTill Reserve upgrade, 29 December 2026
 
+Architecture narrative: [ARCHITECTURE.md](ARCHITECTURE.md).
+
 The merchant book, sealed by guardians and survivable offline. This
 upgrade takes the two strongest rival ideas, threshold opening of
 confidential records and outage proof settlement recovery, and puts
@@ -43,7 +45,7 @@ recovery applied 0, books reconcile per customer and asset.
 1651 tests in total, 1633 JavaScript plus 18 contract, including
 480 new reserve and outbox property cases. Verifier 103 of 103.
 Counts after this upgrade on 29 December 2026; later upgrades the same
-day raised the current suite to 2980 tests (2962 JavaScript plus 18
+day raised the current suite to 2991 tests (2973 JavaScript plus 18
 contract) and the verifier to 108 of 108.
 Coverage 95.68 percent lines and 81.92 percent branches across all
 files in the coverage run. Stellar testnet only, no mainnet,

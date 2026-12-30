@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "type": "module",
   "private": true,
-  "description": "OneTill: one pooled Stellar smart account, a W deposit address per customer, a subledger anyone can recompute",
+  "description": "OneTill: one pooled Stellar contract, a W deposit address per customer, a subledger anyone can recompute",
   "scripts": {
     "kill-test": "node scripts/kill-test.mjs",
     "test": "node --test test/*.test.mjs",
@@ -24,7 +24,8 @@
     "readiness-proof": "node scripts/readiness-proof.mjs",
     "reserve-proof": "node scripts/reserve-proof.mjs",
     "pq-volume-proof": "NODE_USE_ENV_PROXY=1 node scripts/pq-volume-proof.mjs",
-    "frontier-proof": "node scripts/frontier-proof.mjs"
+    "frontier-proof": "node scripts/frontier-proof.mjs",
+    "mutation-check": "node scripts/mutation-check.mjs"
   },
   "dependencies": {
     "@stellar/stellar-sdk": "^17.5.0"

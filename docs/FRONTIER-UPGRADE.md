@@ -1,9 +1,11 @@
 # Frontier upgrade, 29 December 2026
 
+Architecture narrative: [ARCHITECTURE.md](ARCHITECTURE.md).
+
 Six rival strengths, joined into the merchant book instead of copied as
 separate demos. Code: `src/frontier.mjs`. Proof: `npm run frontier-proof`,
-evidence `evidence/frontier-2026-12-29.json`, PASS. Counts: 2980 tests
-(2962 JavaScript plus 18 contract), verifier 108 of 108.
+evidence `evidence/frontier-2026-12-29.json`, PASS. Counts: 2991 tests
+(2973 JavaScript plus 18 contract), verifier 108 of 108.
 
 | Rival strength | OneTill closure |
 |---|---|

@@ -1,5 +1,7 @@
 # OneTill readiness closures, 29 December 2026
 
+Activation gate closure 30 December 2026: SECURITY.md.
+
 Product remains Stellar testnet only. No mainnet pool, customer mainnet
 money, licence, managed custody provider, or full independent guardian
 organisation is claimed. This page separates implemented controls from
@@ -71,5 +73,5 @@ phone numbers, identity numbers and free text memos must stay off chain.
 Verifier 103 of 103. Coverage 95.68 percent lines and 81.92 percent
 branches across all files in the coverage run, including the watcher CLI.
 Counts at that point on 29 December 2026; later upgrades the same day
-raised the current suite to 2980 tests (2962 JavaScript plus 18
+raised the current suite to 2991 tests (2973 JavaScript plus 18
 contract) and the verifier to 108 of 108.

@@ -1,5 +1,7 @@
 # OneTill PQ Vault and merchant volume, 29 December 2026
 
+Architecture narrative: [ARCHITECTURE.md](ARCHITECTURE.md).
+
 Testnet only. No mainnet. John Samuel paid USD 29 pilot preserved,
 verification paulican98@gmail.com.
 
@@ -37,6 +39,6 @@ ledger 6509771, total 10,678,150 stroops. Self created live testnet
 volume, not external merchant volume.
 
 Evidence: `evidence/pq-volume-2026-12-29.json`, rerun
-`npm run pq-volume-proof`. Counts: 2980 tests (2962 JavaScript plus
+`npm run pq-volume-proof`. Counts: 2991 tests (2973 JavaScript plus
 18 contract), verifier 108 of 108, coverage 95.89 percent lines and
 81.23 percent branches.
