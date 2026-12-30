@@ -170,7 +170,7 @@ transfer. Balances are pooled, not segregated on chain. The operator
 controls withdrawals inside the caps and can censor them; custody is
 bounded, not removed. An unwatched solvent false root can still
 activate after the watcher delay. John holds one identified guardian
-signer separate from the operator and Paul, supplied name with signed attestation text reading Pax and both names published unedited (docs/GUARDIAN-WATCHER.md), is the named guardian
+signer separate from the operator and Paul, the correct watcher name confirmed by Godson Chinedu 30 December 2026, with the signed attestation text reading Pax and published unedited because editing signed text would break the signature (docs/GUARDIAN-WATCHER.md), is the named guardian
 watcher, but the remaining signer holders are not identified as
 independent, so a full independent guardian organisation is not
 claimed. There is no external audit, no managed custody provider

@@ -18,7 +18,7 @@ only; the pilot fee was an off chain bank transfer, not mainnet.
 
 Verification email: paulican98@gmail.com
 
-That email is John Samuel's verification contact for this paid pilot record. It is a separate record from the guardian watcher supplied as Paul, whose signed attestation text reads Pax, in [GUARDIAN-WATCHER.md](GUARDIAN-WATCHER.md); the two identities should not be merged.
+That email is John Samuel's verification contact for this paid pilot record. It is a separate record from the guardian watcher Paul, the correct watcher name confirmed by Godson Chinedu 30 December 2026, whose signed attestation text reads Pax and is published unedited because editing signed text would break the signature, in [GUARDIAN-WATCHER.md](GUARDIAN-WATCHER.md); the two identities should not be merged.
 
 ## Evidence chain
 

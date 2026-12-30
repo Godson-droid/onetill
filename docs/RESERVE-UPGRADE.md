@@ -23,7 +23,7 @@ Proof, evidence/reserve-2026-12-29.json, regenerate with
 `npm run reserve-proof`: 100 customer records sealed, all three
 holder pairs open exactly the one warranted customer and leave 99
 sealed, a single share is refused. Holders in the proof are John
-Samuel, Paul (guardian watcher supplied as Paul, signed attestation text Pax, both names unedited, see GUARDIAN-WATCHER.md) and Operator as named roles; share custody in a live
+Samuel, Paul (guardian watcher; Paul is the correct watcher name, confirmed by Godson Chinedu 30 December 2026; the signed attestation text reads Pax and is published unedited because editing signed text would break the signature, see GUARDIAN-WATCHER.md) and Operator as named roles; share custody in a live
 deployment is each holder's own key store, and a full independent
 guardian organisation is still not claimed.
 

@@ -2,12 +2,12 @@
 
 One named guardian watcher now stands beside John Samuel's identified guardian signer. Testnet only, no real money.
 
-Name explanation for a cold reader: this watcher record was supplied under the name Paul, while the signed attestation text itself reads "Name: Pax". Both names are published exactly as supplied and neither is asserted as the correct one, because editing the signed text would break the signature. Name and key continuity confirmation is still open. This watcher record is separate from John Samuel and from his verification email paulican98@gmail.com in the paid pilot record; do not merge the identities. The attestation anchor transaction is 285e80b4bdc532096decfc0a9ca581a41b6b18c5b2bded4a9239def79b29d022. The John Samuel guardian veto transaction d9cd4b1a5ae1ae8e59b533e7a67dfd650f6555aad696f69f7eb676f41a5649d6 is a different transaction and is not this attestation.
+Name explanation for a cold reader: Paul is the correct watcher name, confirmed by Godson Chinedu 30 December 2026; the signed attestation text reads Pax and is published unedited because editing signed text would break the signature. Key continuity confirmation is still open. This watcher record is separate from John Samuel and from his verification email paulican98@gmail.com in the paid pilot record; do not merge the identities. The attestation anchor transaction is 285e80b4bdc532096decfc0a9ca581a41b6b18c5b2bded4a9239def79b29d022. The John Samuel guardian veto transaction d9cd4b1a5ae1ae8e59b533e7a67dfd650f6555aad696f69f7eb676f41a5649d6 is a different transaction and is not this attestation.
 
 | Field | Record |
 |---|---|
 | Name supplied | Paul |
-| Name inside signed text | Pax (preserved exactly, see note) |
+| Name inside signed text | Pax (preserved exactly, see note; Paul is the correct watcher name, confirmed by Godson Chinedu 30 December 2026) |
 | Role | guardian watcher |
 | Network | Stellar testnet only, no real money |
 | Public address | `GBWDD6CQBHPJSLPCMC7XXSUYNNCMFTMPUWRPA2XIIODQM2XG7X3UJGJY` |
@@ -26,6 +26,6 @@ Signature (hex): `a0253fd8171681dad0ecec9fd9a2414eb556435d437b4f9e96058c71663562
 
 Machine record: [evidence/paul-guardian-watcher-2026-12-29.json](../evidence/paul-guardian-watcher-2026-12-29.json). Explorer: https://stellar.expert/explorer/testnet/tx/285e80b4bdc532096decfc0a9ca581a41b6b18c5b2bded4a9239def79b29d022
 
-Note on the name: the record was supplied under the name Paul, while the signed text itself reads "Name: Pax". Both are published exactly as supplied rather than edited, because editing signed text would break the signature, and neither name is asserted as correct here. Name and key continuity confirmation remains open. The signature verifies against the public address above either way.
+Note on the name: Paul is the correct watcher name, confirmed by Godson Chinedu 30 December 2026; the signed attestation text reads Pax and is published unedited because editing signed text would break the signature. Key continuity confirmation remains open. The signature verifies against the public address above either way.
 
 What this proves: a named holder generated a testnet keypair alone, signed a veto attestation for OneTill, and anchored it on Stellar testnet from that address. What it does not prove: a full independent guardian organisation, mainnet readiness, a custody provider, or a licence. Those remain unclaimed.
