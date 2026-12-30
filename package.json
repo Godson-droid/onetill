@@ -25,7 +25,9 @@
     "reserve-proof": "node scripts/reserve-proof.mjs",
     "pq-volume-proof": "NODE_USE_ENV_PROXY=1 node scripts/pq-volume-proof.mjs",
     "frontier-proof": "node scripts/frontier-proof.mjs",
-    "mutation-check": "node scripts/mutation-check.mjs"
+    "mutation-check": "node scripts/mutation-check.mjs",
+    "verify-live": "NODE_USE_ENV_PROXY=1 node scripts/verify-live.mjs",
+    "asset-cost": "NODE_USE_ENV_PROXY=1 node scripts/asset-cost.mjs"
   },
   "dependencies": {
     "@stellar/stellar-sdk": "^17.5.0"
@@ -57,7 +59,8 @@
     "./outbox": "./src/outbox.mjs",
     "./pq-vault": "./src/pq-vault.mjs",
     "./volume": "./src/volume.mjs",
-    "./frontier": "./src/frontier.mjs"
+    "./frontier": "./src/frontier.mjs",
+    "./contract-sim": "./src/contract-sim.mjs"
   },
   "homepage": "https://godson-droid.github.io/onetill/web/"
 }

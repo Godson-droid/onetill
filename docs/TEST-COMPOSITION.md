@@ -1,6 +1,6 @@
 # Test composition and mutation check
 
-2991 tests in total: 2973 JavaScript plus 18 contract. The JavaScript
+3037 tests in total: 3019 JavaScript plus 18 contract. The JavaScript
 count grew on 29 December 2026 because property matrix suites were
 added that day. Volume alone proves little, so this page states what
 each block actually proves, how to rerun it, and the mutation check
@@ -9,7 +9,10 @@ that breaks core invariants on purpose.
 Counts below are the per file test counts from `node --test` on
 30 December 2026. Rerun everything with `npm test`, one file with
 `node --test test/<file>`, the evidence verifier with
-`npm run verify` (108 of 108), and the mutation check with
+`npm run verify` (108 of 108 snapshot), the live Horizon re-read
+with `npm run verify-live` (23 of 23 on 30 December 2026, fail
+closed on network error), per asset cost with `npm run asset-cost`,
+and the mutation check with
 `npm run mutation-check`.
 
 | Block | Tests | What it proves |
@@ -30,6 +33,7 @@ Counts below are the per file test counts from `node --test` on
 | Surface, test/surface.test.mjs | 7 | Public surface consistency checks |
 | Security, test/security.test.mjs | 5 | Security proof panel refusals |
 | SEP-7, test/sep7.test.mjs | 4 | Payment URI construction and parsing |
+| Contract simulation, test/contract-simulation.test.mjs | 46 | Attack sequences against a JavaScript simulation of the pool contract rules in src/contract-sim.mjs: init consent and delay bounds, stale future and non advancing snapshots, insolvent proposal and activation, veto, allowlist, per transaction window and cumulative caps, pause, delayed rotation, surplus only refund and sweep refusal, plus USDT epoch evidence labelling. Simulation, not Soroban execution, counted as JavaScript tests |
 | Contract, contracts/onetill-pool | 18 | Soroban pool: watcher delay, guardian veto, expiry, insolvent root refusal, allowlisted capped withdrawals, pause, delayed rotation |
 
 The property matrix, Frontier, PQ and Reserve blocks are generated

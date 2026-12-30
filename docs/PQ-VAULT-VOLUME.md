@@ -39,6 +39,6 @@ ledger 6509771, total 10,678,150 stroops. Self created live testnet
 volume, not external merchant volume.
 
 Evidence: `evidence/pq-volume-2026-12-29.json`, rerun
-`npm run pq-volume-proof`. Counts: 2991 tests (2973 JavaScript plus
+`npm run pq-volume-proof`. Counts: 3037 tests (3019 JavaScript plus
 18 contract), verifier 108 of 108, coverage 95.89 percent lines and
 81.23 percent branches.

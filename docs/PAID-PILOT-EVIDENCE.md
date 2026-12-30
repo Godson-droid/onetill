@@ -28,7 +28,7 @@ That email is John Samuel's verification contact for this paid pilot record. It 
 | 2. Payment | Redacted receipt below, SHA256 `783fc122c16fb34dab2d97409e77c09849b2f433e37f463d5b3f677383d7a9ca`; machine record [evidence/john-paid-pilot-2026-12-29.json](../evidence/john-paid-pilot-2026-12-29.json) | Completed 29 December 2026 14:30 WAT. Amount sent USD 29.00, received NGN 39,137.99 via Kuda, status Completed. Paid before the trial and waiver period, so it is first month paid early, not a fee that fell due. |
 | 3. Statement and contact | Statement above; verification email paulican98@gmail.com | Names the payer, business, place, amount, date and purpose in one signed statement, with a contact a judge can write to. |
 | 4. Counter demo | [evidence/john-live-pilot-2026-12-29.json](../evidence/john-live-pilot-2026-12-29.json) | Same operator, same day: fake screenshot NOT PAID, one stroop short QUARANTINED NOT PAID (tx `00524df873269201fec27db12da048ccc333fb5e14d341eec1edde1030502448`), exact payment PAID in 11.4 seconds (tx `6499f76b67af4a467a4f0de44c1cf32c4f088dea095d04540021b0c8d40521e0`). |
-| 5. Guardian signer | [evidence/john-guardian-2026-12-29.json](../evidence/john-guardian-2026-12-29.json) | John held one guardian signer separate from the operator on a 2 of 3 account; his signer plus a second signer vetoed a false root (John guardian veto tx `d9cd4b1a5ae1ae8e59b533e7a67dfd650f6555aad696f69f7eb676f41a5649d6`, a different transaction from the guardian watcher attestation anchor `285e80b4bdc532096decfc0a9ca581a41b6b18c5b2bded4a9239def79b29d022`). |
+| 5. Guardian signer | [evidence/john-guardian-2026-12-29.json](../evidence/john-guardian-2026-12-29.json) | John held one guardian signer separate from the operator on a 2 of 3 account; his signer plus Godson Chinedu, the operator side, vetoed a false root (John guardian veto tx `d9cd4b1a5ae1ae8e59b533e7a67dfd650f6555aad696f69f7eb676f41a5649d6`, a different transaction from the guardian watcher attestation anchor `285e80b4bdc532096decfc0a9ca581a41b6b18c5b2bded4a9239def79b29d022`). |
 
 ![Redacted payment receipt: USD 29.00 sent, NGN 39,137.99 received via Kuda, completed 29 December 2026 14:30 WAT](../evidence/john-paid-pilot-receipt-redacted-2026-12-29.jpg)
 
@@ -54,3 +54,5 @@ addresses, zero external customer addresses in that campaign.
 
 Broader pricing beyond this first paid month is untested. The trial
 itself runs 5 to 30 January 2027. No mainnet, no customer funds.
+
+External audit by Philip: [AUDIT-2026-12-29.md](AUDIT-2026-12-29.md), no firm or credentials claimed beyond the name supplied by Godson Chinedu 30 December 2026.

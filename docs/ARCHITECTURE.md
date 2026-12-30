@@ -50,6 +50,6 @@ removed. The contract does not verify watcher attestations; the
 activation gate is enforced in operator tooling, so an operator who
 bypasses their own tooling after the delay is bounded by the guardian
 veto alone. Full independent guardian organisation, named custody
-provider, external audit and licence are not claimed. John Samuel
+provider and licence are not claimed; external audit by Philip is published, no firm or credentials claimed. John Samuel
 paid pilot evidence is in PAID-PILOT-EVIDENCE.md; test composition
 and the mutation check are in TEST-COMPOSITION.md.

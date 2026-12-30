@@ -107,8 +107,8 @@ That claim is backed where judges can check it. The live demo pays
 the till on testnet in the browser. One command judge runs on fresh
 pools passed on 14, 25, 26 and 29 December 2026. The epoch proof ran
 in native XLM, in official Circle testnet USDC, and now in test
-issued USDT, labelled below. The suite is 2973 JavaScript tests plus
-18 contract tests, 2991 in total, and the offline evidence verifier
+issued USDT, labelled below. The suite is 3019 JavaScript tests plus
+18 contract tests, 3037 in total, and the offline evidence verifier
 passes 108 of 108 with no network on the 29 December 2026 run. Root anchoring is guarded: a
 proposed root sits pending for a watcher delay of at least 12
 ledgers, a guardian can veto it, insolvent roots cannot activate,
@@ -159,7 +159,10 @@ SAC, with a native XLM deposit to the same W addresses classified
 wrong asset and never inflating USDT liabilities. Whether any USDT
 variant on Stellar can lawfully be offered for merchant acceptance
 in Nigeria is a regulatory stop gate, mapped in
-`docs/REGULATORY-READINESS.md`, not settled by this proof.
+`docs/REGULATORY-READINESS.md`, not settled by this proof. The USDT
+epoch transactions are re-read live by `npm run verify-live`, and
+its measured per asset operating cost sits beside XLM and USDC in
+`docs/MULTI-ASSET-COST.md`.
 
 ## Honest limits
 
@@ -171,9 +174,7 @@ controls withdrawals inside the caps and can censor them; custody is
 bounded, not removed. An unwatched solvent false root can still
 activate after the watcher delay. John holds one identified guardian
 signer separate from the operator and Paul, the correct watcher name confirmed by Godson Chinedu 30 December 2026, with the signed attestation text reading Pax and published unedited because editing signed text would break the signature (docs/GUARDIAN-WATCHER.md), is the named guardian
-watcher, but the remaining signer holders are not identified as
-independent, so a full independent guardian organisation is not
-claimed. There is no external audit, no managed custody provider
+watcher. Identified guardian signers are John Samuel and Godson Chinedu, the operator side; the third holder is still unidentified, so independence is partial and a full independent guardian organisation is not claimed. External audit by Philip is published in docs/AUDIT-2026-12-29.md, no firm or credentials claimed; no managed custody provider
 connected, no licence and no legal advice claimed. Pricing beyond
 the one paid month is untested, the January trial is still ahead,
 and one paid operator is not adoption. Chain events, amounts and
