@@ -42,13 +42,40 @@ ever shown to a judge privately. The bank receipt did not show a
 sender name, only the recipient; that is why the signed statement
 and verification email above carry the payer identity.
 
-## Separate from the external customer
+## Separate from the external cold run
 
-The one external customer ran the judge path cold on 26 December
+The one external cold run of the judge path took place on 26 December
 2026. John Samuel is a different person: the operator counter demo,
 guardian signer and paid pilot operator on 29 December 2026. The
 100 customer addresses in the campaign are self created testnet
-addresses, zero external customer addresses in that campaign.
+addresses, zero external addresses in that campaign.
+
+## Why an Iowa counter, when the pitch is Nigerian operators
+
+Stated plainly, because a cold judge will ask. The target segment
+is Nigerian merchant groups, POS agent networks, ramps and
+marketplaces running many counters. John Samuel runs one counter
+store in Harcourt, Iowa. He is not evidence of Nigerian market
+adoption, and this page does not claim that.
+
+What the trial does test is segment general: the fake transfer
+screenshot at a counter, staff releasing goods against an alert
+that never landed, and manual reconciliation at close. That
+workflow is the same failure at a counter in Iowa and at a POS
+counter in Nigeria, and the trial measures it directly: fake
+blocked, exact payment flips PAID under one minute, daily books
+reconcile, staff unaided. Nigerian multi branch fit, pricing in
+naira terms and local wallet mix remain untested until an operator
+in that segment runs it.
+
+Payment rail and timing, also plainly: John paid USD 29 early on
+29 December 2026, before the 5 to 30 January 2027 trial and before
+the 90 day waiver in the signed terms, by off chain bank transfer,
+USD 29.00 sent and NGN 39,137.99 received via Kuda. Early payment
+ahead of a waiver is unusual and a judge may discount it; the
+receipt, statement and verification email above are the record
+offered, and the trial record in January is what would convert
+this from a paid agreement into measured counter usage.
 
 ## Limits, stated plainly
 

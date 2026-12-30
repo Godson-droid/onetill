@@ -46,7 +46,7 @@ mutation check below is the guard against cases that assert nothing.
 deliberate break at a time, and runs invariant probes against the real
 module and the mutant. A mutation is caught when the probe holds on
 the real module and fails on the mutant. Result on 30 December 2026:
-6 of 6 mutations caught, none uncaught.
+19 of 19 mutations caught, none uncaught. Widened 30 December 2026 from the first six.
 
 | Mutation | Probe that catches it |
 |---|---|
@@ -56,7 +56,15 @@ the real module and fails on the mutant. Result on 30 December 2026:
 | Inclusion sum comparison dropped, root hash only | Wrong total liabilities refuses |
 | Solvency always solvent | Liabilities above pooled balance report insolvent |
 | Withdrawal cap removed | Withdrawal above recomputed credit minus prior withdrawals refuses |
+| Wrong customer, wrong asset or wrong pool till check removed | Each mismatched deposit stays NOT PAID |
+| Expiry or issued at bound removed | Expired and pre invoice deposits stay NOT PAID |
+| Invoice binding or unbound refusal removed | Mismatched binding and unbound invoices refuse |
+| Subledger dedupe removed | Duplicate event credits once |
+| Subledger wrong asset or unknown ID check removed | Wrong asset and unknown ID credit nothing |
+| Debit excess check removed | Debit above credit refused, balance unchanged |
+| Positive amount check removed | Zero transfer does not parse, zero withdrawal refuses |
+| Duplicate customer ID check removed in Merkle tree | Two spellings of one ID refuse rather than double count |
 
-Honest scope: six hand chosen mutations on the core module, not a
+Honest scope: nineteen hand chosen mutations on the core module, not a
 full mutation score over the whole codebase. It shows the core
 invariants are actually asserted, not that every line is.

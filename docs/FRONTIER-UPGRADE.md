@@ -22,5 +22,5 @@ and Paul as already named (guardian watcher; Paul is the correct watcher name, c
 Samuel paid USD 29 early for the pilot, verification
 paulican98@gmail.com, evidence docs/PAID-PILOT-EVIDENCE.md. The 100
 address campaign stays self created testnet customer addresses with
-zero external customer addresses in that campaign, separate from the
-one external customer cold run and from John Samuel.
+zero external addresses in that campaign, separate from the
+one external cold run and from John Samuel.

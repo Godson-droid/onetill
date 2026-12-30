@@ -52,7 +52,7 @@ panel with a genuine payment control, and
 `npm run inspect -- --demo` inspects the kill test transaction from
 the evidence pack through the payment proof inspector, checking pool,
 asset, amount, customer muxed ID, memo, expiry and duplication, with
-hash chained receipts and CSV export for reconciliation. Coverage across all files in the coverage run is 95.89 percent of lines and 81.23 percent
+hash chained receipts and CSV export for reconciliation. Coverage across all files, measured 29 December 2026, is 95.89 percent of lines and 81.23 percent
 of branches via `npm run coverage`, with the core till and receipt modules at 100 percent of lines and the inspector at 97.11 percent. The count is stated
 honestly: 3019 JavaScript test functions plus 18 contract tests, 3037 tests
 in total,
@@ -150,7 +150,7 @@ node scripts/kill-test.mjs
 ## Evidence index
 
 Freshest first. Every count below is self created testnet customer
-addresses, zero external customer addresses in those campaigns; OneTill has one external customer, from the external customer run below, separate from John paid pilot revenue USD 29.
+addresses, zero external addresses in those campaigns; OneTill has one external cold run, from the external cold run below, separate from John paid pilot revenue USD 29.
 
 29 December 2026:
 
@@ -169,7 +169,7 @@ addresses, zero external customer addresses in those campaigns; OneTill has one 
   deposits quarantined, refund recognised REFUNDED, inclusion
   proofs 3 of 3, PASS. Four earlier attempts the same day are
   preserved and labelled FAIL.
-- External customer run, cold clone by one external customer,
+- External cold run, cold clone by one external cold run,
   separate from John paid pilot, testnet only: clone, `npm ci`, 51 tests pass,
   cheat panel 15 of 15 refused, inspector demo verdict PAID,
   verifier 63 of 63, contract tests 8 of 8, `npm run judge` PASS on

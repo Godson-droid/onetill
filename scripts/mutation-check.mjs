@@ -57,6 +57,66 @@ const probes = {
     return mod.withdrawalAllowed(credits, prior, '7', 101n) === false
       && mod.withdrawalAllowed(credits, prior, '7', 100n) === true;
   },
+  wrong_customer_refused(mod) {
+    const d = { ...deposit('2500000'), muxedId: '8' };
+    return mod.matchInvoice(invoice, [d], new Set()).paid === false;
+  },
+  wrong_asset_refused(mod) {
+    const d = { ...deposit('2500000'), asset: 'USDC' };
+    return mod.matchInvoice(invoice, [d], new Set()).paid === false;
+  },
+  wrong_pool_refused(mod) {
+    const d = { ...deposit('2500000'), to: 'CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD2KM' };
+    return mod.matchInvoice(invoice, [d], new Set()).paid === false;
+  },
+  expired_refused(mod) {
+    const d = { ...deposit('2500000'), ledger: 201 };
+    return mod.matchInvoice(invoice, [d], new Set()).paid === false;
+  },
+  before_issued_refused(mod) {
+    const d = { ...deposit('2500000'), ledger: 99 };
+    return mod.matchInvoice(invoice, [d], new Set()).paid === false;
+  },
+  binding_mismatch_refused(mod) {
+    const inv = { ...invoice, invoiceId: 'inv-1' };
+    const d = { ...deposit('2500000'), invoiceId: 'inv-2' };
+    return mod.matchInvoice(inv, [d], new Set()).paid === false;
+  },
+  unbound_invoice_refused(mod) {
+    const inv = { amount: '2500000', customerId: '7', asset: 'native', poolContractId: POOL };
+    return mod.matchInvoice(inv, [deposit('2500000')], new Set()).paid === false;
+  },
+  subledger_duplicate_once(mod) {
+    const e = { txHash: 'tx9', eventIndex: 0, contractId: 'TOKEN', from: 'GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWHF', to: POOL, asset: 'native', amount: '500', muxedId: '7' };
+    const r = mod.recomputeSubledger([e, e], { poolContractId: POOL, knownIds: ['7'], asset: 'native', tokenContractId: 'TOKEN' });
+    return r.credits.get('7') === 500n;
+  },
+  subledger_wrong_asset_refused(mod) {
+    const e = { txHash: 'tx9', eventIndex: 0, contractId: 'TOKEN', from: 'GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWHF', to: POOL, asset: 'USDC', amount: '500', muxedId: '7' };
+    const r = mod.recomputeSubledger([e], { poolContractId: POOL, knownIds: ['7'], asset: 'native', tokenContractId: 'TOKEN' });
+    return !r.credits.has('7');
+  },
+  subledger_unknown_id_refused(mod) {
+    const e = { txHash: 'tx9', eventIndex: 0, contractId: 'TOKEN', from: 'GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWHF', to: POOL, asset: 'native', amount: '500', muxedId: '99' };
+    const r = mod.recomputeSubledger([e], { poolContractId: POOL, knownIds: ['7'], asset: 'native', tokenContractId: 'TOKEN' });
+    return !r.credits.has('99');
+  },
+  debit_excess_refused(mod) {
+    const e = { txHash: 'tx9', eventIndex: 0, contractId: 'TOKEN', from: 'GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWHF', to: POOL, asset: 'native', amount: '500', muxedId: '7' };
+    const r = mod.recomputeSubledger([e], { poolContractId: POOL, knownIds: ['7'], asset: 'native', tokenContractId: 'TOKEN', debits: [{ customerId: '7', amount: '501', txHash: 'd1', eventIndex: 0 }] });
+    return r.credits.get('7') === 500n;
+  },
+  parse_nonpositive_refused(mod) {
+    const ev = { topics: ['transfer', 'GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWHF', POOL, 'native'], data: { amount: '0', to_muxed_id: '7' }, txHash: 'tx9', eventIndex: 0, contractId: 'TOKEN', ledger: 150 };
+    return mod.parseTransferEvent(ev) === null;
+  },
+  merkle_duplicate_id_refused(mod) {
+    try { mod.merkleSumTree(new Map([['01', 100n], ['1', 100n]])); return false; }
+    catch { return true; }
+  },
+  withdrawal_nonpositive_refused(mod) {
+    return mod.withdrawalAllowed(new Map([['7', 500n]]), new Map(), '7', 0n) === false;
+  },
 };
 
 const mutations = [
@@ -96,6 +156,19 @@ const mutations = [
     replace: 'return true;',
     probes: ['withdrawal_capped'],
   },
+  { name: 'wrong customer check removed', find: "if (eventCustomer !== invoiceCustomer) { reasons.push('wrong_customer'); continue; }", replace: "if (false) { reasons.push('wrong_customer'); continue; }", probes: ['wrong_customer_refused'] },
+  { name: 'wrong asset till check removed', find: "if (e.asset !== invoice.asset) { reasons.push('wrong_asset'); continue; }", replace: "if (false) { reasons.push('wrong_asset'); continue; }", probes: ['wrong_asset_refused'] },
+  { name: 'wrong pool till check removed', find: "if (invoice.poolContractId && e.to !== invoice.poolContractId) { reasons.push('wrong_pool'); continue; }", replace: "if (false) { reasons.push('wrong_pool'); continue; }", probes: ['wrong_pool_refused'] },
+  { name: 'expiry check removed, expired invoice pays', find: "if (e.ledger > invoice.expiresAtLedger) { reasons.push('expired_invoice'); continue; }", replace: "if (false) { reasons.push('expired_invoice'); continue; }", probes: ['expired_refused'] },
+  { name: 'issued at lower bound removed, old deposit pays', find: "if (e.ledger < invoice.issuedAtLedger) { reasons.push('before_invoice_issued'); continue; }", replace: "if (false) { reasons.push('before_invoice_issued'); continue; }", probes: ['before_issued_refused'] },
+  { name: 'invoice binding check removed', find: "if (boundId !== undefined && String(e.invoiceId ?? e.memo ?? '') !== String(boundId)) {", replace: "if (false) {", probes: ['binding_mismatch_refused'] },
+  { name: 'unbound invoice refusal removed', find: "&& invoice.allowUnboundInvoice !== true) {", replace: "&& false) {", probes: ['unbound_invoice_refused'] },
+  { name: 'subledger dedupe removed, duplicate credits twice', find: "if (seen.has(key)) { report.duplicates++; continue; }", replace: "if (false) { report.duplicates++; continue; }", probes: ['subledger_duplicate_once'] },
+  { name: 'subledger wrong asset check removed', find: "if (expectedAsset !== undefined && e.asset !== expectedAsset) { report.wrongAsset++; continue; }", replace: "if (false) { report.wrongAsset++; continue; }", probes: ['subledger_wrong_asset_refused'] },
+  { name: 'unknown customer ID refusal removed', find: "if (!allowUnknownIds && (!known || !known.has(idKey))) { report.unknownId++; continue; }", replace: "if (false) { report.unknownId++; continue; }", probes: ['subledger_unknown_id_refused'] },
+  { name: 'debit excess check removed, balance goes negative', find: "if (amount > current) { report.debitInvalid++; report.debitExcess++; continue; }", replace: "if (false) { report.debitInvalid++; report.debitExcess++; continue; }", probes: ['debit_excess_refused'] },
+  { name: 'positive amount check removed, zero transfer parses', find: "if (amount <= 0n) throw new RangeError(`${name} must be positive`);", replace: "if (false) throw new RangeError(`${name} must be positive`);", probes: ['parse_nonpositive_refused', 'withdrawal_nonpositive_refused'] },
+  { name: 'duplicate customer ID check removed in Merkle tree', find: "if (seenIds.has(cid.toString())) throw new Error(`duplicate customer id ${cid}`);", replace: "if (false) throw new Error(`duplicate customer id ${cid}`);", probes: ['merkle_duplicate_id_refused'] },
 ];
 
 const source = readFileSync(new URL('../src/onetill.mjs', import.meta.url), 'utf8');

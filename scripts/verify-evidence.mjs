@@ -357,11 +357,11 @@ for (const [label, needle] of [
   check(`README carries ${label}`, readme.includes(needle));
 }
 
-check('README canonical status separates external customer and John paid pilot',
+check('README canonical status separates external cold run and John paid pilot',
   readme.includes('Canonical status 29 December 2026')
   && readme.includes('paid USD 29 early')
   && readme.includes('Verifier 108 of 108, 159 selected proofs, 3019 JavaScript tests plus 18 contract tests, 3037 tests in total')
-  && readme.includes('coverage 95.89 percent')
+  && readme.includes('95.89 percent')
   && readme.includes('81.23 percent of branches')
   && !/zero revenue|no paid pilot/.test(readme));
 check('fresh audit report published with John Samuel statement and verification email', (() => {

@@ -43,11 +43,13 @@ recovery applied 0, books reconcile per customer and asset.
 ## Counts after this upgrade
 
 1651 tests in total, 1633 JavaScript plus 18 contract, including
-480 new reserve and outbox property cases. Verifier 103 of 103.
+480 new reserve and outbox property cases. Verifier 103 of 103 at that point on 29 December 2026.
 Counts after this upgrade on 29 December 2026; later upgrades the same
 day raised the current suite to 3037 tests (3019 JavaScript plus 18
 contract) and the verifier to 108 of 108.
-Coverage 95.68 percent lines and 81.92 percent branches across all
+Coverage at that point on 29 December 2026 was 95.68 percent lines and 81.92 percent branches across all
 files in the coverage run. Stellar testnet only, no mainnet,
 operator custody bounded not removed, chain events remain public;
 the seal protects the operator's off chain book, not the chain.
+
+Current coverage, measured 29 December 2026 at the Frontier state: 95.89 percent of lines and 81.23 percent of branches, the one current figure stated in README and docs/VERIFICATION.md. Earlier figures above are dated history.
